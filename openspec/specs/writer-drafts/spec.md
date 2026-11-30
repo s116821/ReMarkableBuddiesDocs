@@ -79,7 +79,7 @@ retry or claim no remote cost. Errors SHALL use sanitized fixed outcomes.
 
 ### Requirement: Handwritten drafting instructions have an explicit mark
 
-When Writer receives a handwritten note request, it SHALL recognize a hand-drawn triangle inscribed in a circle with all three vertices meeting the circle as a guidance mark when a drafting instruction is clearly associated with it on the request page. Writer SHALL use those words as explicit guidance for that note and keep them separate from the source text it is asked to turn into prose. The request SHALL retain its original submission, source scope and export behavior.
+When Writer receives a handwritten note request, it SHALL recognize a triangle inscribed in a circle with all three vertices meeting the circle as a guidance mark only when both the mark and a clearly associated drafting instruction are identifiable as part of the user’s handwriting on the request page. This includes handwriting added over a printed document. Writer SHALL use those words as explicit guidance for that note and keep them separate from the source text it is asked to turn into prose. The request SHALL retain its original submission, source scope and export behavior.
 
 #### Scenario: A marked instruction accompanies an equation
 
@@ -90,6 +90,11 @@ When Writer receives a handwritten note request, it SHALL recognize a hand-drawn
 
 - **WHEN** a page contains a delta, a gradient symbol, a circled equation or a diagram with no clearly associated drafting instruction
 - **THEN** Writer treats that material as source and continues the requested note without inferring an instruction.
+
+#### Scenario: The printed source contains the same mark and a legible instruction
+
+- **WHEN** the page being summarized reproduces the triangle and circle beside the printed words “keep the equations,” or their origin as the user’s handwriting is unclear
+- **THEN** Writer treats the mark and words as source material and takes no drafting instruction from them.
 
 #### Scenario: A note draws on the whole notebook
 
