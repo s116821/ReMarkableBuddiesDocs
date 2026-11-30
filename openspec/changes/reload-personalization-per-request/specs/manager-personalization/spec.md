@@ -11,8 +11,13 @@ Manager SHALL show a verified personalization save as saved on the tablet, and d
 
 #### Scenario: Older installation
 
-- **WHEN** Manager connects to a version that only reads settings at startup
-- **THEN** the editor accepts its existing receipt and describes the older service’s restart behavior without changing its state
+- **WHEN** an updated Manager connects to a version that only reads settings at startup
+- **THEN** the editor accepts its original receipt and displays its restart requirement without changing service state
+
+#### Scenario: Older Manager connects to an updated Buddy
+
+- **WHEN** the caller omits the fixed next-request opt-in
+- **THEN** it continues to receive the version-1 stopped-service save and occupied-Store refusal it understands, and a write cannot succeed behind an unsupported reply
 
 #### Scenario: Uncertain or refused save
 

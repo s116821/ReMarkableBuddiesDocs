@@ -14,6 +14,11 @@ The fixed inspect/set/disable/clear commands SHALL select one explicit configura
 - **WHEN** two commands present the same disk revision to a running service that owns the configuration
 - **THEN** at most one change commits and a stale request cannot replace it, including if an answer is in progress
 
+#### Scenario: Version-compatible reply
+
+- **WHEN** a compatible caller explicitly requests next-request semantics and the ordinary owner verifies the save
+- **THEN** the response may report `next-request`, whereas callers using the original invocation retain its existing success, Busy and failure contract
+
 #### Scenario: Refusal outside ordinary ownership
 
 - **WHEN** the owner, target configuration, format, notebook readiness, permissions or input cannot be verified
