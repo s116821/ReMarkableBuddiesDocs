@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Apply a validated immutable startup style preference only after independent Reader question verification, without granting selected/native or running activation authority.
+Capture one writing preference when Reader accepts a question. Apply it to the answer after Reader verifies the question. Selected sources retain their own configuration.
 
 ## Requirements
 
@@ -25,16 +25,19 @@ The Reader SHALL apply a validated enabled nonempty configuration preference onc
 - **WHEN** independent question verification disagrees or refuses the question
 - **THEN** no personalized answer request or output is attempted
 
-### Requirement: Immutable startup preference and default preservation
-The Reader SHALL use the accepted validated startup snapshot for requests in that process. Disabled or empty preferences SHALL preserve the prior provider sequence. Disk maintenance SHALL retain restart-required semantics without claiming running activation. Source traceability: REM-53 next-request activation requirement, bounded here to startup only; accepted configuration and Manager activation distinction.
+### Requirement: Reader keeps one preference per question
 
-#### Scenario: Disabled or empty preference
-- **WHEN** configuration has no enabled nonempty preference
-- **THEN** the Reader follows its existing recognition and optional memory request sequence without an additional personalization request
+The ordinary Reader SHALL capture one verified preference at question acceptance and supply it only when assembling the answer context. Handwriting recognition and source retrieval SHALL remain independent of the preference. The receiver SHALL preserve the exact verified question, routing and memory admission. An empty, disabled or absent preference SHALL preserve the existing provider sequence.
 
-#### Scenario: Saved edit during a running request
-- **WHEN** configuration maintenance saves a different preference while an existing process has a startup snapshot
-- **THEN** the in-flight request retains its snapshot and the save does not report the running process as activated
+#### Scenario: Edit between recognition and answer
+
+- **WHEN** Manager changes the preference after a question starts and before Reader finishes verification or answer generation
+- **THEN** that answer uses the preference from acceptance and the following accepted question uses the new one
+
+#### Scenario: Clear after an answer
+
+- **WHEN** the user disables or clears their preference before the next question
+- **THEN** the next answer has no personalization text, its visible conversation and source are unchanged and the ordinary default provider sequence is preserved
 
 ### Requirement: Ordinary runtime memory admission
 The ordinary Reader receiving integration SHALL accept only actual local memory while preserving current-main verification and output guards. Enabled selected memory SHALL refuse before credentials/provider/device initialization or any Store/config mutation rather than fall back to global or unverified selected context. Disabled memory SHALL remain ineffective. Ordinary historical captures SHALL NOT fabricate document association or selected admission.

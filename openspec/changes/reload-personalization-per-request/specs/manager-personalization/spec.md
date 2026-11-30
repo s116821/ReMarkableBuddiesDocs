@@ -14,6 +14,11 @@ Manager SHALL show a verified personalization save as saved on the tablet, and d
 - **WHEN** an updated Manager connects to a version that only reads settings at startup
 - **THEN** the editor accepts its original receipt and displays its restart requirement without changing service state
 
+#### Scenario: Only the saved file is verified
+
+- **WHEN** Buddy confirms the write and readback but reports `unverified` for its use by a running service
+- **THEN** Manager confirms the saved setting without describing when a running Buddy will use it
+
 #### Scenario: Older Manager connects to an updated Buddy
 
 - **WHEN** the caller omits the fixed next-request opt-in

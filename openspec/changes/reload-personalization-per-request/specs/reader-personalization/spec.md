@@ -10,7 +10,7 @@
 
 ### Requirement: Reader keeps one preference per question
 
-The ordinary Reader SHALL use one validated preference snapshot from question acceptance through answering. The existing independent question verification and separate receiving context SHALL retain the exact question, routing and memory admission. An empty, disabled or absent preference SHALL preserve the existing provider sequence.
+The ordinary Reader SHALL capture one verified preference at question acceptance and supply it only when assembling the answer context. Handwriting recognition and source retrieval SHALL remain independent of the preference. The receiver SHALL preserve the exact verified question, routing and memory admission. An empty, disabled or absent preference SHALL preserve the existing provider sequence.
 
 #### Scenario: Edit between recognition and answer
 

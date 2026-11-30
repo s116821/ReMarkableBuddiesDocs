@@ -24,6 +24,11 @@ The fixed inspect/set/disable/clear commands SHALL select one explicit configura
 - **WHEN** the owner, target configuration, format, notebook readiness, permissions or input cannot be verified
 - **THEN** the operation refuses without starting a second writer, repairing storage or publishing configuration
 
+#### Scenario: First configuration or a different owner
+
+- **WHEN** a default installation has no saved configuration yet, or legacy Drive sync or a selected notebook or memory configuration owns the service
+- **THEN** the existing setup or maintenance rules apply and the command does not report a live preference change
+
 #### Scenario: Unrelated saved declarations remain unchanged
 
 - **WHEN** unrelated fields are omitted, sparse or explicitly null and the owner saves the personalization setting
@@ -31,7 +36,7 @@ The fixed inspect/set/disable/clear commands SHALL select one explicit configura
 
 ### Requirement: Honest reload and request snapshot boundary
 
-Buddy SHALL capture the effective verified personalization once for each accepted ordinary Reader or Writer request, including a preset or a continued conversation. A request SHALL retain that value through completion. After a verified save, the next accepted request in the same process SHALL use the new preference. A disable, clear or valid empty value SHALL remove its effect. Reloading personalization SHALL leave the rest of the running configuration intact. The save acknowledgement SHALL describe verified disk state without claiming a response has used it.
+Buddy SHALL capture the effective verified personalization once for each accepted ordinary Reader or Writer request, including a preset or a continued conversation. Request acceptance SHALL use the latest published preference without waiting for a concurrent save to finish. A request SHALL retain that value through completion. After a verified save, the next accepted request in the same process SHALL use the new preference. A disable, clear or valid empty value SHALL remove its effect. Reloading personalization SHALL leave the rest of the running configuration intact. The save acknowledgement SHALL describe verified disk state without claiming a response has used it.
 
 #### Scenario: Change during one answer
 

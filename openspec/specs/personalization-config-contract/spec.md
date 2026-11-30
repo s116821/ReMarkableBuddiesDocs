@@ -14,34 +14,57 @@ The configuration SHALL contain defaulted version1 personalization enabled/text 
 - **THEN** old/default behavior is preserved, valid text roundtrips unchanged and only the selected preference changes.
 
 ### Requirement: Guarded existing-writer maintenance
-The fixed inspect/set/disable/clear CLI SHALL select an existing configuration explicitly, bound strict mutation stdin, compare the whole-file revision and reuse existing Store ownership/exclusive lease/atomic replace and exact readback. It SHALL preserve unrelated raw configuration values, omissions and supported null declarations, replacing only the selected personalization member with the existing complete value semantics. It SHALL retain legacy format1 admission and legacy2/3 refusal, and SHALL admit notebook4 only through the existing complete ready ordinary preference gate under the original custody. It SHALL refuse active/missing/unsupported stores, stale revisions and invalid input without credential/provider/device startup or a new backend writer.
+
+The fixed inspect/set/disable/clear commands SHALL select one explicit configuration, bound and validate mutation input, compare the whole-file revision, atomically replace only the personalization member and verify the exact setting and digest on disk. The owner of the ordinary Store SHALL retain exclusive custody across the mutation and its readback. A compatible running service SHALL permit the same guarded edit through that owner. An unrelated or unverified owner SHALL keep the original Busy or refusal result. The operation SHALL preserve unrelated raw values, sparse and null declarations, and the existing legacy format1 and ready ordinary notebook4 admissions. Legacy2/3 and unsupported, missing, incomplete or selected notebook state SHALL retain their previous refusals.
 
 #### Scenario: Mutation and verified readback
-- **WHEN** a stopped owned Store and current config revision are supplied
-- **THEN** only personalization changes, the exact setting/digest reload from disk is verified and no routine log contains the text.
 
-#### Scenario: Refusal
-- **WHEN** ownership, version, revision, input or lease validation fails
-- **THEN** the command reports a fixed sanitized failure and cannot claim a verified successful write.
+- **WHEN** the command receives the current revision and a valid set, disable or clear for a supported ordinary Store
+- **THEN** the owner changes only the selected preference and reports success only after the exact setting and file digest have been read back without logging any prompt text
+
+#### Scenario: Live save and stale revision
+
+- **WHEN** two commands present the same disk revision to a running service that owns the configuration
+- **THEN** at most one change commits and a stale request cannot replace it, including if an answer is in progress
+
+#### Scenario: Version-compatible reply
+
+- **WHEN** a compatible caller explicitly requests next-request semantics and the ordinary owner verifies the save
+- **THEN** the response may report `next-request`, whereas callers using the original invocation retain its existing success, Busy and failure contract
+
+#### Scenario: Refusal outside ordinary ownership
+
+- **WHEN** the owner, target configuration, format, notebook readiness, permissions or input cannot be verified
+- **THEN** the operation refuses without starting a second writer, repairing storage or publishing configuration
+
+#### Scenario: First configuration or a different owner
+
+- **WHEN** a default installation has no saved configuration yet, or legacy Drive sync or a selected notebook or memory configuration owns the service
+- **THEN** the existing setup or maintenance rules apply and the command does not report a live preference change
 
 #### Scenario: Unrelated saved declarations remain unchanged
-- **WHEN** a valid configuration has unrelated absent, sparse or null declarations and personalization is set, disabled or cleared
-- **THEN** those unrelated raw JSON values and omissions remain unchanged rather than being materialized through whole typed serialization.
 
-#### Scenario: Ready ordinary notebook
-- **WHEN** the exact notebook readiness, complete local history, empty selected/history state and ordinary mode guards pass under existing custody
-- **THEN** personalization may change only its configuration target without changing notebook metadata, records or media or repairing storage.
-
-#### Scenario: Legacy selected or unsupported notebook
-- **WHEN** legacy format2/3 or a busy, incomplete, nonordinary or selected/retained notebook is supplied
-- **THEN** the existing refusal categories are retained without fallback, configuration publication or source repair.
+- **WHEN** unrelated fields are omitted, sparse or explicitly null and the owner saves the personalization setting
+- **THEN** those declarations retain their existing values and representation
 
 ### Requirement: Honest reload and request snapshot boundary
-The maintenance report SHALL distinguish verified disk reload from running-runtime activation, reporting restart-required rather than claiming the running Reader/Writer changed. Validated preference snapshots SHALL be immutable; new verified loads may produce a new snapshot without mutating an in-flight snapshot. This preference SHALL NOT represent operation/safety grants or rewrite request/history.
 
-#### Scenario: Snapshot before and after reload
-- **WHEN** a saved preference is validated and loaded after a prior snapshot was taken
-- **THEN** the new snapshot reflects the setting while the prior snapshot remains unchanged, with receiving-buddy/provider/sync qualification explicitly separate.
+Buddy SHALL capture the effective verified personalization once for each accepted ordinary Reader or Writer request, including a preset or a continued conversation. Request acceptance SHALL use the latest published preference without waiting for a concurrent save to finish. A request SHALL retain that value through completion. After a verified save, the next accepted request in the same process SHALL use the new preference. A disable, clear or valid empty value SHALL remove its effect. Reloading personalization SHALL leave the rest of the running configuration intact. The save acknowledgement SHALL describe verified disk state without claiming a response has used it.
+
+#### Scenario: Change during one answer
+
+- **WHEN** Manager verifies a save after one request starts and before the next is accepted
+- **THEN** the first finishes with its original preference and the next uses the verified new value without a restart or additional provider call to reload it
+
+#### Scenario: Configuration cannot be validated
+
+- **WHEN** the preferred value cannot be read as a complete valid update
+- **THEN** the ordinary request can use the last verified preference and no private text is exposed in diagnostics
+
+#### Scenario: Selected configuration stays isolated
+
+- **WHEN** an operation receives a preference from an admitted selection or prepared source
+- **THEN** a different ordinary configuration cannot override its selected value or change the established admission decision
 
 ### Requirement: Existing personalization report and custody compatibility
 Personalization maintenance SHALL preserve its existing version1 input/report and public Report API, private text/readback and uncertainty semantics. The Store lease SHALL span the mutation and verified readback; report output SHALL remain historical data after that lease ends. Output failure SHALL NOT trigger another publication or imply rollback, running activation or output-held custody.

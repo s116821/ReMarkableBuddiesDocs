@@ -4,15 +4,15 @@ Manager already saves the shared preference through Buddy’s fixed personalizat
 
 ## Goals / Non-Goals
 
-The user should be able to finish one answer while changing how the next one reads. Apply the same rule to a Writer note or refinement. Retain the existing setting, editor, ownership checks and fixed provider/source permissions. This change covers the ordinary active configuration. Selected data retains its own authority; a global file cannot supply a different selection’s preferences.
+The user should be able to finish one answer while changing how the next one reads. Apply the same rule to a Writer note or refinement. Live editing applies to an existing saved configuration held by the ordinary Linux service. The first save on a default installation still uses its existing setup flow. Legacy Drive sync and selected notebook or memory configurations retain their existing ownership rules. The setting, editor and provider permissions stay the same.
 
 ## Decisions
 
 - Accept a verified save through the owner of the target configuration. The normal path must work while the service holds the Store lease. Reuse the existing guarded mutation and readback, including its size bound, expected revision and atomic replacement. The offline writer remains available when it owns the lease.
-- Capture the effective preference at acceptance of each request. Keep that value through all stages, including retrieval and formatting. An edit racing request acceptance may linearize on either side. Every request accepted after acknowledgement sees the saved value unless there has been a later edit.
-- Keep provider selection, routing, storage ownership and credentials fixed for the running process. Invalid or incomplete input retains the last good preference. A valid clear or disable removes its effect for the next request.
+- The live owner publishes an immutable preference after verifying the saved bytes. A request takes the latest published value at acceptance and keeps it until it finishes. Opening a conversation does not require rereading the file or waiting for a save. If a request begins during a save it may use the preceding preference. Every request accepted after acknowledgement sees the saved value unless there has been a later edit.
+- Keep provider selection, routing, storage ownership and credentials fixed for the running process. Only a verified preference-only write by the same owner can advance an in-flight operation’s configuration revision. An unrelated file replacement keeps the original refusal. A valid clear or disable removes the preference for the next request.
 - Manager opts into the extended response on its fixed personalization invocation with `REMARKABLE_BUDDIES_PERSONALIZATION_NEXT_REQUEST=1`. Older Buddy versions ignore the variable. An older Manager omits it and receives the existing version-1 behavior, including Busy for an occupied Store. No request needs to be replayed to discover a version.
-- The `next-request` disposition confirms a verified save for a compatible receiver. It does not identify an answer that has already used the change. A disk-only response keeps `unverified`; older installations may return `restart-required`. Manager uses the existing save status to communicate the distinction.
+- Manager displays `next-request` when the running Buddy verifies the save and publishes the preference. A successful `unverified` reply confirms only the saved file. The offline writer returns `restart-required`, as do older installations after a successful write. Manager reports each outcome through its existing save status.
 
 ## Risks / Trade-offs
 

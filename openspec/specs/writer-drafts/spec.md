@@ -76,3 +76,17 @@ retry or claim no remote cost. Errors SHALL use sanitized fixed outcomes.
 #### Scenario: Input changes before preparation
 - **WHEN** conversation history or the selected draft changes after input assembly begins and before preparation commits
 - **THEN** preparation must remain bound to the root captured before its reads and the exact selected draft content, refusing stale input instead of guarding new state while sending old text.
+
+### Requirement: Writer keeps one preference per generation or refinement
+
+Writer SHALL capture the effective preference when it accepts a new generation or refinement and supply it once as separate configuration context. Direct, preset and conversation routes SHALL follow the same request boundary. The exact request, source, draft and visible history SHALL retain their established meanings and permissions.
+
+#### Scenario: Edit between a note and its refinement
+
+- **WHEN** the user changes their saved preference after a note starts and before asking Writer to revise it
+- **THEN** the original note finishes under its original preference and the new refinement uses the changed preference without restarting Buddy or rewriting the prior request
+
+#### Scenario: Disabled before Writer accepts the request
+
+- **WHEN** a verified disable or clear has completed before a new Writer request
+- **THEN** the provider request contains no personalization part and preserves the prior source, task and export permissions
