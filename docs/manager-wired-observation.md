@@ -1,50 +1,38 @@
 # Manager wired read-only observation
 
-The bounded REM-41 observation slice gives the shared Angular UI a versioned
-host adapter for explicit Linux USB/SSH reads. It returns observed tablet model,
-firmware, architecture, boot identity and Buddy OS service state. Installed package
-version, provenance and compatibility remain unknown; installation stays disabled.
-It does not establish full REM-41 installer acceptance.
+The shared Manager UI reads tablet model, firmware, architecture, boot identity
+and Buddy service state over direct USB on configured Linux and Windows hosts.
+Follow the component [setup guide](https://github.com/s116821/RemarkableBuddiesManager/blob/main/docs/wired-observation.md)
+or [Windows USB setup](https://github.com/s116821/RemarkableBuddiesManager/blob/main/docs/wired-observation.md#windows-usb-setup).
 
-Follow the public component [setup and verification guide](https://github.com/s116821/RemarkableBuddiesManager/blob/main/docs/wired-observation.md).
-Linux needs a user-owned Python environment with pinned Paramiko, iproute2/sysfs
-and interface-bound socket support, independently verified SSH host-key trust and
-protected authorized key configuration. Private tools/accounts are not prerequisites.
-No credential, target, file or arbitrary command enters through the renderer.
+The Installed Buddy display reads a local Vellum package record and flags an
+exact firmware mismatch when the observed firmware is consistent. Package
+signature, executable ownership and service state have separate evidence.
+Installation stays disabled.
 
-The host verifies USB parent/vendor/product, interface generation/carrier/driver,
-source address, ordinary and constrained on-link routes, and actual
-SO_BINDTODEVICE readback before connection. It verifies the SSH host-key pin
-before authentication. Netlink notifications plus periodic revalidation invalidate
-changed USB/route identity. Reads have an absolute deadline, output limits and
-known-file consistency checks; no Buddy command, admin API or Vellum executable
-is invoked. Unknown state is not installation eligibility.
+The host verifies the USB device and on-link route, binds the connection to the
+selected interface, and verifies the SSH host-key pin before authentication.
+Reads have a deadline, byte limits and fixed file paths. Package observation
+reads the database without launching Vellum.
 
-Electron exposes narrow observation/cancel IPC only to the owned top-level UI.
-The browser path is an explicitly launched loopback helper serving the same built
-Angular UI with exact Host/Origin, session-cookie and fixed-action checks. A remote
-page or ordinary static deployment does not acquire tablet access. The user chooses
-Read tablet state and can disconnect. Successful observations poll; failures,
-changed boot/interface identity or cancellation clear current state and require
-explicit reconnection. Late results cannot restore stale state.
+Electron exposes narrow observation and cancel actions to its UI. The browser
+requires a user-launched loopback helper. Choose **Read tablet state** after host
+setup. Successful observations refresh automatically. A failed read, an identity
+change or cancellation clears the current state and requires explicit reconnection.
 
-Local fixtures cover route, trust-before-authentication, bounded SFTP reads,
-fixed OS metadata alias, deadline/cancellation, active identity invalidation and
-helper boundaries. Shared browser/helper and unpackaged/packaged Electron paths
-have use-path checks. Linux RM1 read-only observation on October 8, 2026 found
-reMarkable 1.0, firmware 3.28.0.172 and armv7l; the Buddy unit was not found/inactive.
-This does not prove package absence, firmware compatibility, installation safety
-or Windows/RM2/Paper Pro qualification. Windows native transport explicitly refuses
-until its separate USB/interface-constrained implementation and hardware checks.
+Local fixtures cover trust, bounded reads, cancellation, identity invalidation
+and both hosts. Linux RM1 read-only observation was verified on October 8, 2026.
 
-Current installer work still follows one Vellum-local package owner from official
-Git-tagged Buddy artifacts; public catalog inclusion remains delayed post-1.0.
-Observation neither installs/bootstrap Vellum nor changes services, accounts,
-firmware or data. Existing completed release-preview and offline/published-ARM
-qualification contracts remain independent.
+The shipped Windows v0.41.2 browser helper and Electron observed an RM2 over
+direct USB on November 25, 2026. In a later read-only check, packaged Electron
+and the paired browser at Manager `c01b0e7e` both read RM2 firmware `3.29.2.1`,
+showed Buddy `0.79.0_pre9-r0` recorded by Vellum, and reported the service missing
+and inactive. Both showed the package's exact firmware requirement of `3.28.0.172`
+as a mismatch and kept installation disabled. Broader hardware, cable and
+competing-route checks remain separate. [Windows package display verification](https://github.com/s116821/ReMarkableBuddiesManager/pull/90#issuecomment-7276291370)
 
-The canonical capability is
-[manager-wired-observation](../openspec/specs/manager-wired-observation/spec.md), with
-[completed planning and attributed evidence](../openspec/changes/archive/2026-10-08-manager-wired-observation/verification.md).
-Implementation and integration reviews accept this bounded source. Final exact-pair
-lifecycle review, current CI and coordinated delivery precede merge.
+Observation leaves services, accounts, firmware and tablet data untouched. Release
+preview and ARM package qualification have separate contracts.
+
+See the [canonical wired observation contract](../openspec/specs/manager-wired-observation/spec.md)
+and the [original Linux verification](../openspec/changes/archive/2026-10-08-manager-wired-observation/verification.md).
