@@ -2,9 +2,10 @@
 
 ## Purpose
 
-Describe the completed bounded Linux USB/SSH observation capability through shared
-Angular browser/helper and Electron hosts. It does not qualify native Windows,
-physical cable removal, RM2/Paper Pro, compatibility, package ownership or installation.
+Describe bounded USB/SSH observation on configured Linux and Windows through the
+shared Angular browser helper and Electron hosts. Device-specific verification,
+package ownership, compatibility qualification and installation have separate
+contracts.
 
 ## Requirements
 
