@@ -27,6 +27,15 @@ baseline. No automatic retry follows a possibly sent write. A concurrent edit
 inside the same group between read and write can still lose under provider LWW;
 this limitation is explicit and is not presented as conditional-write safety.
 
+Capacities documents `4xx` as unaccepted requests and `429` as a rejected
+operation. Apply that contract only to a definitive final response from the
+actual create or update. Store the refusal for the original effect. A later
+deliberate export under the same correlation needs its own effect ID and fresh
+admission. Preserve the known object and verified group on update refusal.
+If a write may have been accepted, keep the original recovery protections,
+including when the subsequent read fails.
+[Capacities errors](https://developers.capacities.io/api/overview/errors) · [Rate limiting](https://developers.capacities.io/api/overview/rate-limiting)
+
 Before either create or update, require exactly one RootPage structure and one
 `content` property definition with `writable: true`. Create additionally checks
 the title and selected tags. A content-only update does not require those omitted
