@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Enable device backup after local use
-The existing Backup & sync flow SHALL offer an explicit isolated-backup choice to an eligible user with an unset or local-only mode, including before first tablet authorization. The host SHALL inspect the wired destination and pass Buddy's original conditional choice. Choosing the mode, saving the Drive grant, and preparing the provider root SHALL have distinct outcomes.
+The existing Backup & sync flow SHALL let an eligible user start setup with an unset or local-only mode, including before first tablet authorization. To enable backup, the host SHALL use the verified protected grant binding and the wired Store's current token for the explicit isolated choice. Saving the Drive grant, choosing isolated mode, and preparing the provider root SHALL have distinct outcomes.
 
 #### Scenario: Connecting Drive after using Buddy offline
 - **WHEN** the user chooses backup on an already used ordinary notebook Store
