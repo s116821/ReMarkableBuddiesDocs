@@ -14,10 +14,10 @@ The ordinary Reader SHALL capture one verified preference at question acceptance
 
 #### Scenario: Edit between recognition and answer
 
-- **WHEN** Manager changes the preference after a question starts and before Reader finishes verification or answer generation
+- **WHEN** the running Buddy verifies and publishes a Manager edit after a question starts and before Reader finishes verification or answer generation
 - **THEN** that answer uses the preference from acceptance and the following accepted question uses the new one
 
 #### Scenario: Clear after an answer
 
-- **WHEN** the user disables or clears their preference before the next question
+- **WHEN** the running Buddy verifies and publishes a disable or clear before it accepts the next question
 - **THEN** the next answer has no personalization text, its visible conversation and source are unchanged and the ordinary default provider sequence is preserved

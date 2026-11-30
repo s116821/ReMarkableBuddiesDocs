@@ -49,17 +49,22 @@ The fixed inspect/set/disable/clear commands SHALL select one explicit configura
 
 ### Requirement: Honest reload and request snapshot boundary
 
-Buddy SHALL capture the effective verified personalization once for each accepted ordinary Reader or Writer request, including a preset or a continued conversation. Request acceptance SHALL use the latest published preference without waiting for a concurrent save to finish. A request SHALL retain that value through completion. After a verified save, the next accepted request in the same process SHALL use the new preference. A disable, clear or valid empty value SHALL remove its effect. Reloading personalization SHALL leave the rest of the running configuration intact. The save acknowledgement SHALL describe verified disk state without claiming a response has used it.
+Buddy SHALL capture the effective personalization once for each accepted ordinary Reader or Writer request, including a preset or continued conversation. Request acceptance SHALL use the latest preference the running owner has published, or the startup preference before its first publication. A request SHALL retain that value through completion and SHALL NOT wait for a concurrent save. After the running owner verifies and publishes a change, the next request it accepts SHALL use that preference. A published disable, clear or valid empty value SHALL remove its effect. A disk-only acknowledgement SHALL confirm only the saved file. Reloading the preference SHALL leave the rest of the running configuration intact.
 
 #### Scenario: Change during one answer
 
-- **WHEN** Manager verifies a save after one request starts and before the next is accepted
+- **WHEN** the running owner verifies and publishes a Manager edit after one request starts and before the next is accepted
 - **THEN** the first finishes with its original preference and the next uses the verified new value without a restart or additional provider call to reload it
 
 #### Scenario: Configuration cannot be validated
 
 - **WHEN** the preferred value cannot be read as a complete valid update
 - **THEN** the ordinary request can use the last verified preference and no private text is exposed in diagnostics
+
+#### Scenario: Exact configuration revision during a request
+
+- **WHEN** the running owner verifies a personalization-only edit while an operation still uses the saved configuration
+- **THEN** its configuration revision check accepts the verified new bytes and rejects an out-of-band rewrite with different bytes, even when its JSON is equivalent
 
 #### Scenario: Selected configuration stays isolated
 
