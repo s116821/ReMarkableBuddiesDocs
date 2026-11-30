@@ -36,7 +36,7 @@ The fixed inspect/set/disable/clear commands SHALL select one explicit configura
 
 ### Requirement: Honest reload and request snapshot boundary
 
-Buddy SHALL capture the effective personalization once for each accepted ordinary Reader or Writer request, including a preset or continued conversation. Request acceptance SHALL use the latest preference the running owner has published, or the startup preference before its first publication. A request SHALL retain that value through completion and SHALL NOT wait for a concurrent save. After the running owner verifies and publishes a change, the next request it accepts SHALL use that preference. A published disable, clear or valid empty value SHALL remove its effect. A disk-only acknowledgement SHALL confirm only the saved file. Reloading the preference SHALL leave the rest of the running configuration intact.
+Buddy SHALL capture the effective personalization once for each accepted ordinary Reader or Writer request, including a preset or continued conversation. Request acceptance SHALL use the latest preference the running owner has published, or the startup preference before its first publication. Request acceptance SHALL capture the preference without waiting for a concurrent save. The request SHALL retain that preference through completion. After the running owner verifies and publishes a change, the next request it accepts SHALL use that preference. A published disable, clear or valid empty value SHALL remove its effect. A disk-only acknowledgement SHALL confirm only the saved file. Reloading the preference SHALL leave the rest of the running configuration intact.
 
 #### Scenario: Change during one answer
 
