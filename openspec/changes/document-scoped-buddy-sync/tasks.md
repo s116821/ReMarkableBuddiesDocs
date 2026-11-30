@@ -397,6 +397,13 @@ open.
 - [x] Independently reviewed the bounded `54fc5a2` package increment as composed in Buddy `95b7544`, with paired Docs `1606f475`; no findings. The exact Buddy [Linux Checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/43558125345/job/132335556112) pass all four package tests, including the Unix-only lost rename-acknowledgment fault, original-marker recovery and replay refusal. Full source CI and paired Docs CI pass. Installed/provider/device and Manager transfer qualification remain separate.
 - [ ] Keep additional archive generations, provider publication and the Manager replacement workflow open pending their own acceptance.
 
+## Enable isolated backup after local notebook use
+
+- [ ] Verify a normal Reader or Writer first use, the subsequent explicit mode choice, and a further local edit after reopening Buddy. Inspect the original and later data in a data-only format-6 package. Retain format-1 compatibility and shared-store refusal.
+- [ ] Verify the existing Manager setup flow can select the mode before provisioning and route verified data through the matching restore owner. Check original-device restore and separately confirmed portable preferences.
+- [ ] Verify clean replacement with a distinct actor, including original record attribution, a new destination edit, reopen, rollback on failure, and no replay of imported native actions or exports. Keep this path separate from same-actor notebook restore.
+- [ ] Exercise the connected provider and installed wired flows before closing the enclosing backup requirement.
+
 ## Ordinary isolated backup publication
 
 - [x] Review the [publisher proposal](isolated-backup-publication.md), namespace verification, original-attempt state, and ordinary runtime ownership.

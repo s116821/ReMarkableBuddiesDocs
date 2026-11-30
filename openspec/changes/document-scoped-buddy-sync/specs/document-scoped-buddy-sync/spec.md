@@ -95,7 +95,7 @@ Backup/sync SHALL include selected Buddy-owned history, bookkeeping, references,
 
 #### Scenario: Preparing an ordinary isolated backup snapshot
 - WHEN the ordinary Store prepares a snapshot under its current isolated-mode lease
-- THEN the existing format-1 archive preserves committed Buddy history and truthful media coverage, excludes device configuration and credentials, and an empty history produces no archive.
+- THEN its data archive matches the verified Store family (ordinary format 1 or ordinary notebook format 6), preserves committed Buddy history and truthful media coverage, excludes device configuration and credentials, and an empty history produces no archive.
 
 #### Scenario: Preparing an isolated backup that includes portable preferences
 - WHEN an ordinary isolated backup contains committed Buddy history and a valid saved configuration capture
@@ -104,6 +104,11 @@ Backup/sync SHALL include selected Buddy-owned history, bookkeeping, references,
 #### Scenario: Restoring backup data and portable preferences
 - WHEN the operator selects a verified isolated backup for explicit maintenance on a destination tablet
 - THEN each destination operation uses the matching verified component, and restoring Buddy data leaves the saved configuration alone until the operator separately confirms portable import.
+
+#### Scenario: Replacing a tablet that had existing notebook history
+- WHEN the user selects a complete isolated notebook backup for an explicitly confirmed clean destination with a distinct local actor
+- THEN the restored conversations, export correlations, memory and handwriting records retain their original revision identities and attribution after restart. New local work uses the destination actor. Imported bindings, pending operations and export receipts cannot by themselves dispatch a native or external operation.
+- AND a failed validation or interrupted preparation leaves the original destination active. On ambiguous activation, status checks the original restore before another write.
 
 ### Requirement: File/OS management status and protected restore
 Versioned file/OS contracts SHALL expose mode/identities, committed/applied revisions, generation, successful-sync time, pending/offline/auth/contention/replacement/recovery state and media coverage. Selected backup restore SHALL be an explicit validated hardwired maintenance transaction with rollback and new local actor identity; no Buddy service API SHALL be introduced.

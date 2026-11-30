@@ -9,6 +9,7 @@ REM-36 provides immutable records, causal branches, recovery bundles and a bound
 ## Scope
 
 - Explicit local-only, isolated device backup and selected shared-group modes, with distinct identities and namespaces. Manager-to-tablet control and restore use hardwired transport; internet access for optional cloud storage remains allowed.
+- A reader who has already used Buddy offline can enable device backup in Manager. The first backup includes that reader's existing notebook history, and subsequent edits use the same local Store. A replacement tablet restores the selected history under its own identity.
 - Buddy-owned durable history, bookkeeping, source references and export correlations grouped by logical source document; independent stable keys for subject memory, handwriting and portable configuration. Domain schemas remain owned by REM-37/24/26/53.
 - Reuse REM-36 envelopes, content-addressed objects, media coverage, recovery validation, credentials and worker bounds. Add only the aggregate selection, conditional publication and local operation-fencing contracts needed for shared mode.
 - Candidate Drive mechanism: immutable commit slots identified by provider-generated IDs known to all writers of the accepted base. A bounded metadata-only create pointing to a preverified immutable descriptor chooses the winner; no mutable shared head or distributed lease is proposed. Provider qualification remains a gate, with explicit fail-closed behavior if a claimed slot is incomplete or invalid.

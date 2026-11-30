@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Explicit isolated backup root provisioning
-The host SHALL expose one bounded explicit provisioning command for a chosen ordinary format-1 isolated backup. It SHALL use an existing Store, an original conditional mode token and an original operation UUID. Normal mode inspection, choice and startup SHALL NOT create a provider root. The control SHALL respect Store Busy state without stopping the service.
+The host SHALL expose one bounded explicit provisioning command for a chosen ordinary isolated backup on a format-1 Store or a format-6 notebook Store. It SHALL use an existing Store, an original conditional mode token and an original operation UUID. Normal mode inspection, choice and startup SHALL NOT create a provider root. The control SHALL respect Store Busy state without stopping the service.
 
 #### Scenario: First provisioning for a chosen backup
 - **WHEN** an explicit request matches current ordinary isolated mode and a qualified protected tablet grant
@@ -26,7 +26,11 @@ The host SHALL expose one bounded explicit provisioning command for a chosen ord
 ## MODIFIED Requirements
 
 ### Requirement: Ordinary startup respects chosen mode
-Normal ordinary Reader startup SHALL admit absent or LocalOnly mode with compatible legacy sync and nonselected data. It SHALL also admit ordinary format-1 isolated mode for local Reader and Writer when legacy sync and shared Reader and memory selection are absent. The admitted runtime SHALL hold its current mode and compatible Store data lifetimes through use. Unsupported mode or storage SHALL refuse before model, device or domain initialization. Mode metadata SHALL NOT grant sync, provider or native authority.
+Normal ordinary Reader startup SHALL admit absent or LocalOnly mode with compatible legacy sync and nonselected data. It SHALL also admit isolated mode on an ordinary format-1 Store or an ordinary format-6 notebook Store for local Reader and Writer when legacy sync and shared Reader and memory selection are absent. The admitted runtime SHALL hold its current mode and compatible Store data lifetimes through use. Unsupported mode or storage SHALL refuse before model, device or domain initialization. Mode metadata SHALL NOT grant sync, provider or native authority.
+
+#### Scenario: Enabling backup after the first local conversation
+- **WHEN** a user with an existing ordinary format-6 notebook Store explicitly chooses isolated backup from unset or local-only mode
+- **THEN** the conditional choice preserves the current Store, actor, generation and history. Reopening Buddy and saving a later turn works without a provider connection.
 
 #### Scenario: Shared choice precedes normal startup
 - **WHEN** the ordinary startup route encounters an explicit shared mode or selected data requiring a selected route
@@ -37,9 +41,9 @@ Normal ordinary Reader startup SHALL admit absent or LocalOnly mode with compati
 - **THEN** mode replacement or selected activation refuses until its mode and compatible data guards are released.
 
 #### Scenario: Isolated mode starts without qualified backup
-- **WHEN** ordinary format-1 isolated mode is admitted and the root, protected grant or provider is unavailable
+- **WHEN** ordinary isolated mode is admitted and the root, protected grant or provider is unavailable
 - **THEN** local use remains available. Redacted isolated health describes available evidence. Unqualified applications refuse before credential access, and existing verified backup identity is preserved when valid local custody supplies it.
 
 #### Scenario: A verified isolated root is available to the Worker
 - **WHEN** the exact current admission, protected qualified grant, saved Config and recorded root can be verified
-- **THEN** the existing Worker may publish the original format-1 package through the admitted binding. Startup and the Worker do not create or choose another root.
+- **THEN** the existing Worker may publish the isolated package for the verified Store family through the admitted binding. Startup and the Worker do not create or choose another root.

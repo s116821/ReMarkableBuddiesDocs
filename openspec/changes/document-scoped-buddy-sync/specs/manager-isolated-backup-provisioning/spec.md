@@ -1,5 +1,16 @@
 ## ADDED Requirements
 
+### Requirement: Enable device backup after local use
+The existing Backup & sync flow SHALL offer an explicit isolated-backup choice to an eligible user with an unset or local-only mode, including before first tablet authorization. The host SHALL inspect the wired destination and pass Buddy's original conditional choice. Choosing the mode, saving the Drive grant, and preparing the provider root SHALL have distinct outcomes.
+
+#### Scenario: Connecting Drive after using Buddy offline
+- **WHEN** the user chooses backup on an already used ordinary notebook Store
+- **THEN** Manager can complete the choice on that Store and show the next setup step. Signing in or saving the grant alone never chooses a mode.
+
+#### Scenario: Restoring a downloaded notebook backup on its original installation
+- **WHEN** Manager verifies the isolated marker, data member and inventory, and the user previews data restore on a compatible existing destination
+- **THEN** Manager routes verified format 1 to ordinary restore and verified format 6 to notebook restore. Each retains the original preview, explicit confirmation and status flow. Preferences remain a separate choice.
+
 ### Requirement: Manager retains the original isolated provisioning intent
 The privileged Manager host SHALL prepare an isolated root operation only from a successful existing isolated-mode inspect report. It SHALL retain the original operation UUID, conditional input and snapshot privately before dispatching the fixed Buddy command. A renderer SHALL NOT supply credentials, conditional tokens, provider IDs, commands or paths.
 
