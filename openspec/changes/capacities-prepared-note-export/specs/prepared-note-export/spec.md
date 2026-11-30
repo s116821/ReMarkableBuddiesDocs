@@ -25,6 +25,22 @@ The Capacities exporter SHALL verify the authorized space and writable destinati
 - **WHEN** the verified association already has a native object and the requested export would change it
 - **THEN** only a supported managed-group association may prepare one targeted update after exact baseline checks; legacy or conflicting representations send no mutation.
 
+### Requirement: Capacities write refusals settle only the rejected operation
+
+A final response from the actual create or update request that definitively establishes the provider rejected the write SHALL durably settle that operation as refused. The exporter SHALL retain the original operation result and SHALL NOT automatically resend the write. After the refusal condition clears, a deliberate export with a fresh effect ID under the same scoped correlation MAY proceed through ordinary admission and verification.
+
+#### Scenario: The write receives a definitive rejection
+
+- **WHEN** the actual create or update receives a final Capacities `4xx` rejection under the documented API contract, including a `429` rate-limit rejection
+- **THEN** the exporter records the operation as refused and replay returns that result without a mutation.
+- **AND** a refused update retains the original verified object and managed-group baseline for a later deliberate attempt.
+
+#### Scenario: The write may have been accepted
+
+- **WHEN** dispatch is uncertain, the request times out, the write returns `5xx` or an unusable success acknowledgment, or a read fails after a potentially accepted write
+- **THEN** the original operation retains its uncertain-write protections and reconciliation SHALL NOT resend it.
+- **AND** a later read error, including a `4xx`, does not establish that the original write was refused.
+
 ### Requirement: Writer dispatch retains the selected source and existing export owner
 
 Writer and notebook export flows SHALL use the selected provider's scoped association key for pending lookup and retain their existing Store export owner through dispatch and reconciliation. Admission SHALL bind the selected draft, source provenance, portable correlation, effect operation and provider scope. The original cancellation and deadline SHALL remain effective. The exporter SHALL revalidate the selected source immediately before polling a write. Existing Mem entrypoints SHALL remain compatible and no provider version or conditional-update guarantee SHALL be synthesized for Capacities.
