@@ -1,0 +1,44 @@
+## MODIFIED Requirements
+
+### Requirement: Guarded existing-writer maintenance
+
+The fixed inspect/set/disable/clear commands SHALL select one explicit configuration, bound and validate mutation input, compare the whole-file revision, atomically replace only the personalization member and verify the exact setting and digest on disk. The owner of the ordinary Store SHALL retain exclusive custody across the mutation and its readback. A compatible running service SHALL permit the same guarded edit through that owner. An unrelated or unverified owner SHALL keep the original Busy or refusal result. The operation SHALL preserve unrelated raw values, sparse and null declarations, and the existing legacy format1 and ready ordinary notebook4 admissions. Legacy2/3 and unsupported, missing, incomplete or selected notebook state SHALL retain their previous refusals.
+
+#### Scenario: Mutation and verified readback
+
+- **WHEN** the command receives the current revision and a valid set, disable or clear for a supported ordinary Store
+- **THEN** the owner changes only the selected preference and reports success only after the exact setting and file digest have been read back without logging any prompt text
+
+#### Scenario: Live save and stale revision
+
+- **WHEN** two commands present the same disk revision to a running service that owns the configuration
+- **THEN** at most one change commits and a stale request cannot replace it, including if an answer is in progress
+
+#### Scenario: Refusal outside ordinary ownership
+
+- **WHEN** the owner, target configuration, format, notebook readiness, permissions or input cannot be verified
+- **THEN** the operation refuses without starting a second writer, repairing storage or publishing configuration
+
+#### Scenario: Unrelated saved declarations remain unchanged
+
+- **WHEN** unrelated fields are omitted, sparse or explicitly null and the owner saves the personalization setting
+- **THEN** those declarations retain their existing values and representation
+
+### Requirement: Honest reload and request snapshot boundary
+
+Buddy SHALL capture the effective verified personalization once for each accepted ordinary Reader or Writer request, including a preset or a continued conversation. A request SHALL retain that value through completion. After a verified save, the next accepted request in the same process SHALL use the new preference. A disable, clear or valid empty value SHALL remove its effect. Reloading personalization SHALL leave the rest of the running configuration intact. The save acknowledgement SHALL describe verified disk state without claiming a response has used it.
+
+#### Scenario: Change during one answer
+
+- **WHEN** Manager verifies a save after one request starts and before the next is accepted
+- **THEN** the first finishes with its original preference and the next uses the verified new value without a restart or additional provider call to reload it
+
+#### Scenario: Configuration cannot be validated
+
+- **WHEN** the preferred value cannot be read as a complete valid update
+- **THEN** the ordinary request can use the last verified preference and no private text is exposed in diagnostics
+
+#### Scenario: Selected configuration stays isolated
+
+- **WHEN** an operation receives a preference from an admitted selection or prepared source
+- **THEN** a different ordinary configuration cannot override its selected value or change the established admission decision

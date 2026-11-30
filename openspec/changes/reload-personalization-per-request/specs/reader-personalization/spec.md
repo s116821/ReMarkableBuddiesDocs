@@ -1,0 +1,23 @@
+## REMOVED Requirements
+
+### Requirement: Immutable startup preference and default preservation
+
+**Reason**: The process-wide copy prevents an edit from affecting the next question.
+
+**Migration**: A request keeps its own accepted preference. Older saved settings remain valid.
+
+## ADDED Requirements
+
+### Requirement: Reader keeps one preference per question
+
+The ordinary Reader SHALL use one validated preference snapshot from question acceptance through answering. The existing independent question verification and separate receiving context SHALL retain the exact question, routing and memory admission. An empty, disabled or absent preference SHALL preserve the existing provider sequence.
+
+#### Scenario: Edit between recognition and answer
+
+- **WHEN** Manager changes the preference after a question starts and before Reader finishes verification or answer generation
+- **THEN** that answer uses the preference from acceptance and the following accepted question uses the new one
+
+#### Scenario: Clear after an answer
+
+- **WHEN** the user disables or clears their preference before the next question
+- **THEN** the next answer has no personalization text, its visible conversation and source are unchanged and the ordinary default provider sequence is preserved
