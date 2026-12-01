@@ -333,7 +333,8 @@ page PNG retained by the installed Reader. The input owner must identify this
 sample explicitly. An image ordinal continues to name an individual ImageUse.
 The receiver checks the current revisions of the original capture and its
 interpreted user turn, the page's position at capture time, and the binding
-between that source page and the open Buddy conversation. It reads only the
-original PNG and applies the same size, format and confirmation limits as
-other samples. The question's existing turn and source stay intact. Typing an
-ordinary follow-up never confirms a handwriting sample.
+between that source page and the open Buddy conversation. The only image
+needed is the original PNG, under the existing size and format limits. The
+store checks the conversation, binding, turn and capture revisions together
+when saving the correction. The saved sample names the original user turn
+and its source. Ordinary typed follow-ups continue as conversation turns.
