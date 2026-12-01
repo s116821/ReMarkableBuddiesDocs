@@ -235,10 +235,25 @@ same grant digest. Supported tablet grants must continue to refresh across
 process restart from the installed material. If Google returns a different
 refresh token, verify the account with the returned bearer and install only
 the replacement refresh token through the protected credential writer. Pin
-the exact private file and current mode before the exchange. A disconnected
-or replaced grant, a historical mode, or failed disk readback prohibits
-using the replacement for backup. Ordinary bearer renewal leaves the file
-untouched. Verify restart with a provider that refuses the superseded token.
+the exact private file, config and current mode before each exchange. A
+disconnected or replaced grant or failed disk readback prohibits using the
+replacement for backup. Ordinary bearer renewal leaves the file untouched.
+Verify restart with a provider that refuses the superseded token.
+
+A historical readback must never exchange the active refresh token. It can
+observe its original root using an unexpired installed bearer after Google's
+token-information endpoint confirms the expected application audience, app-data
+scope and expiry and Drive confirms the account. An expired or unverified
+bearer returns authorization required. Only a current provisioning operation
+or Worker can renew an admitted grant.
+
+If account verification temporarily fails after rotation, retain the returned
+tokens in private memory and retry the identity read within the existing
+operation budget. Never resend the superseded token to recover that response.
+The resident Worker can finish the pending install on its next step. If the
+one-shot owner exits, the response expires or the process dies before the
+replacement is durable, a fresh grant can be necessary. A stored replacement
+must survive a normal restart before the backup is considered available.
 
 1. Validate or resume the prepared original under exclusive Store ownership.
    Take the exact current mode lease for mutation. After verifying the
