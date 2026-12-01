@@ -401,7 +401,9 @@ open.
 
 - [ ] Verify a normal Reader or Writer first use, the subsequent explicit mode choice, and a further local edit after reopening Buddy. Inspect the original and later data in a data-only format-6 package. Retain format-1 compatibility and shared-store refusal.
 - [ ] Verify the existing Manager setup flow can select the mode before provisioning and route verified data through the matching restore owner. Check original-device restore and separately confirmed portable preferences.
-- [ ] Verify clean replacement with a distinct actor, including original record attribution, a new destination edit, reopen, rollback on failure, and no replay of imported native actions or exports. Keep this path separate from same-actor notebook restore.
+- [x] Restore a notebook onto an empty Store with a different actor through the Buddy command. Verify the original turn and image after reopen, preserve the original author of imported feedback, append a turn under the new actor, and export both turns again. Verify that interruption before activation preserves the previous generation and that startup recovers the original plan after interruption before or after activation. [Command and recovery results](https://github.com/s116821/ReMarkableBuddies/pull/261#issuecomment-7296026057)
+- [x] Exercise the same-tablet restore in the Windows browser and the replacement-tablet confirmation in Electron using sample backups and tablet responses. Verify that the status check reuses the confirmed request. [Manager UI results](https://github.com/s116821/ReMarkableBuddiesManager/pull/94#issuecomment-7295668401)
+- [ ] Verify on a connected replacement tablet that restoring the notebook does not repeat imported native actions or note exports.
 - [ ] Exercise the connected provider and installed wired flows before closing the enclosing backup requirement.
 
 ## Ordinary isolated backup publication
