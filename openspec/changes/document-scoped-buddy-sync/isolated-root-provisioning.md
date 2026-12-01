@@ -232,9 +232,13 @@ adapter keeps refresh results in process and compares the exact original
 protected file revision before and after refresh and before dispatch. A
 replacement ends this invocation's authority even when it projects the
 same grant digest. Supported tablet grants must continue to refresh across
-process restart from the installed material. Any provider refresh-token
-rotation that requires installing a new durable grant belongs to the
-protected installer boundary and must be covered in qualification.
+process restart from the installed material. If Google returns a different
+refresh token, verify the account with the returned bearer and install only
+the replacement refresh token through the protected credential writer. Pin
+the exact private file and current mode before the exchange. A disconnected
+or replaced grant, a historical mode, or failed disk readback prohibits
+using the replacement for backup. Ordinary bearer renewal leaves the file
+untouched. Verify restart with a provider that refuses the superseded token.
 
 1. Validate or resume the prepared original under exclusive Store ownership.
    Take the exact current mode lease for mutation. After verifying the
