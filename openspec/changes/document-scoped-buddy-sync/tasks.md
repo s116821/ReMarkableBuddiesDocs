@@ -397,6 +397,15 @@ open.
 - [x] Independently reviewed the bounded `54fc5a2` package increment as composed in Buddy `95b7544`, with paired Docs `1606f475`; no findings. The exact Buddy [Linux Checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/43558125345/job/132335556112) pass all four package tests, including the Unix-only lost rename-acknowledgment fault, original-marker recovery and replay refusal. Full source CI and paired Docs CI pass. Installed/provider/device and Manager transfer qualification remain separate.
 - [ ] Keep additional archive generations, provider publication and the Manager replacement workflow open pending their own acceptance.
 
+## Enable isolated backup after local notebook use
+
+- [ ] Verify a normal Reader or Writer first use, the subsequent explicit mode choice, and a further local edit after reopening Buddy. Inspect the original and later data in a data-only format-6 package. Retain format-1 compatibility and shared-store refusal.
+- [ ] Connect the existing Manager setup flow to Buddy’s explicit isolated-backup choice over USB using the verified tablet grant binding and the original mode token. Verify the saved choice before provisioning. Check original-device restore and separately confirmed portable preferences.
+- [x] Restore a notebook onto an empty Store with a different actor through the Buddy command. Verify the original turn and image after reopen, preserve the original author of imported feedback, append a turn under the new actor, and export both turns again. Verify that interruption before activation preserves the previous generation and that startup recovers the original plan after interruption before or after activation. [Command and recovery results](https://github.com/s116821/ReMarkableBuddies/pull/261#issuecomment-7296026057)
+- [x] Exercise the same-tablet restore in the Windows browser and the replacement-tablet confirmation in Electron using sample backups and tablet responses. Verify that the status check reuses the confirmed request. [Manager UI results](https://github.com/s116821/ReMarkableBuddiesManager/pull/94#issuecomment-7295668401)
+- [ ] Verify on a connected replacement tablet that restoring the notebook does not repeat imported native actions or note exports.
+- [ ] Exercise the connected provider and installed wired flows before closing the enclosing backup requirement.
+
 ## Ordinary isolated backup publication
 
 - [x] Review the [publisher proposal](isolated-backup-publication.md), namespace verification, original-attempt state, and ordinary runtime ownership.

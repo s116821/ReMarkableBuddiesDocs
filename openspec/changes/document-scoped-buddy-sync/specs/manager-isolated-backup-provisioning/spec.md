@@ -1,5 +1,20 @@
 ## ADDED Requirements
 
+### Requirement: Enable device backup after local use
+The existing Backup & sync flow SHALL let an eligible user start setup with an unset or local-only mode, including before first tablet authorization. To enable backup, the host SHALL use the verified protected grant binding and the wired Store's current token for the explicit isolated choice. Saving the Drive grant, choosing isolated mode, and preparing the provider root SHALL have distinct outcomes.
+
+#### Scenario: Connecting Drive after using Buddy offline
+- **WHEN** the user chooses backup on an already used ordinary notebook Store
+- **THEN** Manager can complete the choice on that Store and show the next setup step. Signing in or saving the grant alone never chooses a mode.
+
+#### Scenario: Restoring a downloaded notebook backup on its original installation
+- **WHEN** Manager verifies the isolated marker, data member and inventory, and the user previews data restore on a compatible existing destination
+- **THEN** Manager routes verified format 1 to ordinary restore and verified format 6 to notebook restore. Each retains the original preview, explicit confirmation and status flow. Preferences remain a separate choice.
+
+#### Scenario: Restore a notebook backup to an empty replacement tablet
+- **WHEN** the verified data-only notebook backup belongs to a different actor and the user previews it on an initialized, empty, wired destination
+- **THEN** Manager uses the explicit replacement preview, identifies the destination before confirmation, and keeps that same source, tablet and operation through confirmation and status. A nonempty or shared destination refuses before changing its active data. The earlier tablet's credentials and native operations confer no authority on the replacement.
+
 ### Requirement: Manager retains the original isolated provisioning intent
 The privileged Manager host SHALL prepare an isolated root operation only from a successful existing isolated-mode inspect report. It SHALL retain the original operation UUID, conditional input and snapshot privately before dispatching the fixed Buddy command. A renderer SHALL NOT supply credentials, conditional tokens, provider IDs, commands or paths.
 
