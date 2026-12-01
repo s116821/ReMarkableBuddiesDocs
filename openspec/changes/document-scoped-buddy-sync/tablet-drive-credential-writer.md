@@ -45,12 +45,15 @@ quiesce the exact owner where requested, with verified release of the lock.
 If such a lifecycle is unavailable, report busy. Do not add an automatic
 Stop/Start, force release, or a credential-specific publisher lock. The legacy
 GoogleDrive refresh path can rewrite `drive.json`. An isolated qualified
-transport instead pins the exact on-disk revision and refreshes in memory.
-The writer runs no refresh and cannot race either production path while the
-Store is exclusively held. Any future caller that refreshes outside this
-Store lifetime must be brought under the same ownership before it is eligible
-for the installed workflow. Durable isolated refresh-token rotation and
-restart after provider rotation still require their own verified behavior.
+transport pins the exact on-disk revision and keeps the bearer and expiry in
+memory. If Google replaces the refresh token, the transport verifies the
+account with the returned bearer. The current isolated Store owner asks the
+protected writer to replace just that token. The writer compares the original
+file, config and mode, preserves the private permissions, and reads the
+replacement back before the transport adopts its revision. An intervening
+disconnect or replacement takes precedence even when the account is the same.
+Provider traffic occurs outside the Store mutation lock. Installed restart
+and provider qualification remain part of the unattended backup acceptance.
 
 ## Private request and result
 
