@@ -19,7 +19,7 @@ On Ubuntu 24.04 x64, use the Debian installer inside a verified Manager
 `sudo apt install ./manager-linux-x64.deb` from its directory. Launch
 **ReMarkableBuddies Manager** from the application menu. For USB access, use the
 environment in [wired observation setup](manager-wired-observation.md) and run
-`/opt/ReMarkableBuddiesManager/ReMarkableBuddiesManager`.
+`/usr/bin/remarkable-buddies-manager`.
 The package manager installs Chromium's sandbox helper with the ownership and
 permissions required for desktop startup.
 
