@@ -14,6 +14,15 @@ or every implementation editor on the landing page.
 
 ## Public setup and checks
 
+On Ubuntu 24.04 x64, use the Debian installer inside a verified Manager
+`manager-linux-x64.zip`. Extract `manager-linux-x64.deb` and run
+`sudo apt install ./manager-linux-x64.deb` from its directory. Launch
+**ReMarkableBuddies Manager** from the application menu. For USB access, use the
+environment in [wired observation setup](manager-wired-observation.md) and run
+`/opt/ReMarkableBuddiesManager/ReMarkableBuddiesManager`.
+The package manager installs Chromium's sandbox helper with the ownership and
+permissions required for desktop startup.
+
 Clone Manager normally or use the ecosystem's selective bootstrap. Use Node
 24.21.0, npm and Git. Then run `npm ci` and `npm start` for the browser;
 `npm run desktop` builds and opens Electron. No private tools, account or tablet
