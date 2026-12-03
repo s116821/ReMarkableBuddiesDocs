@@ -3,9 +3,9 @@
 The [Manager repository](https://github.com/s116821/RemarkableBuddiesManager)
 contains one Angular application delivered as a static browser app and an
 Electron desktop app. This is a **foundation preview**, not a completed tablet
-installer or updater. The base foundation has an unconfigured connection and
-unknown tablet version. The additive [wired observation slice](manager-wired-observation.md)
-adds explicit Linux read-only transport while preserving the installer gates.
+installer or updater. In the desktop app or local browser helper, select
+**Read tablet state** to check a tablet over USB. A standalone web deployment
+shows the connection setup guide. [Wired observation on Linux and Windows](manager-wired-observation.md)
 
 The shared renderer now organizes its supported capabilities by
 [user workflow](manager-workflows.md). The original foundation scope below remains

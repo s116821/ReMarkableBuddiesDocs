@@ -23,6 +23,14 @@ change or cancellation clears the current state and requires explicit reconnecti
 Local fixtures cover trust, bounded reads, cancellation, identity invalidation
 and both hosts. Linux RM1 read-only observation was verified on October 8, 2026.
 
+The desktop and local browser helper show **Tablet not checked** before the first
+read. Select **Read tablet state** to identify the attached tablet. **Disconnect**
+clears its details. The browser completed this sequence over USB on a physical
+reMarkable 1 running 3.28.0.172 on December 3, 2026.
+[Before the first read](evidence/manager-wired-observation/before-first-read.png) ·
+[After reading the RM1](evidence/manager-wired-observation/rm1-after-read.png) ·
+[Manager change](https://github.com/s116821/ReMarkableBuddiesManager/pull/102)
+
 The shipped Windows v0.41.2 browser helper and Electron observed an RM2 over
 direct USB on November 25, 2026. In a later read-only check, packaged Electron
 and the paired browser at Manager `c01b0e7e` both read RM2 firmware `3.29.2.1`,
