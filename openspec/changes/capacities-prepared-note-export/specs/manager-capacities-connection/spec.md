@@ -63,6 +63,12 @@ The tablet SHALL be the sole token redeemer, credential store, refresh owner and
 - **WHEN** a rotating refresh may have been consumed without durable replacement token bytes
 - **THEN** the grant remains fenced for reconnect and neither CLI nor daemon retries the old token or borrows another enrollment.
 
+#### Scenario: Capacities returns new credentials before the space check is interrupted
+
+- **WHEN** Capacities returns a valid replacement and a network error or a restart interrupts the subsequent space lookup
+- **THEN** the tablet has already saved the replacement privately under the original grant. While its access token is valid, a later export can repeat the read-only space lookup without another token exchange.
+- **AND** exports remain disabled until the lookup confirms the selected space. Disconnect may revoke the received replacement.
+
 #### Scenario: Disconnect or replacement consent
 
 - **WHEN** the user disconnects or reconnects
