@@ -14,13 +14,17 @@ The lower-right hold starts shared source intake in combined and Writer-only mod
 
 ## Current-page note
 
-Keep current-page generation distinct from the queued current-target route. When shared intent routing identifies an explicit request for a note about the current page, capture the observed source page with the existing SDK. Use that exact image and its page position for handwriting normalization. Retain the captured document and page in the conversation's source evidence. Honor cancellation during recognition and generation and recheck the page and its order before generation and placement. A blank or unreadable source cannot start note generation.
+Keep current-page generation distinct from the queued current-target route. When shared intent routing identifies an explicit request for a note about the current page, capture the observed source page with the existing SDK. Recognize writing and drawings together from that image in the existing call, using the active handwriting profile and its existing exclusion of the target image from reference examples. Preserve literal writing, including labels, and identify model observations of visible shapes and relationships separately in Writer's input. Keep both tied to the captured document, page and position. A drawing can supply usable evidence on its own.
+
+The capture includes the displayed page. Exclude recognizable toolbar controls, status elements, printed paper and the instruction to make the note from the source material. For example, on a ruled page with two handwritten labels joined by an arrow, both labels and the arrow belong in the evidence. The ruled lines do not. Preserve genuine source writing even if a word also occurs in the instruction. When the page contains no usable material, or the model cannot distinguish the subject from the instruction or screen furniture, end the action before generating or saving a note. Honor cancellation during recognition and generation and recheck the page and its order before generation and placement.
 
 Use the existing Writer note preset and draft runner. Keep its system instructions out of the visible conversation. Reuse the conversation bound to the source or start one for the captured source. Existing guarded placement opens or reuses the adjacent Buddy page.
 
 ## Circled-only note on a fresh source
 
 The same source submission can explicitly request a note from the circled part. Bind the interpreted request and selected geometry to that submission's original capture. Keep the exact request as one Writer turn. The regional runner masks pixels outside the selected geometry before recognition and saves its existing regional provenance and About description with the draft. Place the draft on the verified adjacent Buddy page, including when a fresh one-page notebook needs its first Buddy page. Ambiguous or missing geometry cannot select the current-page path.
+
+The source router can recognize a circled draft or save request even when it cannot locate the circle. It returns the handwritten request with an uncertain target. The adjacent conversation can then identify the selection as the problem. An unreadable or ambiguous request gets a clarification about the request itself. Both paths finish after routing.
 
 ## Whole-notebook source admission
 

@@ -590,6 +590,22 @@ When an ordinary installed Reader question introduces a recognized or explicitly
 - **WHEN** an ordinary typed turn continues a conversation with a stored subject
 - **THEN** only the continuation content is presented for that turn
 
+### Requirement: Real Reader requires a qualified RM1 profile
+
+The real Reader backend SHALL refuse an identified reMarkable 1 before opening
+touch, pen or framebuffer acquisition while its dedicated profile is
+unqualified. Passive SDK display reads SHALL NOT enable this backend.
+
+#### Scenario: RM1 has no qualified capture and navigation profile
+
+- **WHEN** the kernel identifies the device as a reMarkable 1 and the real Reader backend is requested
+- **THEN** Buddy returns an unsupported-profile error before opening hardware inputs or using a legacy RM2 framebuffer path.
+
+#### Scenario: Offline operation on an RM1
+
+- **WHEN** an existing offline maintenance or handwriting command is requested on an RM1
+- **THEN** that command keeps its existing entry point and does not construct the real Reader backend.
+
 ### Requirement: Oversized installed source capture ends only the current request
 
 The ordinary installed service SHALL use the complete guarded page order for source admission. A definite observation refusal SHALL end only the current request. An observed order above the pinned SDK's 17-page source capture limit SHALL end the request before CaptureSource, model dispatch, navigation or writing. The service SHALL retire the request connection and release the input guard while retaining the healthy owned runtime for a distinct subsequent gesture. A qualified capture and insertion remain subject to their existing identity and capability checks. A new conversation page still requires at most 16 existing pages.

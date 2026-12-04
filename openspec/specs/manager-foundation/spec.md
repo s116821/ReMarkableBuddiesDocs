@@ -10,13 +10,21 @@ behavior preserves REM-30 and reserves the 1.0 gate for REM-35.
 ## Requirements
 
 ### Requirement: Shared browser and desktop foundation
-The Manager SHALL render one Angular UI in browsers and Electron and SHALL state
-when tablet transport and installation/update/configuration features are unavailable.
+The Manager SHALL render one Angular UI in browsers and Electron. It SHALL distinguish an unchecked tablet from an unavailable host connection, and state when installation, updates or configuration are unavailable.
 
-#### Scenario: Start either supported host
-- **WHEN** a user opens the browser distribution or portable desktop distribution
-- **THEN** the same Manager screen identifies its host/version and shows tablet
-  connection as not configured, with no claim of installation or update success.
+#### Scenario: Open a host that can request a wired read
+- **WHEN** a user opens the desktop Manager or a browser origin eligible to use the local helper
+- **THEN** the Tablet screen identifies its host and shows that the tablet has not been checked. Opening the screen does not issue a tablet read or tell the user that setup is missing.
+
+#### Scenario: Open a browser without a wired transport
+- **WHEN** the browser origin cannot use the local helper, or the host reports missing setup after a read
+- **THEN** Manager shows the unconfigured connection and its setup guidance. No device or package is reported as observed.
+
+#### Scenario: Finish a read and disconnect
+- **WHEN** the wired read succeeds
+- **THEN** the screen shows the observed details and timestamp and removes the instruction to connect.
+- **WHEN** the user then selects Disconnect
+- **THEN** the screen clears the details and shows a normal disconnected state without a read-failure alert.
 
 ### Requirement: Restricted desktop boundary
 Electron SHALL isolate and sandbox the renderer, disable Node integration, deny
@@ -62,3 +70,25 @@ Public setup and checks SHALL not require private integrations or a tablet.
 #### Scenario: Public contributor builds Manager
 - **WHEN** a contributor follows the central guide with a normal public clone
 - **THEN** pinned setup and host/release tests are runnable with documented tools.
+
+### Requirement: Sandboxed Ubuntu desktop package
+
+The official Manager release SHALL offer a separate Linux x64 Debian package that launches the existing Electron desktop application with Chromium sandboxing on supported Ubuntu hosts.
+
+#### Scenario: Install the official Ubuntu desktop package
+
+- **WHEN** an operator installs the Debian package from the verified release download on Ubuntu 24.04
+- **THEN** the package manager SHALL install a root-owned, non-user-writable Manager application and Chromium sandbox helper
+- **AND** Manager SHALL start under the desktop user while retaining Chromium sandboxing and its existing renderer security options
+
+#### Scenario: Read an enrolled wired tablet through the installed desktop app
+
+- **WHEN** the operator uses Read tablet state with an enrolled USB-connected reMarkable
+- **THEN** Manager SHALL use the existing wired inspection path and show the observed tablet
+- **AND** Disconnect SHALL clear the observed tablet without changing its data
+
+#### Scenario: Inspect existing release bundles
+
+- **WHEN** an operator verifies a Manager release with its published manifest
+- **THEN** the browser, Windows and Linux ZIP assets SHALL retain their tag, source and hash verification
+- **AND** the release publisher SHALL verify the separate installer against the digest of the integration-tested build before publication
