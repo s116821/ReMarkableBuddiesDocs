@@ -12,6 +12,11 @@ The shared renderer now organizes its supported capabilities by
 historical qualification context, not a requirement to display preview marketing
 or every implementation editor on the landing page.
 
+The shared renderer now organizes its supported capabilities by
+[user workflow](manager-workflows.md). The original foundation scope below remains
+historical qualification context, not a requirement to display preview marketing
+or every implementation editor on the landing page.
+
 ## Public setup and checks
 
 Clone Manager normally or use the ecosystem's selective bootstrap. Use Node
