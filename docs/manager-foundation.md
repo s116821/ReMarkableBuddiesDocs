@@ -14,6 +14,29 @@ or every implementation editor on the landing page.
 
 ## Public setup and checks
 
+On Ubuntu 24.04 x64, download `manager-linux-x64.deb` from the official Manager
+release. Compare `sha256sum manager-linux-x64.deb` with the SHA-256 shown for
+that asset. Run `sudo apt install ./manager-linux-x64.deb` from its directory.
+This installs Chromium's sandbox helper with the permissions it needs. Open
+**ReMarkableBuddies Manager** from Applications.
+
+For USB access, configure the protected profile and Python environment in the
+[Linux wired setup](https://github.com/s116821/ReMarkableBuddiesManager/blob/main/docs/wired-observation.md#linux-host-setup).
+The installed package includes its Python requirements at
+`/usr/lib/remarkable-buddies-manager/resources/host/requirements.txt`.
+Run `/usr/bin/remarkable-buddies-manager` from the terminal where you exported the two variables.
+
+To use USB from Applications too, copy
+`/usr/share/applications/remarkable-buddies-manager.desktop` to
+`~/.local/share/applications/` under the same name. Replace the copy's `Exec`
+line with this one, substituting the absolute paths to your profile and interpreter.
+
+```ini
+Exec=/usr/bin/env "MANAGER_WIRED_CONFIG=/absolute/path/to/config.json" "MANAGER_WIRED_PYTHON=/absolute/path/to/bin/python" /usr/bin/remarkable-buddies-manager %U
+```
+
+Remove the per-user launcher when you uninstall Manager.
+
 Clone Manager normally or use the ecosystem's selective bootstrap. Use Node
 24.21.0, npm and Git. Then run `npm ci` and `npm start` for the browser;
 `npm run desktop` builds and opens Electron. No private tools, account or tablet
