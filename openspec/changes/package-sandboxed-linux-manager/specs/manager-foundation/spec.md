@@ -2,7 +2,7 @@
 
 ### Requirement: Sandboxed Ubuntu desktop package
 
-The official Manager Linux x64 download SHALL include a Debian package that launches the existing Electron desktop application with Chromium sandboxing on supported Ubuntu hosts.
+The official Manager release SHALL offer a separate Linux x64 Debian package that launches the existing Electron desktop application with Chromium sandboxing on supported Ubuntu hosts.
 
 #### Scenario: Install the official Ubuntu desktop package
 
@@ -19,4 +19,5 @@ The official Manager Linux x64 download SHALL include a Debian package that laun
 #### Scenario: Inspect existing release bundles
 
 - **WHEN** an operator verifies a Manager release with its published manifest
-- **THEN** the fixed browser, Windows and Linux ZIP assets SHALL retain their tag, source and hash verification
+- **THEN** the browser, Windows and Linux ZIP assets SHALL retain their tag, source and hash verification
+- **AND** the release publisher SHALL verify the separate installer against the digest of the integration-tested build before publication

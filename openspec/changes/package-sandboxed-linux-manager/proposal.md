@@ -4,8 +4,8 @@ The portable Manager desktop ZIP could not start Chromium's sandbox on the Ubunt
 
 ## What changes
 
-- Ship a Debian package for Linux x64 in the official Linux download. Let the OS package manager install the Electron sandbox helper with its standard ownership and mode.
-- Keep the existing Manager release inventory and offline inspection contract.
+- Publish `manager-linux-x64.deb` beside the portable ZIPs on the official Manager release. Let the OS package manager install the Electron sandbox helper with its standard ownership and mode.
+- Preserve the portable manifest and completion marker. Verify the separately downloaded installer against the bytes built and inspected in CI.
 
 ## Capabilities
 

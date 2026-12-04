@@ -14,9 +14,9 @@ or every implementation editor on the landing page.
 
 ## Public setup and checks
 
-On Ubuntu 24.04 x64, use the Debian installer inside a verified Manager
-`manager-linux-x64.zip`. Extract `manager-linux-x64.deb` and run
-`sudo apt install ./manager-linux-x64.deb` from its directory. Launch
+On Ubuntu 24.04 x64, download `manager-linux-x64.deb` from the official Manager
+release. Compare `sha256sum manager-linux-x64.deb` with the SHA-256 shown for
+that asset. Run `sudo apt install ./manager-linux-x64.deb` from its directory. Launch
 **ReMarkableBuddies Manager** from the application menu. For USB access, use the
 environment in [wired observation setup](manager-wired-observation.md) and run
 `/usr/bin/remarkable-buddies-manager`.
