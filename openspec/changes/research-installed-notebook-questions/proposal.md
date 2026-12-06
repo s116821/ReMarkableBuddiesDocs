@@ -4,7 +4,7 @@ The installed Reader researches verified requests on admitted original PDFs and 
 
 ## What changes
 
-Use the existing Reader research and answer path after independent question and web-intent verification for an ordinary installed capture. Bind the question to its captured page and use the capture's document ID for subject memory. Keep the local context honest when a page has no indexed passages.
+Use the existing Reader research and answer path after admitting the question and web intent under the applicable reader-analysis requirement. Bind the question to its captured page and use the capture's document ID for subject memory. Keep the local context honest when a page has no indexed passages.
 
 ## Capabilities
 
