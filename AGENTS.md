@@ -6,7 +6,7 @@ All OpenSpec artifacts and workflow assets live here exclusively. Follow [centra
 
 Preserve dirty clones and unfinished work in isolated checkouts. Apply the [development hygiene checklist](.agents/skills/development-hygiene/SKILL.md) before heavy builds and at handoff on every development machine.
 
-Use scoped semantic PR titles and begin the body with `# Summary` followed by concise bullets. Put evidence, revision pairs, limitations and review responses in PR comments. Obtain independent review and check CI and bot feedback before merging. Components build and release independently. Reserve 1.0 for the integrated release.
+Use scoped semantic PR titles. The PR body consists of `# Summary` and concise bullets only. Put evidence, revision pairs, limitations and review responses in PR comments. Obtain independent review and check CI and bot feedback before merging. Components build and release independently. Reserve 1.0 for the integrated release.
 
 Use squash merges. Follow the [merge guidance](CONTRIBUTING.md#delivery-ownership) for stacked PRs.
 

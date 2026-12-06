@@ -96,7 +96,7 @@ requirements; this testing order does not expand any held execution scope.
 | UI-only behavior | Docs + Manager | Manager capability and applicable install/management change |
 | Cross-component contract | Docs + affected components | One agreed owner and linked PRs |
 
-For changes to specified behavior, [propose the change in Docs](openspec/README.md) and link the same change ID from each affected PR. Use a descriptive scoped title such as `docs(simulator): explain page turns`. Start the PR body with `# Summary` and concise bullets. Put the tested code and spec revisions, results, compatibility limits and merge order in PR comments.
+For changes to specified behavior, [propose the change in Docs](openspec/README.md) and link the same change ID from each affected PR. Use a descriptive scoped title such as `docs(simulator): explain page turns`. The PR body consists of `# Summary` and concise bullets only. Put the tested code and spec revisions, results, compatibility limits and merge order in PR comments.
 
 Review linked Docs and code PRs together. Verify implementation, sync the canonical contracts, then archive completed changes. Reserve the 1.0 release for integrated product acceptance.
 
