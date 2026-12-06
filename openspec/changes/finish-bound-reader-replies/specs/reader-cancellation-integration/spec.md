@@ -1,0 +1,20 @@
+## MODIFIED Requirements
+
+### Requirement: Reader ownership loss cancels provider wait
+
+Reader SHALL keep an accepted question bound to its captured source, original notebook, conversation page and exchange. Changing the foreground notebook or returning to My files SHALL allow the bound model request to finish. The answer SHALL be delivered only to that destination. A foreground-only backend SHALL keep the exact answer available for delivery when it cannot address the original page, without reopening the notebook, typing into another page, or claiming a successful page write. An explicitly canceled request or invalidated source capture SHALL use the existing cooperative cancellation path.
+
+#### Scenario: Open notebook B while the answer for A is pending
+
+- **WHEN** a question started in notebook A has a bound conversation page and the user opens B before the provider responds
+- **THEN** the answer remains associated with the same exchange in A, ordinary navigation does not start another provider request, and B stays visible and unchanged.
+
+#### Scenario: The original conversation page was deleted or independently edited
+
+- **WHEN** an answer arrives for a destination that was deleted or changed incompatibly
+- **THEN** Buddy retains the answer with its original exchange, preserves the user's edits, and does not substitute the currently displayed page or a neighboring page.
+
+#### Scenario: Explicit cancellation
+
+- **WHEN** the request is explicitly canceled or its source cannot be identified at submission
+- **THEN** no answer is written to a different target and outstanding provider work is stopped when applicable.
