@@ -1,6 +1,6 @@
 ## Context
 
-Buddy captures a marked source page and opens or reuses an adjacent conversation page before asking the model. Its foreground renderer can only send input to the page on screen. It currently uses foreground ownership for the model request as well.
+Buddy captures a marked source page and opens or reuses an adjacent conversation page before asking the model. Its foreground writer sends input to the page on screen, which can change while the model is answering.
 
 ## Decisions
 
@@ -12,4 +12,4 @@ Reader can use that saved answer when continuing the same conversation. Match th
 
 ## Verification
 
-Start a question in A and open B while the model is working. Verify B stays visible and unchanged, the original exchange has one real answer, and no new provider request occurs on reopening A. Establish separately whether the tablet saved the answer to A while B stayed open.
+Start a question in A and open B while the model is working. Verify B stays visible and unchanged, then return to A and read the answer once in the original exchange. Check that reopening A used the saved reply. A writer that supports updates by page ID can also demonstrate delivery while B is still open.
