@@ -31,5 +31,5 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 
 #### Scenario: Unidentified source at submission
 
-- **WHEN** Buddy cannot identify the source or bind the destination when the user submits
-- **THEN** Buddy leaves the notebooks untouched and does not submit that question to the provider.
+- **WHEN** Buddy cannot identify the source notebook and page at the gesture or Submit, or cannot confirm the destination for that question
+- **THEN** Buddy starts no provider request or further page write. Any page operation already submitted stays in the existing recovery process.
