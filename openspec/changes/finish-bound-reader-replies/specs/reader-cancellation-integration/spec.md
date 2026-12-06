@@ -1,6 +1,11 @@
+## RENAMED Requirements
+
+- FROM: `### Requirement: Reader ownership loss cancels provider wait`
+- TO: `### Requirement: A Reader request belongs to its original conversation page`
+
 ## MODIFIED Requirements
 
-### Requirement: Reader ownership loss cancels provider wait
+### Requirement: A Reader request belongs to its original conversation page
 
 Reader SHALL keep an accepted question bound to its captured source, original notebook, conversation page and exchange. Changing the foreground notebook or returning to My files SHALL allow the bound model request to finish. The answer SHALL be delivered only to that destination. A foreground-only backend SHALL keep the exact answer available for delivery when it cannot address the original page, without reopening the notebook, typing into another page, or claiming a successful page write. An explicitly canceled request or invalidated source capture SHALL use the existing cooperative cancellation path.
 
@@ -21,5 +26,10 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 
 #### Scenario: Explicit cancellation
 
-- **WHEN** the request is explicitly canceled or its source cannot be identified at submission
-- **THEN** no answer is written to a different target and outstanding provider work is stopped when applicable.
+- **WHEN** the request is explicitly canceled during recognition or answer generation
+- **THEN** Reader records the cancellation, stops and joins the provider worker, preserves the captured request and any verified interpretation, and discards late responses without starting another request.
+
+#### Scenario: Unidentified source at submission
+
+- **WHEN** Buddy cannot identify the source or bind the destination when the user submits
+- **THEN** Buddy leaves the notebooks untouched and does not submit that question to the provider.
