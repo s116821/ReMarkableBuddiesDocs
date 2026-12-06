@@ -7,3 +7,5 @@ Prioritize reaching a useful answer promptly over polishing the transcript. Two 
 Keep typed parsing for the selected source, coordinates and web intent, including validation of an explicit denial against the transcribed question. Reuse the existing guarded answer and context path. Configured web research, when applicable, remains a separate configured operation. An unusable interpretation stops before an answer rather than silently calling another interpreter.
 
 The adjacent conversation is opened through the existing placement owner before the provider call. The retained original page supplies evidence for the entire exchange. The non-destructive path carries no source-erasure authority. Writer request classification and its established receiver, source-scope and destination gates remain separate.
+
+Preserve a clearly read question and its source when its circle or highlight is missing or ambiguous. Show a clarification on the open conversation and leave the source intact. Optional Reader examples may be omitted when unavailable at shared intake. Cancellation and storage failures still stop the operation.

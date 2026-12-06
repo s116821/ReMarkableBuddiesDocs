@@ -20,6 +20,12 @@ For an ordinary non-destructive handwritten source question on the installed con
 - **WHEN** the question or its association cannot be interpreted
 - **THEN** the application stops before answering and leaves the source intact.
 
+#### Scenario: A readable question lacks a clear subject
+
+- **WHEN** the one interpretation finds a readable handwritten question with its own question mark and its intended selection is missing or ambiguous
+- **THEN** the open conversation shows that question and a clarification, retains the captured source, and makes no answer request
+- **AND** the continued conversation receives no source-erasure authority.
+
 #### Scenario: The request declines internet use
 
 - **WHEN** a usable request explicitly declines internet use
