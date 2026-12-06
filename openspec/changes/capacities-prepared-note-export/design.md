@@ -73,7 +73,7 @@ never resends. A newer pending update does not replace an older requested
 operation's retained result. Provider normalization and actual tablet acceptance
 remain pending in this change. Private attachments remain outside scope.
 
-The Manager is an OAuth consent broker; the tablet redeems the authorization code and owns token bytes from their first receipt. Both Manager hosts share a bounded `oauth4webapi`-based S256/state callback implementation. Production metadata discovery is pinned to the Capacities HTTPS issuer and validates the required endpoints, resource and API scopes; advertised MCP registration or another client's public ID does not authorize REST access. Maintainer registration must supply a verified public client ID and exact redirect before consent is enabled. The proposed common redirect is `http://127.0.0.1:48761/oauth/capacities/callback`; no ephemeral-port or alternate-URI fallback is allowed without provider registration.
+The connected tablet validates the Capacities HTTPS issuer, endpoints, REST resource and scopes and supplies the authorization parameters to Manager. Both Manager editions open the system browser and validate the one-use loopback callback for the original tablet. Buddy redeems the code and owns the credentials, renewal, revocation and space checks. The proposed redirect is `http://127.0.0.1:48761/oauth/capacities/callback`; live consent requires the maintainer's confirmed public client registration.
 
 Consent belongs beside the existing Reader/Writer destination setting, with Connect, Reconnect, Disconnect, verified space and requested tags. The browser host redirects from a protected same-origin action; Electron main opens the external browser. Application renderer messages contain sanitized state, never the code, verifier, callback parameters or tokens. Bind one private host-side flow to its original tablet/connection/boot, config digest and enrollment operation. The callback has a one-use random state, exact method/path/host/peer checks, bounded lifetime and clean response. Use the existing confidential wired pattern for a dedicated code/verifier command, not a general remote command or arbitrary-file interface.
 
@@ -195,7 +195,7 @@ took10.688s before remaining owner checks, so an8s setup allowance is insufficie
 After its
 last identity gate and channel admission/open/exec, before the first confidential byte, the child must have all30s of
 actor allowance plus4s for postflight remaining or refuse without sending.
-Provider metadata retains its10s operation bound. Callback currentness and
+The tablet obtains and validates provider metadata within the existing request budget. Callback currentness and
 exchange have separate phase clocks without renewing consent; unrelated
 operation budgets remain unchanged. Hosted source checks and installed tablet
 qualification remain separate acceptance steps.

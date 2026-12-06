@@ -16,7 +16,8 @@
 
 ## Remaining acceptance
 
-- [x] Implement the shared host-only Manager consent broker with PKCE, exact one-use callback, original-tablet binding and credential-free status.
+- [x] Exercise the shared Manager browser callback, original-tablet binding and sanitized results with a loopback provider fixture.
+- [ ] Enable live consent only with registration and validated provider parameters supplied by the connected tablet. Verify disconnect clears current status in both editions and neither host performs provider discovery.
 - [x] Accept Capacities in the existing saved and portable export preferences while preserving default Mem behavior and excluding account grants.
 - [x] Wire the consent broker and compact connection controls into the existing browser and Electron settings using the confidential tablet transport.
 - [x] Implement existing-only read-only tablet identity capture and the stdin-only host transport, with same-session pre-secret identity checks and bounded postflight reserve.
