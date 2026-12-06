@@ -17,7 +17,7 @@ The registration submitted on November 23, 2026 covers both Manager hosts. To pr
 | Maintainer contact | ssellers_apps@icloud.com |
 | Testing instructions | Follow the steps below with a USB-connected development tablet and a Capacities test space. The maintainer can arrange a session once Capacities issues a public client ID for that callback. |
 
-## Integration and callback
+## Submitted integration and callback description
 
 Please register ReMarkableBuddies Manager as a public client for the Capacities REST API. Manager helps users connect their tablet to Capacities and deliberately export prepared notes into a space they authorize. Users sign in with their own Capacities account and select the space in the provider consent screen. OAuth sign-in is the only connection method in Settings.
 
@@ -26,6 +26,8 @@ Both the local browser helper and Electron desktop host direct users to Capaciti
 Please confirm that the exact callback may be registered for both Manager hosts under the same public client ID. The integration uses a fixed local port and requires no client secret. Please send the confirmed redirect policy and public client ID to the listed integration contact. We have left the icon URL blank. Can Capacities use a default icon on the consent screen? [Capacities REST OAuth flow](https://developers.capacities.io/api/overview/authentication)
 
 ## Provider verification steps for the staging build
+
+The selected tablet owns provider discovery and supplies the verified consent parameters to Manager. Both Manager editions open the system browser and relay its one-use callback to the same tablet. After the tablet disconnects, Manager prompts for a connection and clears the current space status.
 
 The public source is available for review now. For live sign-in, the maintainer must build Manager and Buddy with the same provider-issued public client ID and the registered callback, install Buddy on the development tablet, and supply the matching Manager revision. Both components currently leave that registration unset. [Manager registration](https://github.com/s116821/ReMarkableBuddiesManager/blob/f4385f356a5481ed2ad3df8c4cc6b8050a8175d0/host/capacities-consent.mjs) · [Buddy registration](https://github.com/s116821/ReMarkableBuddies/blob/c4ec69f6008d71c4278768713d71cce42a9cce4f/src/config/capacities/oauth.rs)
 

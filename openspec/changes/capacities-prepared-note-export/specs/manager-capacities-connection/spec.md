@@ -2,7 +2,12 @@
 
 ### Requirement: Capacities consent uses the existing settings workflow and verified public client
 
-Manager SHALL provide Capacities connection controls beside the existing Reader/Writer destination setting in browser and Electron. It SHALL use a maintainer-registered public OAuth client, S256 and one-use state, exact registered loopback redirect, validated provider metadata and the required API resource/scopes. Ordinary users SHALL sign in with their own Capacities account without registering an application or supplying a personal API token. Missing registration SHALL leave consent unavailable without substituting another client's registration.
+Both Manager editions SHALL provide Capacities connection controls beside the Reader/Writer destination for the selected, connected tablet. The tablet SHALL validate provider metadata against the maintainer-registered client, issuer, REST resource, scopes and exact loopback redirect. Manager SHALL use the verified parameters from that tablet to open system-browser consent with S256 and one-use state. Each user signs into their own account. Missing registration or tablet support leaves consent unavailable.
+
+#### Scenario: The tablet disconnects
+
+- **WHEN** the selected tablet disconnects or changes
+- **THEN** Manager clears its current Capacities status and asks the user to reconnect. It makes no provider discovery, account or note requests.
 
 #### Scenario: Consent succeeds on either Manager host
 
