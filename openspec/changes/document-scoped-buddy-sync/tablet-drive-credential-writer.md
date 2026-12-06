@@ -8,10 +8,7 @@ Add the Linux-only selector `--sync-mode-operation drive-credential
 --sync-mode-input -` to the existing mode-maintenance entry. All three request
 actions use bounded stdin. Preserve the existing argument conflicts and
 reject a missing `-`, redirected input paths, alternate selectors, trailing
-JSON, duplicate keys, unknown fields and unsupported versions. The Manager
-transport invokes only that fixed command using the same clean environment
-and declared config entry as the existing wired mode/model-credential
-transports. The wired product entry sets
+JSON, duplicate keys, unknown fields and unsupported versions. The maintenance transport invokes only that fixed command under the declared tablet configuration. The wired product entry sets
 `REMARKABLE_BUDDIES_CONFIG=/home/root/.config/remarkable-buddies/config.json`.
 Buddy requires that declared configuration to exist. Use the saved validated
 `Config.paths.credentials.join("drive.json")` as the only writable leaf. The
@@ -35,8 +32,7 @@ and perform no writes or recovery publication.
 
 The existing runtime and sync Workers retain the same Store lock through
 their live ownership. Maintenance returns `busy` while that owner exists.
-The connected workflow uses only an already-qualified Manager lifecycle to
-quiesce the exact owner where requested, with verified release of the lock.
+An explicit maintenance operation can use the existing Manager lifecycle to quiesce the exact owner and verify release of the lock. Ordinary connected status reads Buddy’s running service.
 If such a lifecycle is unavailable, report busy. Do not add an automatic
 Stop/Start, force release, or a credential-specific publisher lock. The legacy
 GoogleDrive refresh path can rewrite `drive.json`. An isolated qualified
@@ -84,30 +80,7 @@ create/replace and `{kind:"absent"}` for remove. An absent status requires an
 existing, verified private parent and a missing leaf. Invalid, unowned or
 unreadable bytes are never absence and cannot be overwritten by this writer.
 
-Serialize Buddy V1 once in the trusted Manager host, then send its exact UTF-8
-bytes as canonical padded base64 inside the private stdin envelope. Buddy
-checks the bounded bytes and writes those exact bytes, so Manager can retain the
-intended digest without duplicating Rust JSON serialization. Cap decoded
-credential bytes at 48 KiB, Buddy stdin at 68 KiB, and Buddy JSON stdout at
-16 KiB. Enforce corresponding bounded framing limits before decode and before
-SSH forwarding, including the outer observer's base64 expansion. These are
-specific to this action and leave existing action limits intact. Require a
-single completed request with EOF and strict JSON at both layers. Reuse
-`storage::drive::Credentials` and its account/client/collection binding
-digest. For writes additionally require V1, a nonempty bounded refresh token,
-an unexpired UNIX-seconds access expiry within its admitted range, exact
-singleton appdata scope, and a canonical nonzero collection matching the
-request. Verify the computed binding against the request and the applicable
-current mode or current credential binding. The existing digest covers the
-serialized tuple of client ID, Drive permission ID, and collection UUID.
-Derive it through the existing Buddy implementation, with a shared test
-vector if Manager must compute it before the initial dispatch. These are local shape and custody
-checks. They do not replace Manager's independently verified account and
-audience or the installed provider checks. Keep the input private to the host
-and tablet command. Never include it in argv, renderer/IPC responses, output,
-logs, an operation journal, or an upload/staging file outside the guarded
-credential directory. Reuse the current application registration and V1
-schema. Keep logical binding distinct from the credential revision.
+The protected writer accepts the existing V1 credential schema. For create and replace, Buddy validates the exact encoded bytes, scope, access expiry and binding before writing them. The binding covers client ID, Drive permission ID and collection UUID. The limits are 48 KiB of decoded credential bytes, 68 KiB on stdin and 16 KiB on stdout. The tablet alone handles tokens and verifies the provider account. [Connected authorization](manager-tablet-drive-authorization.md) describes the separate callback and status messages that Manager can relay.
 
 Return a single closed sanitized report with fields `report_version`, `action`,
 `operation`, `outcome`, `current`, and `disk_readback_verified`. Report version is 1.
@@ -125,57 +98,15 @@ verified post-publication result, or `outcome-unknown` after a possibly
 committed mutation with incomplete proof. Readback reports
 `desired-state-observed`, `original-state-observed`, or `unresolved`
 against the retained original intent. Never emit tokens, account permission IDs,
-raw paths, or filesystem/provider errors. The Manager host checks the
-closed schemas, exit, EOF, SSH identity and original result before mapping a
-report to public state. Renderer surfaces see only status, account label, and
+raw paths, or filesystem/provider errors. The connected relay validates the closed status schema and tablet identity before showing the result. Renderer surfaces see only status, account label, and
 opaque confirmation/reference values.
 
 ## Mode and target sequencing
 
-1. Use the current Write/Apply USB target proof in Manager to bind its private
-   confirmation to connection, boot, Store actor/device, mode token/epoch,
-   chosen collection, and the inspected slot. Check the approved executable
-   and supported service state on the current cable. Target loss, changed tablet
-   authorization, disposal, cancellation or expiry invalidates the pending operation.
-   The host relays the one-use callback and Buddy exchanges it on the tablet. The
-   protected transport checks identity again immediately before dispatch
-   and brackets the reply. Buddy independently compares the saved config,
-   Store and slot inside exclusive custody. A user-provided proof value
-   cannot enable this composition.
-2. Initial setup uses an existing Store with explicit `local-only` selected.
-   If setup is new or the supported Store has no explicit mode yet, complete
-   the existing first-configuration and LocalOnly controls separately. First
-   create requires absence and uses this LocalOnly token. Manager chooses one
-   collection UUID for the confirmed account and target, retains it in the
-   original intent, and passes it to the private grant take. Verify the
-   proposed binding from the V1 bytes. No existing isolated binding is
-   required for this first write, and installing the file leaves LocalOnly
-   unchanged.
-3. Once the file is verified, an explicit choice can use the actual binding
-   digest with the existing isolated-mode chooser, then obtain the resulting
-   mode token/epoch and use the existing gated root provisioner as its own
-   confirmed operation. A verified credential alone is not permission to
-   select the mode or create a root. The existing isolated `backup` ID
-   allocated by Buddy's mode ledger is distinct from the V1 grant
-   `collection`. Preserve the existing root/reservation semantics rather
-   than substituting one identifier for the other.
-4. In LocalOnly, replace/remove an existing valid grant only under its
-   inspected current binding and exact revision. In IsolatedBackup, require
-   the exact current epoch and mode binding too. Reconnect replaces under the
-   same client/account/collection binding. If a prior verified disconnect left
-   an absent slot, reconnect may create into that absent slot only under its
-   existing IsolatedBackup binding and the retained original collection,
-   verified by recomputing the saved binding. Local disconnect removes the
-   exact file under custody. It leaves the saved mode/root intact and presents
-   authorization required until reconnected. A later confirmed revoke is a
-   separate Google action and may affect other app grants.
-5. Refuse implicit account/client/collection switches, a missing original
-   collection on same-binding reconnect, or SharedGroup for this ordinary
-   slice. A changed binding needs its own explicit mode workflow and
-   qualification. Never silently pick a new collection to make reconnect pass.
-   Loss of a prior host's collection reference is a recovery case. The product
-   may obtain it from existing owned backup evidence when separately
-   qualified. It must not guess it from the isolated backup ID.
+1. On connection, bind consent to the selected tablet and its current state. Buddy checks the configured registration and credential slot before opening consent. Recheck the tablet identity on callback. A cancelled or replaced connection requires a fresh sign-in.
+2. For an initial local-only setup, Buddy prepares the collection, exchanges the code, verifies the account and stores the checked grant on the tablet. The storage mode remains local-only until the user chooses a backup mode.
+3. An explicit isolated-mode choice uses the verified grant binding. Root provisioning is a separate operation against the selected mode and epoch. Buddy’s backup ID and credential collection UUID have different meanings.
+4. Removing credentials preserves the chosen mode and backup. If the slot is then absent in isolated mode, ordinary Begin reports that recovery is required. Reusing the backup requires tablet verification of its original collection and binding. That recovery is still open.
 
 ## Publish and reconcile the original
 
@@ -237,17 +168,7 @@ command's exit alone.
   checked publication primitives. The isolated provider path in
   `src/storage/sync/isolated/provision.rs` keeps its installed gate and separate
   publisher ownership.
-- Manager extends the existing wired observer/private maintenance dispatch
-  following `host/local_mode_choice_transport.py` and
-  `host/model_credential_transport.py`. The shared privileged operation
-  uses `host/drive-auth.mjs`'s private take and the existing original
-  operation/USB ownership pattern in `host/model-credential.mjs`. Wire
-  `host/browser-helper.mjs`, `electron/main.cjs`, the narrow preload
-  bridge and the existing `src/drive-auth.ts` / Backup & sync surface to the
-  same host operation. Show the existing connection, selected mode and backup
-  state with distinct authorization, verified installation, unresolved
-  installation and verified backup outcomes. No extra panel or editable
-  config path.
+- Both Manager editions use the connected tablet’s consent and status operations. They open the browser, relay its one-use callback and display Buddy’s reported state. The tablet owns the grant and provider exchanges. [Connected Drive setup](manager-tablet-drive-authorization.md)
 - Rust fixtures exercise absent create, competing create, same-binding
   replace/remove and stale bytes/metadata including a change just before
   publication. Cover malformed or oversize V1, incompatible binding, changed
@@ -256,16 +177,7 @@ command's exit alone.
   on failure before and after publication, parent sync and output loss.
   Assert zero state changes for inspect/readback/error paths and no credentials
   in any result. Take the actual fixed CLI path in subprocess fixtures.
-- Manager synthetic checks cover exact fixed stdin, limits, complete EOF,
-  same target pre/post, one-use pending take, generation/lease drift and
-  lost-ack status using the original metadata after restart. Check both
-  packaged surfaces route through the same restricted host behavior. Use no
-  real grants for these checks. Installed Linux custody/permissions, verified
-  quiescence and restore of ordinary service, approved app registration,
-  distinct real grants/cross-account isolation, isolated provisioning and
-  backup after Manager exits remain separate hardware/provider acceptance.
-  Verify refresh rotation across restart before claiming unattended
-  continuity.
+- Exercise both hosts with a matching callback, wrong state, connection loss and a lost finish acknowledgment. Verify that disconnect clears live provider status. Confirm actual provider visibility and account isolation on the participating tablets. An unattended backup also requires proof that a real tablet can refresh its grant and finish a backup after Manager exits.
 
 ## Pinned source basis
 

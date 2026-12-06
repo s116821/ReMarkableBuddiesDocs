@@ -122,7 +122,7 @@ Versioned file/OS contracts SHALL expose mode/identities, committed/applied revi
 - THEN local interaction continues with visible pending work pinned to its accepted base; later contention adopts the committed winner rather than auto-rebasing stale edits.
 
 ### Requirement: Qualified application visibility
-Shared mode SHALL require an explicitly qualified browser/Electron/tablet OAuth application-binding matrix; account equality alone SHALL NOT establish app-data/private-property visibility.
+Shared mode SHALL verify that each participating tablet can see the same application data and private properties under its own OAuth registration and grant. The tablets SHALL demonstrate that competing edits preserve the committed update. Browser and Electron tests cover the connected consent relay.
 
 #### Scenario: Unsupported client registration
 - WHEN a selected account is used through an unqualified or incompatible OAuth application binding
@@ -537,7 +537,7 @@ Both companions SHALL open system-browser consent for the selected connected tab
 
 #### Scenario: An isolated tablet reconnects after credential removal
 - WHEN the credential slot is absent but an isolated backup mode remains selected
-- THEN setup uses the verified collection and binding retained atomically with the earlier resolution. Missing or mismatched provenance requires recovery before consent, never a guessed collection or implicit mode change. Protected capacity reserves a binding slot for every unresolved target before any write.
+- THEN Buddy reports that recovery is required and preserves the selected mode, backup and binding. Manager shows that status. Ordinary sign-in can resume only when the tablet can verify the original collection and binding. The current flow leaves this recovery open.
 
 #### Scenario: A prepared connection loses its owner
 - WHEN a matching preview detects connection loss, account supersession, protected-record drift, expiry or cancellation

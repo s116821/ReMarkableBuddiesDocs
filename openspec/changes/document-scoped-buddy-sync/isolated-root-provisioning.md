@@ -80,34 +80,9 @@ and binding details. One report is emitted while the Store and the applicable
 current mode output lifetime are held. A prefix-write failure triggers no
 additional write or provider operation.
 
-Manager's existing inspect route stays read-only. A future provisioning
-consumer lives in the separately owned privileged wired host service, using
-an identity-verified connection and exact fixed command. That host validates
-the full report, correlates the operation and current connection/boot,
-retains retry input privately and returns only redacted state to the renderer.
-It may consume the existing redacted Worker health separately. Root verification
-does not prove a committed backup or current runtime health. This proposal
-does not add Manager IPC, UI, OAuth or service stopping. A separately
-connected desktop OAuth grant provides neither the tablet's protected
-credential nor proof that its app-data namespace is visible to Manager.
-Future Manager download must independently qualify its provider visibility.
+Manager sends a provisioning request through the verified connection to the selected tablet and displays the redacted result and its timestamp. Buddy verifies the provider root. A completed backup has its own evidence. Manager can also inspect an archive the user has explicitly selected on this computer.
 
-The minimum future wired handoff has two distinct inputs. A privileged
-credential-install action would place a separately authorized, qualified
-tablet grant in the existing protected Buddy Drive credential location.
-Its private payload is the existing credential-v1 schema, including client
-registration, account permission ID, refresh material, app-data scope and
-the credential collection used in the existing grant digest. The tablet
-grant must be produced by a supported authorization flow and installed
-atomically in its owned credential area. The wired host uses only the
-resulting protected grant binding digest for `choose`, then the exact
-saved mode token for provisioning. This producer accepts neither secret
-JSON on stdin nor arbitrary credential location. Manager source
-`457d2278` keeps host registration/grant inside `host/drive-auth.mjs`;
-`drive-protocol.mjs` exposes an opaque `authorizationId` and
-`backupReady:false`. That contract supplies neither handoff input.
-Credential installer, account/namespace interoperability and UI stay with
-the existing Manager/auth owners.
+During [Drive setup](manager-tablet-drive-authorization.md), Buddy exchanges the one-use browser callback, verifies its provider grant and stores it on the tablet. A separate mode choice uses the verified grant binding. The root provisioner requires the saved mode token. The provider credential stays in Buddy’s protected store throughout.
 
 ## Root identity and persisted custody
 
@@ -381,7 +356,7 @@ Drive documentation establishes generated IDs, retry of a pre-generated
 ID, per-app visibility and app-data space. These are inputs to the proposed
 wire behavior. Installed application qualification and live behavior require
 independent evidence, including fixed-ID metadata-only create/readback,
-actual grant provenance and any separate Manager app-data visibility.
+actual grant provenance and application-data visibility on each participating tablet.
 
 [Generated IDs](https://developers.google.com/workspace/drive/api/reference/rest/v3/files/generateIds) ·
 [Same-ID retry](https://developers.google.com/workspace/drive/api/guides/manage-uploads#use_a_pre-generated_id_to_upload_files) ·
