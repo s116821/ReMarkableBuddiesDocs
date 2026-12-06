@@ -1,9 +1,8 @@
 # Selected isolated backup download
 
-This continues the existing [reader](manager-isolated-backup-reader.md) and V1
-package contract. Reuse the publisher's content addresses, Buddy's complete
-package validator, protected Drive authority, and existing restore/preferences
-import. Do not add a second backup format, login store or restore engine.
+The [connected tablet](manager-isolated-backup-reader.md) supplies the selected backup revision and performs the Drive reads. Manager receives the selected bytes over its tablet connection and reuses the existing V1 archive verifier, private staging and explicit restore. A local archive can be validated without a Google grant.
+
+The original host-side Drive transport described in the prototype below is historical. Its package validation, transfer integrity and restore safeguards still apply to bytes supplied by the tablet.
 
 ## Original selection and bounded reconstruction
 

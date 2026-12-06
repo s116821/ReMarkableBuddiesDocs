@@ -122,7 +122,7 @@ Versioned file/OS contracts SHALL expose mode/identities, committed/applied revi
 - THEN local interaction continues with visible pending work pinned to its accepted base; later contention adopts the committed winner rather than auto-rebasing stale edits.
 
 ### Requirement: Qualified application visibility
-Shared mode SHALL require an explicitly qualified browser/Electron/tablet OAuth application-binding matrix; account equality alone SHALL NOT establish app-data/private-property visibility.
+Shared mode SHALL verify that each participating tablet can see the same application data and private properties under its own OAuth registration and grant. The tablets SHALL demonstrate that competing edits preserve the committed update. Browser and Electron tests cover the connected consent relay.
 
 #### Scenario: Unsupported client registration
 - WHEN a selected account is used through an unqualified or incompatible OAuth application binding
@@ -289,23 +289,23 @@ Recognition SHALL use the explicitly selected local profile and a validated cata
 - WHEN the compatible Reader analysis/verification and typed Writer normalization interfaces from the separately owned receiving work are not delivered
 - THEN domain transfer does not claim an actual recognition consumer, text-only Writer or archived normalized notebook processing does not masquerade as recognition, and null-original abstention/native ingress and held fidelity/device gates remain explicitly unfinished.
 
-### Requirement: Manager inspects isolated backup revisions without tablet contact
-Manager SHALL reuse the existing authenticated provider boundary and ordinary isolated V1 publisher format for disconnected backup inspection. Only a qualified current read binding may enumerate the publisher namespace. Complete bounded metadata and predecessor validation SHALL distinguish qualified empty from unavailable, corrupt or incomplete listings. Explicit selection SHALL retain the exact verified marker bytes, digest and binding under a bounded opaque host handle; it SHALL NOT imply a verified archive, restore eligibility or current native-page authority.
+### Requirement: Manager displays isolated backup status from the connected tablet
 
-#### Scenario: Namespace visibility is not established
-- WHEN Manager is signed in but the actual registration/grant cannot prove visibility of the tablet publisher's root, properties, markers and objects
-- THEN backup inspection remains unqualified or unavailable rather than claiming empty backups or borrowing authority from the tablet's provisioning report.
+Buddy SHALL own the Google Drive grant and every provider request. Manager SHALL display the selected tablet's reported backup state and time of its last verified backup. A saved grant or recorded backup SHALL NOT count as a fresh provider verification.
 
-#### Scenario: Selected marker remains the user's historical choice
-- WHEN Manager verifies a revision's exact raw marker and a later revision appears
-- THEN the selection remains tied to its original marker and observed ancestry until expiry or invalidation; Manager does not select by timestamps, silently advance the choice or claim its unverified archive/media are complete.
+#### Scenario: The selected tablet disconnects
 
-#### Scenario: Inspection loses its authority or complete listing
-- WHEN cancellation, deadline, grant replacement, repeated pagination, ambiguous ancestry or changed selected metadata prevents complete validation
-- THEN no partial view grants a usable selection and no provider write, automatic retry, tablet operation or restore follows.
+- WHEN the tablet disconnects, changes, or cannot report status
+- THEN Manager clears the current status and offers reconnect or capability guidance. It makes no Drive request and does not report an empty backup history.
+
+#### Scenario: A connected tablet supplies a historical backup for restore
+
+- WHEN a user selects a backup through a supported operation on the connected tablet
+- THEN the tablet reads Drive and supplies the original verified marker and selection. Manager preserves that selection through archive validation and explicit restore.
+- AND an incomplete listing or missing tablet capability leaves the selection unavailable.
 
 ### Requirement: Selected download reuses the complete isolated package validator
-Manager SHALL reconstruct only the explicitly selected ordinary V1 closure under its original current protected authority, bounded transfer and private staging ownership. Byte hashes and an inventory alone SHALL NOT grant package verification; the existing Buddy isolated package oracle must accept the exact staged marker and closure before a verified handoff. Download SHALL NOT perform restore, import preferences or activate native/runtime state.
+Manager SHALL stage only the explicitly selected ordinary V1 closure supplied by the connected tablet. Buddy performs the Drive reads. The existing bounded transfer and private staging rules apply. Byte hashes and an inventory alone SHALL NOT grant package verification; the existing Buddy isolated package oracle must accept the exact staged marker and closure before a verified handoff. Download SHALL NOT perform restore, import preferences or activate native/runtime state.
 
 For a private stage-backed restore, Manager SHALL permit checked destination deletion only before a reader is submitted or after the original authenticated Prepare or Apply terminal report is strictly validated. Missing reader completion SHALL retain cleanup uncertainty without deleting the stage. Write-outcome reconciliation SHALL NOT substitute for reader completion.
 
@@ -512,38 +512,24 @@ The existing bounded Manager ZIP observer SHALL verify embedded native oracle me
 - WHEN Build has retained the normal executable before compiling test-only targets
 - THEN the existing native Integration jobs test that exact packaged executable using retained native test inputs, check its original version and bytes, and leave both the command and release ZIPs unchanged; no Integration rebuild or replacement grants shipping qualification.
 
-### Requirement: Manager completes Drive authorization without user developer setup
-Both companions SHALL begin normal Drive setup in Manager using an approved
-maintainer-owned desktop registration and Google's system-browser consent.
-Each user SHALL authorize their own account. The private tablet authorization
-purpose SHALL reuse the existing OAuth implementation, preserve the host grant,
-and retain only a distinct, verified, short-lived tablet grant for one private
-handoff. Tokens SHALL NOT enter renderer messages or public status. The
-[connected delivery contract](../../manager-tablet-drive-authorization.md)
-SHALL keep authorization, verified USB installation and completed backup distinct.
+### Requirement: Manager facilitates tablet-owned Drive authorization
 
-#### Scenario: First sign-in on a fresh host profile
-- WHEN the distribution supplies its public desktop client ID and the user selects Sign in in either companion
-- THEN Manager uses that registration and saves the verified grant only in that user's protected profile.
-- AND opening Manager or canceling before consent creates no grant or profile directory.
-- AND an existing private client registration retains precedence. A changed registration during consent prevents a grant from being committed under the wrong client.
-- AND after a distribution changes its client ID, Manager offers fresh host consent. The prior grant remains stored until successful new consent or explicit local disconnect. Only a grant issued for the current client can authorize Drive access or tablet setup.
+Both companions SHALL open system-browser consent for the selected connected tablet and return the one-use callback to that tablet. Buddy SHALL use the maintainer-supplied registration, exchange the code, verify the account and application-data scope, and store and renew the grant on the tablet.
 
-#### Scenario: A separate tablet grant is accepted
-- WHEN the new grant has the expected client, exact application-data scope, original account and distinct refresh token and the original protected custody remains current
-- THEN Manager retains it privately until its bounded expiry and exposes only a reduced state, account label and opaque reference; the original host grant is unchanged.
+#### Scenario: First sign-in on a fresh Manager installation
 
-#### Scenario: Pending authorization loses its owner
-- WHEN cancellation, another authentication operation, expiry, disposal or protected registration/grant drift invalidates the pending authorization
-- THEN no stale callback or handoff can recover its credential, and no automatic tablet write or provider retry follows.
+- WHEN a user chooses Connect with the tablet connected and approves their own Google account
+- THEN the tablet stores the verified grant privately. The user needs no developer registration and Manager stores no provider grant.
 
-#### Scenario: A private handoff is consumed
-- WHEN the trusted host workflow takes the exact current reference for a canonical nonzero collection UUID
-- THEN it receives the existing Buddy V1 record once with expiry converted to UNIX seconds; a second take returns no secret. This helper alone does not establish target authority or installed backup readiness.
+#### Scenario: A callback loses its original tablet
 
-#### Scenario: Tablet connection is confirmed
-- WHEN the selected connection, boot, configured Store, mode token, original credential slot and private account custody still match the reviewed setup
-- THEN the shared host persists its token-free original operation before dispatching the fixed stdin-only credential writer once. Creation requires absence; replacement and removal require the exact original revision, metadata and binding. Buddy serializes publication with Store and mode ownership and reports success only after private atomic publication and checked readback.
+- WHEN the tablet disconnects, its identity changes, or consent is cancelled
+- THEN the callback cannot authorize a different tablet. Manager offers reconnect guidance and does not exchange the code.
+
+#### Scenario: Checking backup status while Buddy is running
+
+- WHEN the connected tablet supplies locally saved connection or backup information
+- THEN Manager preserves its origin and timestamp. It reports a currently verified Google account only when the tablet verified it with Google.
 
 #### Scenario: A credential write response is lost across Manager restart
 - WHEN a dispatched credential change has no admitted response and the Manager restarts
@@ -551,7 +537,7 @@ SHALL keep authorization, verified USB installation and completed backup distinc
 
 #### Scenario: An isolated tablet reconnects after credential removal
 - WHEN the credential slot is absent but an isolated backup mode remains selected
-- THEN setup uses the verified collection and binding retained atomically with the earlier resolution. Missing or mismatched provenance requires recovery before consent, never a guessed collection or implicit mode change. Protected capacity reserves a binding slot for every unresolved target before any write.
+- THEN ordinary sign-in cannot replace the missing grant. Buddy preserves the selected mode, backup and binding. Manager reports `recovery-required` if it lacks the retained binding. With a retained binding, Buddy returns `conflict` and Manager reports `refused`. Recovery of the original collection and binding remains open.
 
 #### Scenario: A prepared connection loses its owner
 - WHEN a matching preview detects connection loss, account supersession, protected-record drift, expiry or cancellation
