@@ -31,7 +31,7 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 
 #### Scenario: Continue the conversation after its reply was saved while away
 
-- **WHEN** Reader saved an answer for A while B was open and the user asks a follow-up in A's bound conversation
+- **WHEN** Reader saved an answer for A while B was open and the user types a follow-up in A's bound conversation
 - **THEN** Reader includes that answer once in A's history within the usual context limits. B's requests cannot use it. Reading the answer for context preserves its pending page-delivery state.
 
 #### Scenario: Explicit cancellation
