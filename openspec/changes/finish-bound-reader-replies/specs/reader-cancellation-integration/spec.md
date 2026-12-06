@@ -24,6 +24,11 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **WHEN** the composer has saved the user's follow-up in conversation A and the user opens notebook B before the provider call or its reply
 - **THEN** Reader answers that saved turn once, keeps both turns attached to A's conversation page, and leaves B visible and unchanged.
 
+#### Scenario: Return to the original conversation before its typed reply arrives
+
+- **WHEN** the user returns to A and the writer can verify the original page and unchanged question on this visit
+- **THEN** Reader places the reply once on A using the current visit, without another provider request.
+
 #### Scenario: Explicit cancellation
 
 - **WHEN** the request is explicitly canceled during recognition or answer generation

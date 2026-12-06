@@ -4,7 +4,7 @@
 - [x] Preserve the actual answer for its original destination, without a cancellation message or input to the other notebook.
 - [x] Exercise switching notebooks during recognition and answer generation. Verify that a reply stays with its original page and an independent edit survives. [Application regression](https://github.com/s116821/ReMarkableBuddies/actions/runs/47616781018/job/145978643755)
 - [ ] Verify that deleting the original destination cannot redirect the answer to another page.
-- [ ] Apply the same destination rule to an already submitted typed follow-up and verify the saved turn is answered exactly once.
+- [x] For a saved typed follow-up, verify one answer when B stays open, when the user returns to unchanged A, and when A has been edited. [Application tests](https://github.com/s116821/ReMarkableBuddies/pull/340#issuecomment-7453132011)
 
 ## 2. Verify delivery
 
