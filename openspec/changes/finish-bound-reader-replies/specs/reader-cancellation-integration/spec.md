@@ -14,6 +14,11 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **WHEN** an answer arrives for a destination that was deleted or changed incompatibly
 - **THEN** Buddy retains the answer with its original exchange, preserves the user's edits, and does not substitute the currently displayed page or a neighboring page.
 
+#### Scenario: Leave immediately after submitting a typed follow-up
+
+- **WHEN** the composer has saved the user's follow-up in conversation A and the user opens notebook B before the provider call or its reply
+- **THEN** Reader answers that saved turn once, keeps both turns attached to A's conversation page, and leaves B visible and unchanged.
+
 #### Scenario: Explicit cancellation
 
 - **WHEN** the request is explicitly canceled or its source cannot be identified at submission
