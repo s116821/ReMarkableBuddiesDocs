@@ -106,7 +106,7 @@ opaque confirmation/reference values.
 1. On connection, bind consent to the selected tablet and its current state. Buddy checks the configured registration and credential slot before opening consent. Recheck the tablet identity on callback. A cancelled or replaced connection requires a fresh sign-in.
 2. For an initial local-only setup, Buddy prepares the collection, exchanges the code, verifies the account and stores the checked grant on the tablet. The storage mode remains local-only until the user chooses a backup mode.
 3. An explicit isolated-mode choice uses the verified grant binding. Root provisioning is a separate operation against the selected mode and epoch. Buddy’s backup ID and credential collection UUID have different meanings.
-4. Removing credentials preserves the chosen mode and backup. If the slot is then absent in isolated mode, ordinary Begin reports that recovery is required. Reusing the backup requires tablet verification of its original collection and binding. That recovery is still open.
+4. Removing credentials preserves the chosen mode and backup. If the slot is then absent in isolated mode, Buddy refuses ordinary Begin with `conflict`. Manager shows `recovery-required` when the retained binding is missing, or `refused` after Buddy’s conflict. Reusing the backup requires tablet verification of its original collection and binding. That recovery is still open.
 
 ## Publish and reconcile the original
 

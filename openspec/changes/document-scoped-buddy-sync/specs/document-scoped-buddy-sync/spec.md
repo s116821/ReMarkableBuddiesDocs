@@ -537,7 +537,7 @@ Both companions SHALL open system-browser consent for the selected connected tab
 
 #### Scenario: An isolated tablet reconnects after credential removal
 - WHEN the credential slot is absent but an isolated backup mode remains selected
-- THEN Buddy reports that recovery is required and preserves the selected mode, backup and binding. Manager shows that status. Ordinary sign-in can resume only when the tablet can verify the original collection and binding. The current flow leaves this recovery open.
+- THEN ordinary sign-in cannot replace the missing grant. Buddy preserves the selected mode, backup and binding. Manager reports `recovery-required` if it lacks the retained binding. With a retained binding, Buddy returns `conflict` and Manager reports `refused`. Recovery of the original collection and binding remains open.
 
 #### Scenario: A prepared connection loses its owner
 - WHEN a matching preview detects connection loss, account supersession, protected-record drift, expiry or cancellation
