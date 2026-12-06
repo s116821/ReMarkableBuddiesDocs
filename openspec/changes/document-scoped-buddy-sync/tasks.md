@@ -138,8 +138,8 @@ Buddy8fc5d6cc/Docsdfdf4317 accepted only additive inventory in independent revie
 ## Disposable provider qualification resource contract
 - [x] Prepare concrete account/application/operator/namespace/budget/evidence/cleanup decisions and primary API basis without live resources.
 - [x] Independently review and verify the Version 2 two-owner harness at Buddy `11907e7e0023dcb74d7aea91ef22ebd0468a88eb`, including protected acquisition pins, serial Browser/Electron ownership, distinct Tablet contention, all visibility rows, original IDs/one-shot limits and exact cleanup. [Hosted Checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/43811661557/job/133114500836) passed all ten example tests, including the Unix private-directory lease, protected grant path, frozen-ledger reopen and synthetic record replacement/reopen fixtures; six Windows tests passed locally. Version 1 inputs retain their original pinned executable. This source and fixture checkpoint does not qualify actual OAuth rotation, installed restart durability or provider execution.
-- [ ] Obtain coordinator review and explicitly owned disposable binding before executing the live-provider gate.
-- [ ] Execute bounded actual adapter contention/acknowledgement/client visibility checks and retain failures; do not infer native/domain/production acceptance.
+- [ ] Confirm the authorized test tablets, disposable account and run limits for the [tablet provider check](provider-qualification-contract.md).
+- [ ] Exercise provider contention and cross-tablet visibility using tablet-owned grants. Record actual backup, restore and cleanup results.
 
 ## October 19 bounded delivery reconciliation
 
@@ -441,7 +441,9 @@ open.
 - [x] Review exact source for late marker refusal, original read exhaustion, healthy multi-Map/Reduce within unchanged reservations, original-only recovery, memory/winner interlocks and lost acknowledgments. The callback runs inside the publication mutex; no forced contended wait or real elapsed timeout was tested.
 - [x] Verify the composed source in hosted CI and publish this increment with the existing coordinated change. Published `958cacf2` contains the reviewed phase fence and passed full hosted CI `43544477417`; the separate predecessor-fixture failure and correction evidence remain preserved. This does not close native or wider feature acceptance.
 
-## Manager disconnected isolated backup inspection
+## Historical disconnected inspection fixtures
+
+The completed checks below describe the retired desktop cloud client.
 
 - [x] Reconcile the existing authentication, isolated V1 publisher and ordinary restore contracts; record the bounded [reader design](manager-isolated-backup-reader.md) before implementation.
 - [x] Implement and independently review the private read-only reader and focused source/fixture checks. Both author and coordinator ran all 11 cases successfully; the fixtures are source-derived synthetic JSON, not retained Rust producer bytes or cross-language qualification.
@@ -450,7 +452,7 @@ open.
 - [x] Independently review the shared inspection/selection UI. Manager `f9b4bd7` passes seven coordinator controller tests, scoped lint and TypeScript no-emit; its source-derived fixture explicitly avoids tablet observation and checks its owned profile before cleanup.
 - [x] Finish independent browser/Electron bridge review. SCRAPPY identified two lifecycle gaps in `c900c05`; correction `a4dc16e` binds incomplete HTTP bodies to the original document and invalidates Electron backup state on trusted main-document navigation. Root retained the failing full-helper regression, then passed all 16 focused checks; SCRAPPY independently accepted both corrections.
 - [x] At Manager `61f1887`, both hosted Integration jobs passed disconnected inspection and selection in the source browser helper and Electron, and in the retained packaged Electron and browser-helper modes, using synthetic provider frames. Coverage includes Electron reload during a pending read and after selection. The [Linux](https://github.com/s116821/ReMarkableBuddiesManager/actions/runs/43560801971/job/132353752711) and [Windows](https://github.com/s116821/ReMarkableBuddiesManager/actions/runs/43560801971/job/132353752749) results leave provider/wired qualification and later reader/restore-owner quit changes separate.
-- [ ] Complete qualified namespace visibility, selected package download/validation and guarded existing/clean/replacement target restore before claiming the full Manager backup workflow.
+- [ ] Qualify status from a connected tablet, the existing package verifier with tablet-supplied bytes, and an explicit restore to the selected target.
 
 ## Selected isolated backup download and existing oracle
 
@@ -513,12 +515,14 @@ open.
 - [x] Verify exact source revisions and existing hosted checks. Buddy `c1dd74b23a1b9877aa46fccdde33a804b91ad28e` passes [full hosted CI](https://github.com/s116821/ReMarkableBuddies/actions/runs/43667490673), including actual CLI refusal of an alternate config path and nine Linux first-configuration cases covering fixed defaults, private-anchor filesystem behavior, and Initialize/Restore composition. Manager `124e845ecd0de09aff1f7867c9a4bc080196f1d1` passes both Integration jobs in the run above: modeled first-configuration reports in both hosts and the actual packaged browser-helper's unavailable frame, absent Create action and zero selector calls. The packaged browser assertion runs against the ASAR UI, separately from the source helper serving optimized assets. Positive fixed-path execution and real package/Stop, provider, target registration and installed USB requirements remain under tasks 26/443/470/490.
 - [ ] Sync the verified as-built contract into the canonical specs and archive completed scope only in the coordinated Docs/code delivery. Leave the enclosing workflow open until its separately tracked qualification is complete.
 
-## Manager completes Drive setup for the tablet
+## Drive setup on the connected tablet
+
+The checked entries record earlier work, including the retired desktop grant. The connected acceptance case is below.
 
 - [x] Implement support for a distributed public client ID in the shared host and exercise first sign-in from two empty profiles. The loopback provider issued separate grants, the private override retained precedence and a changed registration invalidated the read guard. Production registration and live consent remain in the connected test below.
 - [x] Review and implement the [private tablet authorization purpose](manager-tablet-drive-authorization.md), preserving host credentials and reusing the existing maintained OAuth client. Independent review caught and verified correction of expiry during protected reads; 17 local Node tests pass with one existing Linux-only storage skip. Hosted and connected delivery remain below.
 - [x] Verify independent tablet consent, matching account and scope, protected host credentials, expiry, cancellation and one-use V1 handoff. At Manager `ce6add73`, the [eight authorization cases](https://github.com/s116821/ReMarkableBuddiesManager/blob/ce6add73d884e2a06073233ef642a99a2a6c0e53/tests/drive-auth.test.mjs#L79-L202) passed in [hosted Checks](https://github.com/s116821/ReMarkableBuddiesManager/actions/runs/43815665915/job/133127096084) using the Google OAuth library and a local test provider. Live provider consent and installation on the tablet remain open below.
 - [x] Implement and independently review the fixed conditional Buddy credential writer, current USB target binding, original readback and uncertain-outcome recovery with the shared Backup & sync flow. Buddy `09fe8cb3` passes 28 Linux credential cases and [full hosted CI](https://github.com/s116821/ReMarkableBuddies/actions/runs/43798637261), including `drive_credential_cli_uses_fixed_stdin_and_local_only_custody` and the Git-dependent model-credential corpus. Manager source passes 29 host, loopback/bridge and controller cases, 14 Windows storage cases with two POSIX-only skips, scoped lint and strict Angular template compilation without generated output. The Electron handler cases use stubs; actual source and packaged UI, hosted and installed qualification remain below.
 - [x] Verify the composed source, actual shared browser/Electron UI and original-input packaged checks in the existing hosted jobs. Manager `ce6add73d884e2a06073233ef642a99a2a6c0e53` passed [hosted checks, Build and Windows/Linux Integration](https://github.com/s116821/ReMarkableBuddiesManager/actions/runs/43815665915), closing the [compiled UI checkpoint](https://github.com/s116821/ReMarkableBuddiesManager/pull/76#issuecomment-6910729003). Provider/USB inputs remain synthetic; actual provider, registration, installed USB and connected restore qualification remain open below.
-- [ ] Verify approved registration delivery, sequential packaged Browser/Electron using one protected host profile, an independently issued tablet grant, target-local installation and verified backup/refresh after Manager exits. Keep standalone provider evidence and installed refresh durability distinct, under the reviewed provider qualification contract.
+- [ ] Verify registration and browser consent through each Manager edition on a connected tablet. Verify tablet-owned renewal, recorded backup status, loss of current status on disconnect, and backup after Manager exits.
 - [ ] Sync and archive only the completed connected behavior with the existing coordinated Docs, Buddy and Manager delivery.

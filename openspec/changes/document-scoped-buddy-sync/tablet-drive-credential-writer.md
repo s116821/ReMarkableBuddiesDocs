@@ -1,11 +1,6 @@
 # Conditional tablet Drive credential writer
 
-This is the pre-implementation design for the local USB step in
-[Manager tablet authorization](manager-tablet-drive-authorization.md). The
-writer installs one already-authorized Buddy V1 grant or removes that exact
-grant. It never contacts Google, changes mode, allocates a backup root, starts
-a publisher, or installs an application. Existing credential formats and
-provider qualification remain in force.
+This document describes the credential writer and its maintenance protocol. In [ordinary setup](manager-tablet-drive-authorization.md), Manager forwards a one-use browser callback to the connected tablet. Buddy exchanges it for a grant and publishes the result locally. The protected writer can also remove an explicitly selected grant. Backup provisioning and synchronization use their existing operations.
 
 ## One fixed command and one existing owner
 
@@ -140,10 +135,9 @@ opaque confirmation/reference values.
 1. Use the current Write/Apply USB target proof in Manager to bind its private
    confirmation to connection, boot, Store actor/device, mode token/epoch,
    chosen collection, and the inspected slot. Check the approved executable
-   and supported service state on the current cable. Target loss, host grant
-   drift, app disposal, cancellation before dispatch, expiry or changed
-   selection invalidates the pending commitment. The short-lived tablet grant
-   is taken exactly once after the confirmation and target checks. The
+   and supported service state on the current cable. Target loss, changed tablet
+   authorization, disposal, cancellation or expiry invalidates the pending operation.
+   The host relays the one-use callback and Buddy exchanges it on the tablet. The
    protected transport checks identity again immediately before dispatch
    and brackets the reply. Buddy independently compares the saved config,
    Store and slot inside exclusive custody. A user-provided proof value

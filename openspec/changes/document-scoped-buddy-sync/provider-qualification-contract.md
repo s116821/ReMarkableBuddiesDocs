@@ -1,12 +1,14 @@
-# Proposed disposable provider qualification contract
+# Qualifying tablet-owned Drive access
 
-Status: the two-owner Version 2 replacement is pending exact source and fixture
-review. The previously accepted Version 1 contract and pinned executable govern
-existing Version 1 inputs and remain binding until that review. This is part of
-unfinished REM-52 delivery. Live-provider acceptance requires a separate
-selection and execution record.
+Connect each Manager edition to the same tablet in turn. Verify that Buddy starts browser consent through Manager, accepts the one-use callback, and renews its own grant after Manager closes. Disconnect the cable and verify Manager clears the current status. Use a disposable backup to distinguish an account check from a verified upload and restore.
 
-## Resource decisions required before execution
+For shared sync, the provider clients are the participating tablets, each with its own enrollment. Apply the existing disposable namespace, transfer limits, exact IDs, contention and cleanup controls to the authorized test. The installed tablet and live provider run remain open.
+
+## Historical qualification harness
+
+The following protocol records the earlier standalone harness, its frozen inputs and prior results. Its desktop-grant acquisition and Browser/Electron visibility matrix are retired from product qualification.
+
+### Resource decisions required before execution
 
 The coordinator must identify an explicitly authorized suitable Google account
 and OAuth application, protected local credentials, named operator and exact
@@ -26,7 +28,7 @@ credentials, live databases or tablet identifiers enter synthetic payloads.
 The initial ceiling is 32 created files and 2 MiB uploaded synthetic data per run;
 stop before exceeding it. These are proposed run bounds, not provider limits.
 
-## Frozen execution inputs
+### Frozen execution inputs
 
 Pin the accepted Buddy adapter/source and paired Docs revisions, maintainer-owned
 harness revision, OAuth application/account binding, descriptor bytes/digests,
@@ -37,7 +39,7 @@ engine. Do not activate the application worker, restore a Store, select domain
 winners or touch a tablet. Local-only and unsupported shared paths stay available
 or fail closed exactly as before.
 
-## Required observations
+### Required observations
 
 1. Verify pre-generated IDs work for ordinary metadata-only files in the actual
    appDataFolder. Capture exact-ID retry/conflict and complete pointer reads.
@@ -68,7 +70,7 @@ A failure rejects that candidate/binding. Do not broaden scope, replace private
 properties with public ones, switch to personal Drive folders, or substitute a
 last-writer-wins protocol without a separately reviewed design.
 
-## Harness implementation contract
+### Harness implementation contract
 
 Use the opt-in `drive_slot_qualification` Buddy example on a protected Unix
 host. Ordinary Cargo and CI targets may compile it. They do not run its live
@@ -177,7 +179,7 @@ uncertain or mismatched entries. Do not search the app-data space or delete
 anything automatically. Public reports show roles, outcomes and digest
 comparisons without private IDs, credential data or raw provider responses.
 
-## Evidence and cleanup
+### Evidence and cleanup
 
 Keep HTTP bodies/tokens/account IDs/private resource ledger out of public logs.
 Publish source/harness hashes, redacted client-binding labels, requests/outcomes,
@@ -191,7 +193,7 @@ If ownership cannot be confirmed, retain the object and report cleanup incomplet
 Final evidence must distinguish local modeled acceptance, observed provider
 behavior and remaining domain/native/first-release gates.
 
-## Source basis and boundaries
+### Source basis and boundaries
 
 Google documents generated IDs for drive and appDataFolder in [files.generateIds](https://developers.google.com/workspace/drive/api/reference/rest/v3/files/generateIds).
 Its [creation guide](https://developers.google.com/workspace/drive/api/guides/create-file)

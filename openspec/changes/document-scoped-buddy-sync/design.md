@@ -50,7 +50,7 @@ Every Reader/Writer operation captures the aggregate generation and accepted bas
 
 Reuse content-addressed media descriptors, lineage validation and explicit coverage. Required local screenshots/confirmed samples remain locally retained even when remote size policy omits them. A valid logical revision may declare intentional remote media omission; status and restore must expose it. Missing media promised as included is incomplete, so it cannot silently become an acknowledged complete snapshot. Interrupted, corrupt or unknown-schema imports never activate partially.
 
-A disconnected Manager may authorize and inspect cloud backups through its host adapter. Selected restore is a separate explicit hardwired maintenance transaction using validated staging and atomic activation, with a new actor identity, rollback and protected source data. Restore cannot turn historical binding into live authority or reuse another tablet's credentials. Shared-group join is distinct from restoring an isolated backup.
+The selected tablet owns Drive consent, provider access and backup status. Manager opens consent and displays results while connected to that tablet. Selected restore is a separate explicit hardwired maintenance transaction using validated staging and atomic activation, with a new actor identity, rollback and protected source data. Restore cannot turn historical binding into live authority or reuse another tablet's credentials. Shared-group join is distinct from restoring an isolated backup.
 
 Versioned files/OS commands report mode, device/backup/group identities, selected root, latest verified committed revision, applied revision/generation, last successful sync, pending/offline/auth/contention/replacement/recovery state and media completeness. Wall-clock times are diagnostic only. No service API is introduced. REM-42 owns equivalent browser/Electron UI behavior; this lane supplies the contract and fixtures.
 
@@ -452,6 +452,5 @@ dependency. Its platform qualification, package provenance and browser-helper
 delivery remain explicit work; Buddy's tablet release asset inventory is unchanged.
 
 The [Manager tablet authorization design](manager-tablet-drive-authorization.md)
-reuses the existing maintained OAuth flow for a distinct, expiring tablet grant.
-It keeps the user's host grant unchanged and separates private authorization,
-verified USB credential installation and observed ongoing backup.
+describes browser consent for the connected tablet. The tablet exchanges the code
+and verifies the account. Connection status and completed backup have separate results.
