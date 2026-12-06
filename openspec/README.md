@@ -8,13 +8,12 @@ explicit centralization decision supersedes historical component-local wording.
 
 
 Canonical contracts live in `specs/`; completed changes live in `changes/archive/`.
-The REM-27 baseline describes v0.1.4 source behavior, including known defects.
+The original baseline describes v0.1.4 source behavior, including known defects.
 It is not a promise that every code path has been tested on every device.
 
 Use the optional Codex skills in `../.codex/skills/` in this order, or perform the
-equivalent file/CLI workflow below. Neither Codex nor private Linear access is
-required to contribute. Read the public issue/PR discussion and task requirements;
-maintainers copy relevant private decisions into public acceptance criteria.
+equivalent file/CLI workflow below. Link the public specification and relevant
+GitHub discussion from the change.
 
 1. `openspec-propose`: name the change for the current issue, inspect source
    and canonical specs, and create proposal, design, delta specs and tasks before
@@ -32,8 +31,7 @@ maintainers copy relevant private decisions into public acceptance criteria.
 
 Validate with `openspec validate --all --strict --no-interactive`. Archived
 artifacts remain part of the PR alongside canonical specs and implementation.
-Use linked Docs and component PRs as one delivery, not a planning-only prerequisite PR. REM-27 is intentionally
-documentation-only because establishing the baseline is its actual deliverable.
+Review and deliver linked Docs and component PRs together.
 Do a fresh final review and required CI/issue acceptance checks before merging.
 Follow AGENTS.md: concise Summary-only PR body; results/screenshots in comments.
 
@@ -43,9 +41,9 @@ Paths in this section are relative to the repository's "openspec/" directory.
 
 Create `changes/<name>/proposal.md` (why/scope), `design.md` (decisions/risks),
 `specs/<capability>/spec.md` (added/modified requirements with WHEN/THEN scenarios),
-and `tasks.md` (acceptance checklist) before implementation. Read all accessible
-issue comments chronologically and map each applicable request to acceptance.
-Implement, run public local tests and compare every requirement to evidence.
+and `tasks.md` (acceptance checklist) before implementation. Map each changed
+requirement to a scenario. Implement it and verify the result using the
+[development validation policy](../CONTRIBUTING.md#development-validation).
 Update canonical `specs/` with the final requirements, then move the completed
 change to `changes/archive/YYYY-MM-DD-<name>/` in the coordinated Docs and implementation delivery. The optional
 OpenSpec CLI validates the artifacts; unavailable integrations are not a reason
@@ -63,7 +61,7 @@ skill metadata wrapper. This adds the required workflows without modifying globa
 OpenSpec settings. On upgrade, regenerate these two from the official package
 alongside core skills and review the diff; do not replace them with invented steps.
 
-Each bundled skill now carries a clearly separated Repository portability note and optional-CLI compatibility metadata. These project additions qualify unavailable-tool and private-access assumptions; the upstream workflow body remains attributable to the generator. Preserve the note when regenerating and review regenerated instructions against the public manual workflow.
+Each bundled skill includes a Repository portability note for the central Docs checkout and the manual workflow. Preserve that note when regenerating the upstream skill body.
 
 Project rules live in `config.yaml`. No runtime secrets belong in spec artifacts.
 Writer Buddy and other planned capabilities get their own specs when implemented;
