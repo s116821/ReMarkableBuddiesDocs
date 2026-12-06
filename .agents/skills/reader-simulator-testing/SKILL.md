@@ -9,13 +9,8 @@ commands from the selected Rust checkout; resolve component paths there.
 
 # Reader simulator development testing
 
-Use this as an agent skill or manual checklist from the Rust component checkout root. Offline
-work requires Rust and repository files, not SSH, API keys, Codex or a private
-board. Follow the public task/PR discussion and canonical specs; maintainers also
-read complete timestamped private comments when already accessible and publish
-relevant decisions. State genuinely missing context once and continue independent
-work; ask only when a missing decision prevents correct work. A missing optional
-integration is not a reason to request credentials or installation repeatedly.
+Run the simulator from the Rust component checkout. Offline scenarios need only
+Rust and the repository fixtures.
 
 Follow [development validation](../../../CONTRIBUTING.md#development-validation).
 If the authorized tablet is free, use the
