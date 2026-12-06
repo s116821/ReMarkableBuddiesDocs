@@ -8,6 +8,8 @@
 
 ## 2. Verify delivery
 
+- [ ] Continue A using a reply saved while B was open. Check the actual follow-up prompt, exclusion from B, and the original delivery state after reopening the store.
+
 - [x] Run the application regression and its ordinary CI build. [Combined preview checks, build and integration](https://github.com/s116821/ReMarkableBuddies/actions/runs/47619216901)
 - [ ] Handwritten preview on the RM2: from a one-page notebook, hold the lower-right corner once. Verify the adjacent conversation page opens before the model call and displays the answer. This is sufficient for the first hands-on preview.
 - [ ] Separately verify that a page-addressed writer places one reply on the original page while a second notebook stays open. Record the tested firmware.

@@ -29,6 +29,11 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **WHEN** the user returns to A and the writer can verify the original page and unchanged question on this visit
 - **THEN** Reader places the reply once on A using the current visit, without another provider request.
 
+#### Scenario: Continue the conversation after its reply was saved while away
+
+- **WHEN** Reader saved an answer for A while B was open and the user asks a follow-up in A's bound conversation
+- **THEN** Reader includes that answer once in A's history within the usual context limits. B's requests cannot use it. Reading the answer for context preserves its pending page-delivery state.
+
 #### Scenario: Explicit cancellation
 
 - **WHEN** the request is explicitly canceled during recognition or answer generation
