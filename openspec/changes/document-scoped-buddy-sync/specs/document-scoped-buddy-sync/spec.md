@@ -536,8 +536,13 @@ Both companions SHALL open system-browser consent for the selected connected tab
 - THEN both companions recover the original readback request from the existing protected store and offer Check without replaying Apply. Desired-state observation proves the current file state, not who wrote it; changed custody stays unresolved. Only verified resolution and a successful protected compare-and-swap retire the original.
 
 #### Scenario: An isolated tablet reconnects after credential removal
-- WHEN the credential slot is absent but an isolated backup mode remains selected
-- THEN ordinary sign-in cannot replace the missing grant. Buddy preserves the selected mode, backup and binding. Manager reports `recovery-required` if it lacks the retained binding. With a retained binding, Buddy returns `conflict` and Manager reports `refused`. Recovery of the original collection and binding remains open.
+- WHEN a supported removal clears a valid grant from a tablet that has isolated backup selected
+- THEN Buddy SHALL first retain the non-secret collection and binding in the tablet's protected storage for the original actor, device, mode epoch and backup. The selected mode and backup SHALL remain in place.
+- AND after restart, connected consent SHALL reuse the original collection only when the tablet verifies the provider account and client registration against the saved binding. Manager SHALL relay the existing consent request without requiring a desktop binding.
+
+#### Scenario: An older isolated profile lacks reliable reconnect evidence
+- WHEN the credential slot is absent and the tablet cannot establish the original collection and binding for its selected backup
+- THEN Buddy SHALL return `recovery-required` before opening consent. Manager SHALL show recovery guidance. The selected backup SHALL remain intact.
 
 #### Scenario: A prepared connection loses its owner
 - WHEN a matching preview detects connection loss, account supersession, protected-record drift, expiry or cancellation
