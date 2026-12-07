@@ -39,6 +39,11 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **WHEN** the request is explicitly canceled during recognition or answer generation
 - **THEN** Reader records the cancellation, stops and joins the provider worker, preserves the captured request and any verified interpretation, and discards late responses without starting another request.
 
+#### Scenario: The service or session owning the request is lost
+
+- **WHEN** the request guard detects loss of the owning service or session while the provider is withholding its recognition or answer response
+- **THEN** Reader cancels and joins the provider worker and returns while the response is still withheld. It records the cancellation, preserves the source and any verified interpretation, and publishes neither a preliminary nor a late answer.
+
 #### Scenario: Unidentified source at submission
 
 - **WHEN** Buddy cannot identify the source notebook and page at the gesture or Submit, or cannot confirm the destination for that question
