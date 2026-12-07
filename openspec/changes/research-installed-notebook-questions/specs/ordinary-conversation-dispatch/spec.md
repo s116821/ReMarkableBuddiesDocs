@@ -10,12 +10,16 @@ An ordinary installed Reader with verified input scoped to the bound original pa
 - **THEN** Reader SHALL use the existing qualified web provider under the captured request and source guards before composing a cited answer.
 - **AND** an unavailable required provider, invalid result or changed source SHALL prevent an answer from being generated or written.
 
-#### Scenario: A handwritten follow-up is on a bound Buddy page
+#### Scenario: A typed follow-up has been saved on a bound Buddy page
 
-- **WHEN** the current capture is the conversation’s bound Buddy page
-- **THEN** Reader SHALL use that capture to read and retain the new question while resolving any original research source and answer attachment from the retained capture of the bound page immediately to its left.
-- **AND** an older conversation with no request source record SHALL reuse its retained, interpreted capture of the original page identified by the binding, when available.
-- **AND** a blank-start conversation without an original SHALL stay source-less. A fresh question on its own original page SHALL use that fresh capture even when a Buddy page is already adjacent.
+- **WHEN** the composer has independently saved a new typed turn in the bound conversation
+- **THEN** Reader SHALL use the exact saved text as the new request in that conversation. Any original research source or answer attachment SHALL come from a retained capture matching the binding's original document and immediate-left page.
+- **AND** an older conversation with no request source record SHALL reuse its retained, interpreted capture when it matches that binding. A blank-start conversation or one with no matching capture SHALL continue without an original-page attachment.
+
+#### Scenario: A fresh handwritten question is on its original page
+
+- **WHEN** Reader admits a new handwritten question from a verified capture of the original page
+- **THEN** Reader SHALL use that fresh capture as the original source even when a Buddy page is already adjacent.
 
 #### Scenario: A verified request skips internet research
 
