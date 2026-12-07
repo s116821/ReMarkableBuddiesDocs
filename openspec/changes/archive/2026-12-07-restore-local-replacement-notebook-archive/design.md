@@ -1,0 +1,9 @@
+## Preview admission
+
+Keep the original read-only `prepare-notebook` first. Only an authenticated, strictly validated `unsupported` disposition for that command permits one `prepare-replacement` during the same preview invocation, with the same source, target and deadline. Version 3 requires a distinct archive actor, data-only format 6 with complete media, and empty initialized storage in Local-only or unset mode. Buddy validates the source and destination before returning Ready. No transport failure or malformed response can trigger the second Prepare.
+
+Pin the version-3 report and intent using the existing reference and invocation checks. Explicit Confirm invokes `apply-replacement` once. Status uses the original `status-replacement` request, including after a possibly dispatched Apply. The new tablet keeps its own identity and settings, and preserved history keeps its authors.
+
+The already-on-tablet archive path stays private. The current cloud reader is still scoped to the selected tablet’s own provisioned backup checkpoint. Cloud backup retrieval on a new tablet requires account-bound historical discovery and selected read that leave that tablet’s local mode eligible for restore.
+
+The current reader verifies the destination Store’s mode token against its own publisher checkpoint. A new consent without retained reconnect evidence generates a distinct collection. The legacy remote root stores the previous device and backup IDs and a grant digest, but omits the collection and epoch required by the original reader binding. Any future recovery selector needs a verifiable historical source identity and must fail closed when old roots lack sufficient provenance. The Manager bridge can reuse opaque selection handles and the verified streaming and staging contract after that admission exists.
