@@ -11,7 +11,7 @@ Each iteration SHALL capture the current page and send an overview plus three de
 
 #### Scenario: No readable question
 - **WHEN** the response begins with NONE ignoring case and outer whitespace
-- **THEN** the proposal is declined and the workflow records a non-ink Selection diagnostic without navigating for an answer.
+- **THEN** the proposal is declined and the workflow records a non-ink Selection diagnostic. No answer or further navigation follows from that proposal.
 
 #### Scenario: Highlighted concept
 - **WHEN** a readable handwritten question clearly refers to a deliberate highlighted passage without a closed outline
@@ -43,14 +43,14 @@ The parser SHALL require a first --- separator, an ANSWER: body prefix and nonem
 
 #### Scenario: Invalid selection center
 - **WHEN** SELECTION_CENTER is missing, duplicated, malformed, non-finite or outside the overview canvas
-- **THEN** the proposal is declined before verification/navigation with no guessed, clamped or untagged answer.
+- **THEN** the proposal is declined before verification. Reader neither guesses a center nor publishes an answer from the invalid proposal.
 
 #### Scenario: Device-independent center
 - **WHEN** the selected-content center is (384, 512) in the full-page overview
 - **THEN** its normalized center is (0.5, 0.5) regardless of native screen resolution.
 
 ### Requirement: Independent transcription agreement
-Before navigation or answer output, the system SHALL clear model content and request transcription from the same overview/detail images without the proposed question or answer. It SHALL require a nonempty TRANSCRIPTION: value that agrees after normalization; verification provider errors SHALL decline the proposal using the provider failure code, distinct from the transcription-disagreement code, while device/input cancellation errors SHALL propagate and prevent answer output. Source: src/workflow/orchestrator.rs verify_question/transcriptions_agree.
+On paths that use independent transcription, the system SHALL clear model content and request transcription from the retained source overview/detail images without the proposed question or answer. Publishing the proposed answer SHALL require a nonempty TRANSCRIPTION: value that agrees after normalization. Verification provider errors SHALL decline the proposal using the provider failure code, distinct from the transcription-disagreement code. Device/input cancellation errors SHALL propagate and prevent answer output. The [answer-page contract](../reader-answer-pages/spec.md) defines when the installed gesture opens the conversation.
 
 #### Scenario: Harmless variation
 - **WHEN** case, question punctuation or spacing around operators differs
@@ -123,3 +123,29 @@ gate. Unsupported or foreign providers SHALL refuse before model/publication.
 #### Scenario: Selected resident historical evidence
 - **WHEN** the selected prepared request references a complete resident historical capture and compatible selected memory
 - **THEN** the exact saved overview and detail images are reused, source ownership and required media are checked before text publication, and the enriched draft uses the shared admission without granting native output authority; replacement or failed writes publish no draft.
+
+### Requirement: Installed Reader recognizes source subject separately
+
+The ordinary installed Reader proposal SHALL request a short optional description of the selected source in its existing first provider request. The description SHALL be separate from the handwritten question, answer and normalized center. The independent transcription request SHALL continue to receive only its normal inputs. Subject availability SHALL NOT trigger another model request.
+
+#### Scenario: Handwritten question refers to circled content
+
+- **WHEN** a verified handwritten question refers to a visible circled or highlighted subject
+- **THEN** Reader retains the question as written and accepts a single bounded description from the same proposal for the marked source
+
+#### Scenario: Literal separator text in the proposal
+
+- **WHEN** the optional subject line contains literal `---`
+- **THEN** Reader keeps the literal characters in the subject and uses the first answer separator outside that field
+- **AND** existing proposals without the field and literal markers in the answer keep their established meaning
+
+#### Scenario: Subject is explicitly uncertain
+
+- **WHEN** a structurally valid proposal returns a single explicit subject abstention and the handwritten question passes verification
+- **THEN** Reader exposes a neutral uncertainty status to the fresh exchange renderer and retains no subject text
+
+#### Scenario: Subject is unavailable
+
+- **WHEN** the proposal omits or duplicates the subject field or offers an invalid value
+- **THEN** Reader omits the subject and applies its existing question verification and answer rules
+- **AND** it does not substitute the question, answer, center or a later capture for the subject

@@ -1,6 +1,6 @@
 # Contributing
 
-Public GitHub issues/PRs and these requirements suffice. Route UI work to Manager, tablet behavior to Rust, and requirements/cross-component work to Docs using [manifest URLs](repositories.json). Use public issues for discussion. A task owner edits its named change and implementation; the maintainer reviews contracts and coordinates merges. Publish acceptance decisions without requiring private tools.
+Use the [repository manifest](repositories.json) to find the right project. Manager owns the desktop and browser UI, Buddy owns tablet behavior, and Docs holds shared product specifications. Discuss proposed behavior in a public GitHub issue or pull request.
 
 ## Docs-only starting point
 
@@ -10,11 +10,11 @@ Install Git and Python 3.11+ using normal platform tools; no Python packages are
 git clone https://github.com/s116821/RemarkableBuddiesDocs.git
 cd RemarkableBuddiesDocs
 python scripts/workspace.py
-python -m unittest discover -s tests -v
-python scripts/check_docs.py
 ```
 
-Windows may use `py -3` instead of `python`. Commands work in PowerShell, cmd, bash and zsh. Quote paths with spaces. No shell scripts, private integrations or tablet are required. Setup never installs packages or accesses hardware.
+Windows may use `py -3` instead of `python`. Commands work in PowerShell, cmd, bash and zsh. Quote paths with spaces. Workspace setup only needs Git and Python.
+
+The existing Docs CI runs the workspace regression suite and documentation checks.
 
 Select only what the task needs; default component destinations are siblings of Docs:
 
@@ -25,7 +25,7 @@ python scripts/workspace.py manager
 python scripts/workspace.py --all
 ```
 
-No arguments lists the directory without cloning. Docs tasks require no components. Rust tasks read its AGENTS.md and local-development guide, install Rust stable, then run manifest checks from Rust. Manager tasks read its AGENTS.md/README for supported Node, run `npm ci` then `npm run check` from Manager. Until a pending foundation PR merges, use its reviewed branch for new commands rather than assuming old main contains them.
+No arguments lists the directory without cloning. Docs tasks require no components. Rust tasks read its AGENTS.md and local-development guide and install the supported Rust toolchain. Manager tasks read its AGENTS.md/README for supported Node and dependency setup. Build and run from the component checkout using its current instructions and the development-validation workflow below.
 
 ## Existing clones, worktrees and forks
 
@@ -60,6 +60,33 @@ On every development machine, check build/temp disk headroom and deliberately re
 
 Coordinate with active owners before cleanup. Retire source only after checking that valuable work is preserved upstream, using the normal Git/worktree lifecycle. Follow the shared [development hygiene checklist](.agents/skills/development-hygiene/SKILL.md) for path/process checks and measured closeout.
 
+## Development validation
+
+When the authorized development tablet is available, test on that tablet. Build
+the changed software and exercise the installed service through its normal user
+entry point and configured dependencies. For a gesture, use a physical press.
+A prepared notebook can supply the input. Follow the same request to its visible
+result and any required saved state. Fix failures and repeat the affected flow.
+
+Coordinate one tablet operator. Use local simulators/emulators for useful parallel
+work only while that tablet is occupied by another worker; return to hardware for
+acceptance when it is free. If a concrete build, connection or runtime problem
+prevents a real run, fix or report that problem instead of substituting a simulated
+pass. Source preparation and review can continue independently.
+
+Keep automated unit, component and regression checks in the existing CI pipeline;
+do not routinely repeat those suites locally. Add meaningful regression coverage
+for observed failures and read the checks for the exact submitted revision. Neither
+CI success nor simulator output replaces the actual end-to-end acceptance result.
+
+Contributors without an authorized development tablet can use the documented local
+tools and clearly identify hardware cases that a maintainer still needs to run.
+Documentation-only changes use source/link review and Docs CI; they do not require
+a tablet run. Follow the [tablet checklist](.agents/skills/reader-buddy-testing/SKILL.md)
+or the applicable [simulator checklist](.agents/skills/reader-simulator-testing/SKILL.md).
+Preserve existing authorization, device ownership, recovery and secret-handling
+requirements; this testing order does not expand any held execution scope.
+
 ## Routing and linked delivery
 
 | Task | Repositories | Central change |
@@ -69,18 +96,14 @@ Coordinate with active owners before cleanup. Retire source only after checking 
 | UI-only behavior | Docs + Manager | Manager capability and applicable install/management change |
 | Cross-component contract | Docs + affected components | One agreed owner and linked PRs |
 
-Read full task/comment chronology, then [propose in Docs](openspec/README.md) before implementation. Link one change ID from all PRs. Record exact spec/code SHAs, checks/results, remaining gates, owners, compatibility and merge order in comments. PR body is exactly `# Summary` plus concise bullets; scoped semantic titles follow component policies (`docs(REM-21): ...` for migration). Descriptive scopes work without private tickets.
+For changes to specified behavior, [propose the change in Docs](openspec/README.md) and link the same change ID from each affected PR. Use a descriptive scoped title such as `docs(simulator): explain page turns`. The PR body consists of `# Summary` and concise bullets only. Put the tested code and spec revisions, results, compatibility limits and merge order in PR comments.
 
-Linked Docs and code PRs form one reviewed delivery, not a separately completed planning prerequisite. Verify implementation, sync canonical contracts, then archive only completed changes. Rebase dependent work and repeat affected integration checks. Migration order: additive Docs first, Rust removal second, Manager pointers after central paths exist. REM-35 alone authorizes the integrated 1.0 gate.
+Review linked Docs and code PRs together. Verify implementation, sync the canonical contracts, then archive completed changes. Reserve the 1.0 release for integrated product acceptance.
 
-Current user policy is to **squash merge every PR**, including the initial Docs migration, until explicitly changed. [Preserved source evidence](docs/migration/README.md) is independent of topic-branch history and remains verifiable in a shallow clone after squash. Do not change repository settings to enforce or bypass this instruction.
+**Squash merge each PR.** The [migration source evidence](docs/migration/README.md) remains verifiable in a shallow clone after squash.
 
-Documentation changes need working examples/checks, not paid model or native runs. Use the shared [simulator checklist](.agents/skills/reader-simulator-testing/SKILL.md) and, only for authorized idle hardware, [tablet checklist](.agents/skills/reader-buddy-testing/SKILL.md) for relevant implementation changes. Label offline, live-model and native evidence separately; unavailable native checks remain maintainer gates. Preserve source documents and secrets. See [licensing](docs/licensing.md).
+Use [development validation](#development-validation) for relevant implementation changes. Label offline, live-model and native evidence separately; unavailable native checks remain maintainer gates. Preserve source documents and secrets. See [licensing](docs/licensing.md).
 
 ## Delivery ownership
 
-The coordinator remains accountable for delegated or parallel work through review, integration and delivery. A worker reporting completion does not close the task. At each handoff and before a checkpoint or new assignment, reconcile the canonical task record with every linked open PR: current revision, remaining acceptance work or dependency, next action and its owner. Use the existing task record rather than maintaining a second queue; public contributors can use GitHub issues and PR comments.
-
-Deliver an independently ready increment once its required review and checks pass and merge is authorized. Do not leave it waiting for unrelated roadmap work. When a stack includes changes already merged elsewhere, compare the remaining source diff before extracting the ready increment or closing a superseded PR; preserve unique code, evidence and unfinished work. Update dependent branches after delivery so old changes cannot overwrite it or be implemented again.
-
-Verify the merge commit and applicable main/release checks, then record the bounded delivered scope and remaining work. A merged subtask must not automatically mark its wider issue complete. At a stop, leave each unfinished PR with a specific next action and owner; a generic status such as "waiting for SDK" is insufficient unless that exact dependency prevents the action.
+Resolve review findings and check CI on the revision being merged. For stacked PRs, compare the remaining diff after each merge, preserve unique changes, and update dependent branches. Merge independently ready changes once review and required checks pass. Verify the merge commit and applicable release checks before reporting a change as shipped.
