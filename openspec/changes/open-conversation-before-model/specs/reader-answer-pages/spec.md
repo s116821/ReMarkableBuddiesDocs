@@ -2,18 +2,25 @@
 
 ### Requirement: A source submission opens its conversation independently of the model
 
-The ordinary lower-right hold on a supported open source page SHALL capture the submitted source and promptly open its conversation. Buddy SHALL start placement as soon as it has the source identity and required source pixels. Routing, handwriting recognition, answer generation, answer text size and optional pending feedback SHALL NOT gate page opening. If the source already has an associated adjacent Buddy page, Buddy SHALL open it. Otherwise it SHALL insert one adjacent conversation page while preserving the source and any ordinary neighbor. The captured source and the selected conversation SHALL remain associated with the same pending request.
+The ordinary lower-right hold on a supported open source page SHALL capture the submitted source and promptly open its conversation. Buddy SHALL start placement as soon as it has the source identity and required source pixels. It SHALL confirm that the intended conversation page is selected before sending the first provider request, including one for routing or handwriting recognition. If the source already has an associated adjacent Buddy page, Buddy SHALL open it. Otherwise it SHALL insert one adjacent conversation page while preserving the source and any ordinary neighbor. The captured source and the selected conversation SHALL remain associated with the same pending request.
 
-#### Scenario: Model is still working on the first handwritten request
+Answer size is checked when publishing the reply. A pending indicator is optional and SHALL NOT delay opening the page.
 
-- **WHEN** a user submits from a one-page notebook and the service receives no model response yet
-- **THEN** the adjacent Buddy conversation becomes visible with the source page intact
+#### Scenario: First handwritten request in a one-page notebook
+
+- **WHEN** a user submits from a one-page notebook
+- **THEN** the adjacent Buddy conversation becomes visible with the source page intact before the service sends its first provider request
 - **AND** a later Reader or Writer reply appears in that conversation using the original source capture.
 
 #### Scenario: A conversation already exists beside the source
 
-- **WHEN** the user submits again from the associated source and the provider reply is delayed
-- **THEN** the existing conversation opens while the provider is still pending, preserves its previous turns, and the notebook page count stays the same.
+- **WHEN** the user submits again from the associated source
+- **THEN** the existing conversation opens before the first provider request, preserves its previous turns, and the notebook page count stays the same.
+
+#### Scenario: Opening fails
+
+- **WHEN** Buddy cannot create or select the intended conversation page and confirm its identity
+- **THEN** it sends no provider request for that gesture and preserves the source and unrelated pages.
 
 #### Scenario: The user switches pages during the request
 
