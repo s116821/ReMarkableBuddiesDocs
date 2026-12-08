@@ -2,7 +2,7 @@
 
 ### Requirement: Recover an original Drive notebook backup on a replacement tablet
 
-Buddy SHALL allow a connected replacement tablet in Local-only or unset mode to discover and read isolated backups using its own eligible Google Drive grant. Buddy SHALL verify the installed app, app-data scope, current account and exact protected grant. The source tablet's local checkpoint, grant, actor and mode SHALL remain unnecessary to this read. Recovery SHALL preserve the replacement's actor, mode and provider grant. It SHALL leave cloud and tablet data unchanged until the existing explicit restore flow is confirmed.
+Buddy SHALL allow a connected replacement tablet in Local-only or unset mode to discover and read isolated backups using its own eligible Google Drive grant. Buddy SHALL verify the installed app, app-data scope, current account and exact protected grant. The source tablet's local checkpoint, grant, actor and mode SHALL remain unnecessary to this read. Recovery SHALL preserve the replacement's actor, mode and provider grant. It SHALL leave cloud contents and the installed Store unchanged until the existing explicit restore flow is confirmed. Transfer uses the existing private staging.
 
 #### Scenario: Discover a backup after loss of the source tablet
 
