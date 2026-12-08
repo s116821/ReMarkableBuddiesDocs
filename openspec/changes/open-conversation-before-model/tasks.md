@@ -3,7 +3,7 @@
 - [x] Open or reuse the conversation from the retained source through the ordinary lower-right submission, independently of model completion.
 - [x] On a selection, handwriting or provider failure after opening, save one short reply with any verified question. Display it on the original conversation while it is still writable. [Stable service regression](https://github.com/s116821/ReMarkableBuddies/pull/366)
 - [ ] Display the saved reply once when the user returns to the conversation after the request has finished. Preserve the original ink, existing turns and unrelated pages.
-- [ ] Keep the full generated answer when it exceeds the page renderer's limits and show a short explanation on the same conversation.
+- [x] Verify in the stable service that a long answer or unsupported character leaves the complete answer in history and shows one short explanation on the same conversation. [Implementation and regression](https://github.com/s116821/ReMarkableBuddies/pull/367)
 - [x] Verify that the combined service observes a new or existing conversation by first provider dispatch, keeps post-open failures in that conversation, and preserves a different page after navigation away. [Service test results](https://github.com/s116821/ReMarkableBuddies/pull/227#issuecomment-7157362340)
 - [x] Verify the stable release entry point opens a new or existing conversation before its first provider request and sends zero requests on a refused opening. [Stable service checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/47980660546/job/147188965018)
 - [ ] Verify the signed build on the development tablet and record gesture release, visible page opening, first provider dispatch and visible reply.
