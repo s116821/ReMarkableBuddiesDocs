@@ -34,6 +34,11 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **WHEN** Reader saved an answer for A while B was open and the user types a follow-up in A's bound conversation
 - **THEN** Reader includes that answer once in A's history within the usual context limits. B's requests cannot use it. Reading the answer for context preserves its pending page-delivery state.
 
+#### Scenario: Return after the reply has finished
+
+- **WHEN** the user returns to A after Reader saved its reply while B was open, and the adapter verifies the current visit and unchanged destination
+- **THEN** Reader delivers the saved reply once to the original exchange using the current visit, without another model call or user action. A duplicate notification has no effect. An unverified destination, incompatible edit or uncertain prior write leaves the reply pending or in reconciliation.
+
 #### Scenario: Explicit cancellation
 
 - **WHEN** the request is explicitly canceled during recognition or answer generation
