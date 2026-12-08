@@ -14,7 +14,7 @@ the public Manager outcomes in the revised roadmap.
 
 #### Scenario: Open Manager without a tablet
 - **WHEN** Manager starts in a fresh session without a current tablet observation
-- **THEN** it shows a focused connection view, truthful availability and navigation to settings and account management rather than every editor at once.
+- **THEN** it opens the tablet connection view. Settings and Backup & sync remain reachable, and the provider view asks the user to reconnect the tablet.
 
 #### Scenario: Navigate while an outcome is unresolved
 - **WHEN** a user changes destination with an operation pending or uncertain
@@ -42,13 +42,13 @@ Source: existing Manager configuration and owned-data contracts.
 ### Requirement: Truthful and accessible presentation
 The renderer SHALL remove obsolete placeholder cards and static status claims,
 display supported capability states, remain usable with keyboard and narrow
-viewports, and preserve browser/Electron behavior. Sign-in SHALL NOT imply tablet
-provisioning or a verified backup. Source: existing host boundaries, Manager
-accessibility requirements and the maintainer's Google onboarding clarification.
+viewports, and preserve browser/Electron behavior. Both editions SHALL display
+provider status from the selected tablet and report backup configuration and
+verification separately, as specified in [Google Drive connection](../manager-drive-auth/spec.md).
 
-#### Scenario: Google account is signed in
-- **WHEN** host sign-in succeeds but tablet backup setup is unfinished
-- **THEN** Manager reports account sign-in separately and does not state that backup is enabled or verified.
+#### Scenario: Drive is connected while storage is local only
+- **WHEN** the selected tablet reports a connected Drive account and Local-only storage
+- **THEN** Manager shows the account as connected and cloud backup as disabled.
 
 #### Scenario: Narrow viewport
 - **WHEN** Manager is used at a narrow supported viewport
