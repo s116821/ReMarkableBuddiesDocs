@@ -11,7 +11,7 @@ Each iteration SHALL capture the current page and send an overview plus three de
 
 #### Scenario: No readable question
 - **WHEN** the response begins with NONE ignoring case and outer whitespace
-- **THEN** the proposal is declined and the workflow records a non-ink Selection diagnostic without navigating for an answer.
+- **THEN** the proposal is declined and the workflow records a non-ink Selection diagnostic. No answer or further navigation follows from that proposal.
 
 #### Scenario: Highlighted concept
 - **WHEN** a readable handwritten question clearly refers to a deliberate highlighted passage without a closed outline
@@ -43,14 +43,14 @@ The parser SHALL require a first --- separator, an ANSWER: body prefix and nonem
 
 #### Scenario: Invalid selection center
 - **WHEN** SELECTION_CENTER is missing, duplicated, malformed, non-finite or outside the overview canvas
-- **THEN** the proposal is declined before verification/navigation with no guessed, clamped or untagged answer.
+- **THEN** the proposal is declined before verification. Reader neither guesses a center nor publishes an answer from the invalid proposal.
 
 #### Scenario: Device-independent center
 - **WHEN** the selected-content center is (384, 512) in the full-page overview
 - **THEN** its normalized center is (0.5, 0.5) regardless of native screen resolution.
 
 ### Requirement: Independent transcription agreement
-Before navigation or answer output, the system SHALL clear model content and request transcription from the same overview/detail images without the proposed question or answer. It SHALL require a nonempty TRANSCRIPTION: value that agrees after normalization; verification provider errors SHALL decline the proposal using the provider failure code, distinct from the transcription-disagreement code, while device/input cancellation errors SHALL propagate and prevent answer output. Source: src/workflow/orchestrator.rs verify_question/transcriptions_agree.
+On paths that use independent transcription, the system SHALL clear model content and request transcription from the retained source overview/detail images without the proposed question or answer. Publishing the proposed answer SHALL require a nonempty TRANSCRIPTION: value that agrees after normalization. Verification provider errors SHALL decline the proposal using the provider failure code, distinct from the transcription-disagreement code. Device/input cancellation errors SHALL propagate and prevent answer output. The [answer-page contract](../reader-answer-pages/spec.md) defines when the installed gesture opens the conversation.
 
 #### Scenario: Harmless variation
 - **WHEN** case, question punctuation or spacing around operators differs
