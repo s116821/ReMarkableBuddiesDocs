@@ -48,7 +48,7 @@ verification separately, as specified in [Google Drive connection](../manager-dr
 
 #### Scenario: Drive is connected while storage is local only
 - **WHEN** the selected tablet reports a connected Drive account and Local-only storage
-- **THEN** Manager shows the account as connected and cloud backup as disabled.
+- **THEN** Manager shows the Drive status reported by the tablet. Storage stays Local-only until the user enables device backup separately.
 
 #### Scenario: Narrow viewport
 - **WHEN** Manager is used at a narrow supported viewport
