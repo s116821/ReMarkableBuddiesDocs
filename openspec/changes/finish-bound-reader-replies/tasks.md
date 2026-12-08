@@ -10,7 +10,8 @@
 ## 2. Verify delivery
 
 - [x] After reopening the store, check that A's next typed prompt includes its saved answer exactly once, B's prompt excludes it, and the original delivery state is preserved. [Application change](https://github.com/s116821/ReMarkableBuddies/pull/342) · [Combined application tests](https://github.com/s116821/ReMarkableBuddies/actions/runs/47632909924/job/146029360055)
-- [ ] Connect a supported selection notification and fresh foreground write admission to the installed service. Exercise A → B → answer saved → A, duplicate notifications, an incompatible edit and an uncertain prior effect. Verify one delivery for the eligible visit, zero effects to B and no further model call.
+- [x] Persist the verified question scene digest and original question and binding revisions with the deferred reply. Verify they survive a Store reopen and that stale evidence cannot block saving the reply. [Installed-service and Ledger results](https://github.com/s116821/ReMarkableBuddies/pull/380#issuecomment-7524911454)
+- [ ] Connect a supported selection notification and fresh foreground write admission to the installed service. Verify the live editor revision and answer insertion point before any input. Exercise A → B → answer saved → A, duplicate notifications, an incompatible edit including an unsaved edit, and an uncertain prior effect. Verify one delivery for the eligible visit, zero effects to B and no further model call.
 
 - [x] Run the application regression and its ordinary CI build. [Combined preview checks, build and integration](https://github.com/s116821/ReMarkableBuddies/actions/runs/47619216901)
 - [ ] In a one-page notebook on the RM2, hold the lower-right corner once. Verify the adjacent conversation page opens before the model call, displays the answer, and leaves the original handwriting intact.
