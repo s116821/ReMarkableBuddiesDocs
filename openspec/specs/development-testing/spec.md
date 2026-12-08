@@ -7,15 +7,20 @@ Define portable local testing discovery, evidence gates and scoped native diagno
 ## Requirements
 
 ### Requirement: Discoverable portable development workflow
-The repository SHALL provide a separate local simulator testing skill linked from AGENTS and simulator documentation. It SHALL also be usable as a manual checklist with ordinary repository files and CLI tools. Public GitHub discussions, specifications and supplied task requirements SHALL support contributors without private board or agent access; maintainers with accessible private chronology SHALL read complete timestamped comments and publish relevant acceptance criteria. Missing optional tools or private context SHALL be stated once, without repeated credential/integration requests, while useful independent work continues. Source: REM33; AGENTS.md; .agents/skills/reader-simulator-testing/SKILL.md; openspec/README.md.
 
-#### Scenario: Contributor without private integrations
-- **WHEN** a contributor has the repository and public task but no Linear/Codex/tablet access
-- **THEN** they can select and execute offline scenarios, edit artifacts and submit their contribution using manual equivalents, with genuinely missing acceptance evidence clearly identified.
+The repository SHALL link the simulator testing checklist from AGENTS.md and the simulator documentation. Contributors SHALL be able to run the checklist using repository files and ordinary CLI tools. The specification, supplied task or linked public GitHub issue or pull request SHALL provide the acceptance criteria.
+
+See `.agents/skills/reader-simulator-testing/SKILL.md` and `openspec/README.md`.
+
+#### Scenario: Contributor without a development tablet
+
+- **WHEN** a contributor has the repository and the task but no development tablet
+- **THEN** they can run the documented offline scenarios, submit the results and identify which checks still require hardware.
 
 #### Scenario: Optional agent tool unavailable
-- **WHEN** a bundled skill names a tool unavailable in the contributor's environment
-- **THEN** equivalent conversation, file or CLI steps preserve the workflow outcome without requiring that tool or silently omitting required review/spec artifacts.
+
+- **WHEN** a checklist refers to an agent tool the contributor cannot use
+- **THEN** the documented manual steps let them complete the same work and report the results.
 
 ### Requirement: Evidence and authorization boundaries
 Development guidance SHALL distinguish deterministic scripted behavior, real-model interpretation and native device behavior. Model-facing changes SHALL receive representative authorized live validation before merge; unavailable contributor access SHALL become a maintainer verification responsibility. Existing task authorization SHALL remain effective without repeated approval, and application API costs SHALL remain distinct from assistant capacity restrictions. Secrets SHALL stay in ignored local/process configuration and never be printed, included in scenarios or committed. Source: REM22 comment674a9fc1; REM28; docs/local-development.md; .agents/skills/reader-simulator-testing/SKILL.md.
