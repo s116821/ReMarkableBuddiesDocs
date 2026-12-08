@@ -39,8 +39,8 @@ Existing recovery records SHALL be preserved and cause read-only startup refusal
 - **WHEN** historical diagnostic helpers remain in the source tree
 - **THEN** normal construction and service/simulator paths cannot enable them; their old tests and timings do not claim current product feedback.
 
-#### Scenario: Input or owner changes during inference
-- **WHEN** completed external input or a different page/session appears after source capture while a provider is pending
+#### Scenario: Input or owner changes while the legacy Reader still guards the source
+- **WHEN** the legacy Reader is still waiting on the source page and observes completed external input or a different page/session during inference
 - **THEN** the retained read-only request guard rejects the request before navigation/output and latches failure without drawing or acquiring a style lease; subsequent capture cannot silently establish a new source baseline for that request.
 
 ### Requirement: Deterministic completion sequencing

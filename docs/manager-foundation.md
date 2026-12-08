@@ -79,6 +79,15 @@ dependencies, service-state verification and preserve-data uninstall. REM-42 own
 configuration and owned-data management through both hosts. No capability here
 claims these outcomes or RM2/Paper Pro validation.
 
+## Buddy provider connections
+
+The tablet owns its Google Drive, Capacities and model-provider connections.
+Manager can help with consent for a supported connected tablet. It displays
+status reported by that tablet. If the tablet is disconnected, reconnect it
+over USB and select **Read tablet state**. Eligible local archive operations
+are available separately under **Backup & sync**.
+[Google Drive in Manager](https://github.com/s116821/ReMarkableBuddiesManager/blob/main/docs/drive-auth.md)
+
 ## Version and release contract
 
 Manager tags/releases are independent of the

@@ -3,9 +3,14 @@
 ## Purpose
 
 Describe the implemented reader answer pages contracts, initially baselined from v0.1.4. Known gaps are explicit and require a later change delta to alter.
+
+The v0.79.9 Reader waited for transcription agreement before choosing an answer page. The [installed handwritten submission change](https://github.com/s116821/ReMarkableBuddiesDocs/pull/214) moves that choice to immediately after source capture, before the first provider request.
+
 ## Requirements
+
 ### Requirement: Successor navigation and identity heuristic
-After agreement, the automatic native acquisition path SHALL first resolve current Buddy-page reuse under buddy-page-reuse-contract.md. A relevant current Buddy page SHALL be reused without a successor navigation attempt. Otherwise the path SHALL retain the ORIGINAL source identity/order, resolve its immediate successor, reuse a qualified relevant Buddy successor, or insert after that original source and before a positively identified non-Buddy successor after fresh placement revalidation. A verified end of document SHALL allow qualified creation after the original source once current-page reuse is ruled out. Unknown recognition/association SHALL not authorize creation. Verified RM2 navigation SHALL use ordered native identity and fresh settled pixels under the reader-responsiveness contract.
+
+The automatic native acquisition path SHALL first resolve current Buddy-page reuse under buddy-page-reuse-contract.md. A relevant current Buddy page SHALL be reused without a successor navigation attempt. Otherwise the path SHALL retain the ORIGINAL source identity/order, resolve its immediate successor, reuse a qualified relevant Buddy successor, or insert after that original source and before a positively identified non-Buddy successor after fresh placement revalidation. A verified end of document SHALL allow qualified creation after the original source once current-page reuse is ruled out. Unknown recognition/association SHALL not authorize creation. Verified RM2 navigation SHALL use ordered native identity and fresh settled pixels under the reader-responsiveness contract.
 
 The explicitly authorized legacy/manual fallback SHALL retain its one-successor visual heuristic when the resident profile cannot be selected and the ordinary portrait route is admitted. Missing portrait admission or an unsupported ordinary layout SHALL refuse before a swipe. Masked screenshot similarity at least0.999 SHALL still identify unchanged pages. Neither failure nor refusal SHALL draw source feedback.
 
@@ -117,7 +122,7 @@ Reader SHALL retain distinct Selection, Transcription, Provider, NoSuccessor, In
 
 #### Scenario: Selection or transcription refusal
 - **WHEN** analysis declines or independent transcription disagrees
-- **THEN** the corresponding diagnostic is recorded with no answer/navigation or source feedback mutation.
+- **THEN** Reader records the diagnostic and leaves the source ink untouched. A refusal does not trigger another navigation or publish a proposed answer.
 
 #### Scenario: Six distinct causes
 - **WHEN** selection, transcription, provider, no-motion, invalid-successor or device failures occur

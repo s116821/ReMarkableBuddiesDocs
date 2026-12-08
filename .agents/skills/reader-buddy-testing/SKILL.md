@@ -9,9 +9,7 @@ commands from the selected Rust checkout; resolve component paths there.
 
 # Reader Buddy tablet testing
 
-This document is also a manual checklist for contributors using ordinary Git,
-Cargo, SSH/SCP and a screenshot viewer; it does not require Codex, connectors or
-private Linear access. Use available public acceptance criteria and discussions.
+Use this checklist with Git, Cargo, SSH/SCP and a screenshot viewer.
 Follow [development validation](../../../CONTRIBUTING.md#development-validation):
 when an authorized development tablet is available, build the changed software
 and run it on that tablet, exercise the actual workflow and relevant edge cases, inspect the

@@ -12,4 +12,4 @@ The [repository manifest](repositories.json) owns repository roles, URLs, public
 | [Rust](https://github.com/s116821/ReMarkableBuddies) | Unified Reader/Writer tablet application |
 | [Manager](https://github.com/s116821/RemarkableBuddiesManager) | Shared Angular browser and Electron companion |
 
-No private board, reference repository, plugin, editor or tablet is required to contribute. See [source provenance](docs/migration/README.md) and [licensing](docs/licensing.md).
+See the [contributor guide](CONTRIBUTING.md), [source provenance](docs/migration/README.md) and [licensing](docs/licensing.md).
