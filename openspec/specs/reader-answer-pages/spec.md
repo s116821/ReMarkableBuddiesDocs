@@ -10,21 +10,21 @@ The v0.79.9 Reader waited for transcription agreement before choosing an answer 
 
 ### Requirement: Successor navigation and identity heuristic
 
-The automatic native acquisition path SHALL first resolve current Buddy-page reuse under buddy-page-reuse-contract.md. A relevant current Buddy page SHALL be reused without a successor navigation attempt. Otherwise the path SHALL retain the ORIGINAL source identity/order, resolve its immediate successor, reuse a qualified relevant Buddy successor, or insert after that original source and before a positively identified non-Buddy successor after fresh placement revalidation. A verified end of document SHALL allow qualified creation after the original source once current-page reuse is ruled out. Unknown recognition/association SHALL not authorize creation. Verified RM2 navigation SHALL use ordered native identity and fresh settled pixels under the reader-responsiveness contract.
+The automatic native acquisition path SHALL first resolve current Buddy-page reuse using the stored conversation binding and current page identity. A relevant current Buddy page SHALL be reused without a successor navigation attempt. Otherwise the path SHALL retain the ORIGINAL source identity/order, resolve its immediate successor, reuse a qualified relevant Buddy successor, or insert after that original source and before a positively identified non-Buddy successor after fresh placement revalidation. A verified end of document SHALL allow qualified creation after the original source once current-page reuse is ruled out. Unknown recognition/association SHALL not authorize creation. Verified RM2 navigation SHALL use ordered native identity and fresh settled pixels under the reader-responsiveness contract.
 
-The explicitly authorized legacy/manual fallback SHALL retain its one-successor visual heuristic when the resident profile cannot be selected and the ordinary portrait route is admitted. Missing portrait admission or an unsupported ordinary layout SHALL refuse before a swipe. Masked screenshot similarity at least0.999 SHALL still identify unchanged pages. Neither failure nor refusal SHALL draw source feedback.
+When the standalone prepared-page workflow is selected on a supported portrait layout, it SHALL compare the source and destination views to check whether its single forward swipe moved. Masked screenshot similarity of at least 0.999 means the view stayed on the same page. Unsupported layouts SHALL refuse before a swipe. This navigation check establishes movement only. Neither failure nor refusal SHALL draw source feedback.
 
 #### Scenario: Automatic end of document
 - **WHEN** qualified current-page assessment rules out reuse and verified native order has no successor after the original source
 - **THEN** the automatic path may create after that source under the native creation/identity/preservation gates; a callback alone does not establish a usable target
 
-#### Scenario: Legacy fallback has no successor
-- **WHEN** the selected legacy/manual fallback has no known successor or its next-page attempt leaves the screenshot sufficiently similar to the source
+#### Scenario: Standalone navigation has no successor
+- **WHEN** the standalone prepared-page workflow has no known successor or its next-page attempt leaves the screenshot sufficiently similar to the source
 - **THEN** no answer is written and a non-ink NoSuccessor diagnostic is recorded without creating a page or swiping backward
 
 #### Scenario: Physical gesture and completion
 - **WHEN** navigation requires a swipe
-- **THEN** ordinary product gesture timing remains15 steps at10ms after50ms initial contact; verified-layout completion uses correlated state, and unsupported ordinary layouts refuse before emission
+- **THEN** the ordinary gesture uses 15 steps at 10 ms intervals after 50 ms of initial contact. Verified-layout completion uses correlated state. Unsupported ordinary layouts refuse before dispatch.
 
 #### Scenario: Capture allocation changes after the swipe
 - **WHEN** a destination observation within verified RM2 navigation detects changed mappings or a discovery candidate disappears from the fresh map after an I/O error
@@ -33,28 +33,23 @@ The explicitly authorized legacy/manual fallback SHALL retain its one-successor 
 - **AND** it SHALL issue no second swipe and SHALL preserve the existing refusal behavior for other capture errors
 
 ### Requirement: Blank and existing answer page classification
-The classifier SHALL compare the current screenshot to white using masked grayscale similarity and classify at least 0.998 as Blank. Otherwise it SHALL compare the top 150 pixels with the cached header at threshold 0.998, classifying a match as ExistingQA and other pages as Invalid. Source: src/workflow/mod.rs is_valid_answer_page/compute_image_similarity_masked.
 
-#### Scenario: Comparison masks
-- **WHEN** full-page similarity is measured
-- **THEN** left 298, right 125, top 70 and bottom 70 virtual pixels are excluded; header comparisons use bottom zero.
-- **AND** mean squared grayscale differences determine similarity, sampling every fifth pixel normally and every second pixel for blank detection.
+Buddy SHALL recognize an existing conversation from its stored notebook and page binding and verified current page identity. Heading text, appearance and cached screenshots SHALL provide no ownership. The standalone prepared-page workflow SHALL leave an occupied unbound successor intact and return without issuing a model request for that submission.
 
-#### Scenario: Missing header cache
-- **WHEN** a nonblank page has no readable matching cached pattern
-- **THEN** it is Invalid; the app does not ask a model to classify its header.
+#### Scenario: An old answer or handwritten heading on an unbound page
+- **WHEN** the successor contains user content or a heading copied from Buddy but has no qualified binding
+- **THEN** Buddy neither adopts that page nor appends an answer there.
+
+#### Scenario: Explicit prepared blank output
+- **WHEN** the standalone workflow confirms a distinct successor with a blank screen, an empty saved scene (or a page awaiting its first save), and backing metadata identifying a Blank notebook page or an inserted PDF note
+- **THEN** it may present its first answer without reading or saving a header image.
+
+#### Scenario: Returning to a scrolled conversation
+- **WHEN** the current page or immediate successor has the qualified binding for the conversation
+- **THEN** Buddy can reuse it while the heading is off-screen.
 
 ### Requirement: Header and Q&A rendering
-In the legacy manual/prepared-successor path, on Blank pages the system SHALL select body style, type === Reader Buddy Answers === with three newlines, wait 500 ms and attempt to cache the top-150-pixel header. On ExistingQA pages it SHALL omit the header and select body style. Both SHALL enclose each new block in `<Start of Q-A block for Q @ (x, y)>` and `<End of Q-A block for Q @ (x, y)>`, using identical normalized selected-content coordinates formatted to at most two decimal places without redundant trailing zeroes. Between these delimiter lines the system SHALL type Q: question, two newlines and A: answer; a newline SHALL precede the closing delimiter and terminate it. The former --- footer SHALL NOT be emitted for new blocks. Source: REM-31; REM-11 comments55ffdaa9/fedb3b45/71501e9a; src/workflow/mod.rs compose_qa and orchestrator.rs render_answer.
-
-#### Scenario: Append
-- **WHEN** the successor is recognized as ExistingQA
-- **THEN** only the new delimited Q&A block is typed; its coordinate association belongs to its initial question, and no About entry or follow-up conversation is added. The successfully rendered block becomes the page-scoped last-Q&A transaction; existing content is excluded.
-
-#### Scenario: Cache persistence
-- **WHEN** the service restarts
-- **THEN** /var/cache/reader-buddy/header-pattern.png is preserved.
-- **AND** cache creation/save failures are logged and do not by themselves abort the workflow.
+On a verified blank standalone successor the system SHALL select body style, type the display heading and spacing, and render the answer without waiting for or recording a heading image. It SHALL enclose each new block in `<Start of Q-A block for Q @ (x, y)>` and `<End of Q-A block for Q @ (x, y)>`, using identical normalized selected-content coordinates formatted to at most two decimal places without redundant trailing zeroes. Between the delimiters the system SHALL type the Q: question, two newlines and the A: answer. A newline SHALL precede and follow the closing delimiter. New blocks SHALL omit the former --- footer.
 
 #### Scenario: Complete output boundary
 - **WHEN** Q&A typing completes successfully
@@ -66,7 +61,7 @@ In the legacy manual/prepared-successor path, on Blank pages the system SHALL se
 
 #### Scenario: Historical answers
 - **WHEN** an existing page contains plain-Q/--- or Q-@/--- answers
-- **THEN** appending a new delimited block preserves those existing answers exactly without migration, and does not claim to provide follow-up extraction or scrolled-page recognition.
+- **THEN** the standalone path leaves the occupied page intact. A qualified binding on the installed path can reuse its recorded display format.
 
 ### Requirement: Unified title and plain Reader text on new installed pages
 
@@ -85,7 +80,7 @@ Under the signed installed output profile, Buddy SHALL write the shared `ReMarka
 #### Scenario: A conversation page is reused
 
 - **WHEN** current qualification identifies a previously bound Buddy page
-- **THEN** the renderer uses the display procedure recorded for that page and omits the creation heading. Previously bound legacy output, explicit legacy adoption, manual output and frozen fixture output retain the existing QA format. A heading or other user text SHALL NOT establish page ownership.
+- **THEN** the renderer uses the display procedure recorded for that page and omits the creation heading. Previously bound legacy output, manual output and frozen fixture output retain the existing QA format. A heading or other user text SHALL NOT establish page ownership.
 
 ### Requirement: Invalid successor recovery
 In the automatic path, a positively identified non-Buddy successor SHALL be preserved and may permit qualified insertion between the ORIGINAL source and that neighbor after current source/session/order revalidation. An unknown/uncertain successor or recognized Buddy candidate with unresolved association SHALL grant no insertion permission. If restoring the original displayed source is required, recovery SHALL check source identity before navigation, attempt at most one previous-page swipe and verify once; any failure SHALL stop without retry or relocating the insertion anchor.
@@ -145,7 +140,7 @@ The workflow SHALL expose reusable source-page verification and pure answer-page
 
 #### Scenario: Regression coverage
 - **WHEN** rendering and classification regression tests run without device access
-- **THEN** they cover blank/occupied/header-match decisions, UI-mask changes, different image sizes and exact Q&A separators/line breaks.
+- **THEN** they cover blank and occupied pages, including old or copied headings, UI-mask changes, different image sizes and exact Q&A separators/line breaks.
 
 ### Requirement: Resident historical source capture
 Buddy SHALL route source capture through the existing resident request, input,
@@ -284,18 +279,18 @@ The existing SDK acquisition decision seam SHALL consume the real historical Led
 - **THEN** it cannot erase that uncertainty to produce a reuse candidate or insertion plan through this lookup
 
 ### Requirement: Buddy-page recognition and reuse precede automatic insertion
-The automatic product workflow SHALL identify and reuse the relevant current Buddy page or its relevant immediate successor before creating another page, under buddy-page-reuse-contract.md. It SHALL reuse the existing REM-37 document/page-to-conversation Store binding with current native identity/order and device qualification, not invent a separate registry. Unknown or stale associations SHALL fall back to recognition; missing binding or uncertain recognition SHALL NOT imply a non-Buddy page or authorize duplicate creation. Legacy header-only candidates SHALL require qualified acquisition/adoption rather than a silently trusted claim. Lower-level SDK insertion tests SHALL NOT establish this product requirement.
+The automatic product workflow SHALL identify and reuse the relevant current Buddy page or its relevant immediate successor before creating another page. It SHALL reuse the existing REM-37 document/page-to-conversation Store binding with current native identity/order and device qualification, not invent a separate registry. The stored page binding and current document, page and placement SHALL establish existing conversation ownership. A missing, stale, conflicting or imported-only binding SHALL NOT authorize adoption, writing or insertion. Separate positive evidence of an ordinary source or neighbor may allow guarded insertion. Lower-level SDK insertion tests SHALL NOT establish this product requirement.
 
 #### Scenario: Current or adjacent Buddy page is already relevant
-- **WHEN** qualified association and current state or recognition establish the relevant Buddy page is current or immediately follows the original source
+- **WHEN** a qualified binding and current page identity establish the relevant Buddy page is current or immediately follows the original source
 - **THEN** the workflow reuses that page and creates no duplicate; a verified current-page binding avoids unnecessary successor inspection
 
 #### Scenario: Association is unknown or stale
 - **WHEN** a binding is missing, conflicted, stale or inconsistent with current native identity/order, or a legacy candidate is unbound
-- **THEN** the workflow falls back to recognition and qualified adoption as applicable, preserving content; unresolved recognition grants no insertion authority
+- **THEN** the workflow preserves the page. It may insert only with independently verified ordinary placement or a qualified end of document
 
-#### Scenario: Visual inspection discovers a non-Buddy neighbor
-- **WHEN** an ordinary guarded successor inspection positively identifies the existing neighbor as a non-Buddy page
+#### Scenario: Guarded checks confirm an ordinary successor
+- **WHEN** current page identity, placement and saved-content checks positively identify an ordinary successor
 - **THEN** after fresh source/session/order revalidation the workflow inserts between the ORIGINAL source and that same neighbor, preserving both and all saved ink regardless of the displayed inspection page
 
 #### Scenario: Placement changes during inspection
@@ -304,10 +299,10 @@ The automatic product workflow SHALL identify and reuse the relevant current Bud
 
 #### Scenario: Recognized Buddy candidate has an unresolved association
 - **WHEN** recognition identifies a Buddy candidate but its relevance or existing conversation association is conflicting or unresolved
-- **THEN** acquisition resolves/reuses/adopts that candidate or safely refuses; being unbound or not yet established as relevant SHALL NOT cause insertion beside it
+- **THEN** the page remains untouched until the existing relevant binding and current placement are verified. An apparent heading alone grants no permission
 
 ### Requirement: Local SDK acquisition planning preserves reuse and original placement without effect authority
-The experimental local consumer SHALL assess a relevant current Buddy candidate before successor inspection, consume supplied read-only association projections and observation-bound recognition, and retain missing/stale/imported/conflicting ownership as unresolved evidence rather than permission to duplicate a page. It SHALL preserve the ORIGINAL source and exact order through an SDK-created successor navigation receipt, with complete opaque current/receipt observation equality. Only positive ordinary source and confirmed non-Buddy successor, or exact synthetic end, SHALL yield an explicitly synthetic placement plan after the original source. This seam SHALL allocate no target, dispatch no SDK creation/navigation, mutate no Store/binding, construct no NativeCommitted or renderer permission, and leave installed Reader behavior unchanged under buddy-acquisition-decision-contract.md.
+The experimental local consumer SHALL assess a relevant current Buddy candidate before successor inspection, consume supplied read-only association projections and observation-bound recognition, and retain missing/stale/imported/conflicting ownership as unresolved evidence rather than permission to duplicate a page. It SHALL preserve the ORIGINAL source and exact order through an SDK-created successor navigation receipt, with complete opaque current/receipt observation equality. Only positive ordinary source and confirmed non-Buddy successor, or exact synthetic end, SHALL yield an explicitly synthetic placement plan after the original source. This seam SHALL allocate no target, dispatch no SDK creation/navigation, mutate no Store/binding, construct no NativeCommitted or renderer permission, and grant no installed Reader permission from a synthetic decision.
 
 #### Scenario: Relevant current association is supplied
 - **WHEN** the complete fresh synthetic current observation and exact page/conversation association agree
@@ -315,7 +310,7 @@ The experimental local consumer SHALL assess a relevant current Buddy candidate 
 
 #### Scenario: Association or recognition remains uncertain
 - **WHEN** binding is missing/historical/conflicted or recognition is blank, unavailable, unknown or mismatched
-- **THEN** no insertion plan is produced from that uncertainty, and an unbound Buddy candidate requires separately qualified adoption
+- **THEN** no insertion plan is produced from that uncertainty, and an unbound Buddy candidate stays unresolved
 
 #### Scenario: Confirmed ordinary successor is displayed after inspection
 - **WHEN** SDK successor evidence matches the original source, exact immediate neighbor/order and fresh completed observation, and positive non-Buddy recognition has no contradictory claim
@@ -335,21 +330,6 @@ The local placement model SHALL retain either uninspected end or the actual vali
 #### Scenario: Logical claims change independently of SDK state
 - **WHEN** Store-like association or recognition changes while supplied SDK continuity remains equal
 - **THEN** a continuity result does not validate those claims or authorize an insertion, and future effectful use still requires separate current logical and SDK guards
-
-### Requirement: Legacy classification is not positive non-Buddy or relevant ownership evidence
-The pure synthetic consumer bridge SHALL exhaustively map ExistingQA to LegacyBuddy, Blank to Blank and Invalid to Unknown under buddy-legacy-recognition-bridge-contract.md, with explicit Synthetic observation/full context/conversation binding and valid order. It SHALL NOT produce RelevantBuddy, OrdinarySource or ConfirmedNonBuddy, claim the supplied enum's capture provenance or grant reuse/insertion/adoption/binding/render permission. The classifier and installed Reader SHALL remain unchanged.
-
-#### Scenario: Unbound legacy header match
-- **WHEN** ExistingQA is supplied with a matching synthetic observation and missing association
-- **THEN** the current or successor model requires separately qualified adoption and creates no insertion plan
-
-#### Scenario: Blank or invalid page classification
-- **WHEN** Blank or Invalid is supplied with missing association evidence
-- **THEN** the model remains unresolved rather than infer Buddy absence or duplicate creation eligibility
-
-#### Scenario: Supplied classification belongs to another context
-- **WHEN** opaque observation, logical page or desired conversation witness differs from the decision's expected context
-- **THEN** existing witness guards refuse, and matching fields alone still do not establish actual capture/current-device provenance
 
 ### Requirement: Owned resident runtime startup
 The Linux resident runtime owner SHALL verify supplied approved artifact bytes, publish one fresh synchronized SDK admission, retain its directly launched reader, required vendor companion and authenticated connection, and preserve diagnostics under resident-runtime-integration.md and resident-vendor-companion.md. It SHALL use one absolute startup deadline and at most one handshake, close and stop only its owned processes on failure/shutdown, retain effect uncertainty, and make no native capability claim from protocol readiness. Both original vendor services SHALL be terminal with their groups drained before replacement launch. The companion SHALL retain its exact executable, process and broker-owner identity; loss SHALL fail the session without restart or effect replay. Stock-service handoff, lazy activation, health/recovery and installed Reader qualification SHALL remain required before production use.

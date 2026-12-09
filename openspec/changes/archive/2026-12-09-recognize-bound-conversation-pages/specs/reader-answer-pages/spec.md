@@ -4,19 +4,19 @@
 
 The automatic native acquisition path SHALL first resolve current Buddy-page reuse using the stored conversation binding and current page identity. A relevant current Buddy page SHALL be reused without a successor navigation attempt. Otherwise the path SHALL retain the ORIGINAL source identity/order, resolve its immediate successor, reuse a qualified relevant Buddy successor, or insert after that original source and before a positively identified non-Buddy successor after fresh placement revalidation. A verified end of document SHALL allow qualified creation after the original source once current-page reuse is ruled out. Unknown recognition/association SHALL not authorize creation. Verified RM2 navigation SHALL use ordered native identity and fresh settled pixels under the reader-responsiveness contract.
 
-The explicitly authorized legacy/manual fallback SHALL retain its one-successor visual heuristic when the resident profile cannot be selected and the ordinary portrait route is admitted. Missing portrait admission or an unsupported ordinary layout SHALL refuse before a swipe. Masked screenshot similarity at least0.999 SHALL still identify unchanged pages. Neither failure nor refusal SHALL draw source feedback.
+When the standalone prepared-page workflow is selected on a supported portrait layout, it SHALL compare the source and destination views to check whether its single forward swipe moved. Masked screenshot similarity of at least 0.999 means the view stayed on the same page. Unsupported layouts SHALL refuse before a swipe. This navigation check establishes movement only. Neither failure nor refusal SHALL draw source feedback.
 
 #### Scenario: Automatic end of document
 - **WHEN** qualified current-page assessment rules out reuse and verified native order has no successor after the original source
 - **THEN** the automatic path may create after that source under the native creation/identity/preservation gates; a callback alone does not establish a usable target
 
-#### Scenario: Legacy fallback has no successor
-- **WHEN** the selected legacy/manual fallback has no known successor or its next-page attempt leaves the screenshot sufficiently similar to the source
+#### Scenario: Standalone navigation has no successor
+- **WHEN** the standalone prepared-page workflow has no known successor or its next-page attempt leaves the screenshot sufficiently similar to the source
 - **THEN** no answer is written and a non-ink NoSuccessor diagnostic is recorded without creating a page or swiping backward
 
 #### Scenario: Physical gesture and completion
 - **WHEN** navigation requires a swipe
-- **THEN** ordinary product gesture timing remains15 steps at10ms after50ms initial contact; verified-layout completion uses correlated state, and unsupported ordinary layouts refuse before emission
+- **THEN** the ordinary gesture uses 15 steps at 10 ms intervals after 50 ms of initial contact. Verified-layout completion uses correlated state. Unsupported ordinary layouts refuse before dispatch.
 
 #### Scenario: Capture allocation changes after the swipe
 - **WHEN** a destination observation within verified RM2 navigation detects changed mappings or a discovery candidate disappears from the fresh map after an I/O error
@@ -41,7 +41,7 @@ Buddy SHALL recognize an existing conversation from its stored notebook and page
 - **THEN** Buddy can reuse it while the heading is off-screen.
 
 ### Requirement: Header and Q&A rendering
-On a verified blank standalone successor the system SHALL select body style, type the display heading and spacing, and render the answer without waiting for or recording a heading image. It SHALL enclose each new block in `<Start of Q-A block for Q @ (x, y)>` and `<End of Q-A block for Q @ (x, y)>`, using identical normalized selected-content coordinates formatted to at most two decimal places without redundant trailing zeroes. Between these delimiter lines the system SHALL type Q: question, two newlines and A: answer; a newline SHALL precede the closing delimiter and terminate it. The former --- footer SHALL NOT be emitted for new blocks. Source: REM-31; REM-11 comments55ffdaa9/fedb3b45/71501e9a; src/workflow/mod.rs compose_qa and orchestrator.rs render_answer.
+On a verified blank standalone successor the system SHALL select body style, type the display heading and spacing, and render the answer without waiting for or recording a heading image. It SHALL enclose each new block in `<Start of Q-A block for Q @ (x, y)>` and `<End of Q-A block for Q @ (x, y)>`, using identical normalized selected-content coordinates formatted to at most two decimal places without redundant trailing zeroes. Between the delimiters the system SHALL type the Q: question, two newlines and the A: answer. A newline SHALL precede and follow the closing delimiter. New blocks SHALL omit the former --- footer.
 
 #### Scenario: Complete output boundary
 - **WHEN** Q&A typing completes successfully

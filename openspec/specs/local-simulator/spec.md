@@ -91,11 +91,11 @@ raw notebook asset bytes SHALL be at most 8 MiB per scenario.
 - **THEN** the actual application resolves and freezes the asset beside that scenario, retaining its exact raw hash and complete coverage.
 
 ### Requirement: Page and fault model
-The simulator SHALL retain ordered pages and page-local text/marks, model end boundaries, cached header recognition and requested delays, and inject capture, input, rendering, no-motion and stale-capture conditions at declared operation calls. Shared recovery SHALL never exceed one reverse swipe. Explicit owner-change and external-input faults SHALL invalidate the retained request independently of wrong-page pixels. Source: src/simulator/device.rs; src/workflow/navigation.rs.
+The simulator SHALL retain ordered pages and page-local text/marks, model end boundaries, unbound occupied pages and requested delays, and inject capture, input, rendering, no-motion and stale-capture conditions at declared operation calls. Shared recovery SHALL never exceed one reverse swipe. Explicit owner-change and external-input faults SHALL invalidate the retained request independently of wrong-page pixels. Source: src/simulator/device.rs; src/workflow/navigation.rs.
 
 #### Scenario: Existing answers
-- **WHEN** a later iteration reaches a cached-header successor
-- **THEN** it appends a Q&A block without duplicating the header or erasing prior answers.
+- **WHEN** a standalone iteration reaches an occupied unbound successor containing an earlier answer
+- **THEN** it preserves the page and makes no provider request. The installed bound-page scenario exercises reuse of a known conversation.
 
 #### Scenario: Failed return
 - **WHEN** an occupied successor rejects output and its return swipe makes no movement
