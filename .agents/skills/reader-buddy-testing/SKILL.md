@@ -32,6 +32,8 @@ revision or diff and binary checksum for each hardware test batch.
 - Identify the device and firmware from live state. Authorization for a development
   tablet does not extend to a paired personal tablet. Announce device changes and
   honor the user's existing scope; this skill grants no new mutation permission.
+  After an RM2 firmware update, use the SDK's [firmware qualification guide](https://github.com/s116821/ReMarkableOpenSDK/blob/main/docs/native/resident-components.md#qualify-the-next-firmware-update)
+  to compare the new build with the last one tested and recheck the affected capabilities.
 - Use the single installed Buddy service with its normal configuration and live
   provider. Verify the running build before the test. If the service cannot start,
   diagnose startup and repeat the affected flow once it runs. Exercise one-shot
@@ -73,15 +75,16 @@ For an installation with automatic answer-page creation, start with one disposab
 notebook page. An existing example with handwriting works. For example, circle a
 calculation and write “What is the answer to this?” next to it.
 With the page open, hold one finger in the configured corner (lower-right by
-default) for three seconds and release. Follow that request through the live
-provider and automatic insertion. Confirm that the adjacent page visibly answers
-the question and the original ink is intact. A blank successor supplies different
+default) for three seconds and release. Verify that Buddy captures the source and
+visibly opens the new adjacent conversation page **before the first model request**.
+Use the observed page transition and the request-start event from the same run
+to establish their order. Confirm that the answer appears on that page and the
+original ink is intact. A blank successor supplies different
 starting data and skips automatic insertion. Test the standalone archive separately
 when that distribution is the subject of the task. [Installation modes](https://github.com/s116821/ReMarkableBuddies/blob/main/README.md#using-reader-on-the-tablet)
 
-Validate capture → question recognition → relevant concept explanation → next-page
-placement, then a different question appending to the same answer page. Check
-the visible question transcription and answer, not just the process exit status.
+Ask a follow-up and confirm it appears in the same conversation with the first
+turn intact. Check the visible question transcription and answer.
 Use source-specific numbers, uncertainty and units to distinguish reading the
 paper from supplying a remembered value. Verify actual rendered operators and
 exponents; a correct API response does not prove correct keyboard output.
