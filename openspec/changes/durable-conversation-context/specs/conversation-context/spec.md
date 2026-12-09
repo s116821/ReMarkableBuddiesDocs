@@ -91,11 +91,11 @@ The domain SHALL atomically associate a conversation and deterministic document/
 - **THEN** only one initial page claim succeeds, the logical document/page key remains identical across actor changes, and current-device receipt qualification is still required.
 
 #### Scenario: Legacy header and restored association
-- **WHEN** only a legacy header match or imported association is available
-- **THEN** it does not authorize native reuse; verified identity and current device ownership are required, and no OCR import or native edit occurs automatically.
+- **WHEN** only a familiar heading or an imported association is available
+- **THEN** a heading supplies no association. An imported binding remains historical until independently verified on the current device. An occupied unbound page remains intact.
 
-#### Scenario: Explicit existing-page acquisition receipt
-- **WHEN** a separately qualified adoption supplies an ExistingCurrent or ExistingAdjacent binding receipt under existing-page-binding.md
+#### Scenario: Historical existing-page acquisition receipt
+- **WHEN** storage reads or restores a previously recorded ExistingCurrent or ExistingAdjacent binding receipt
 - **THEN** the existing atomic binding API preserves unchanged complete page order and exact current/adjacent target correspondence under schema 2, retains legacy schema-1 insertion bytes/fingerprints and historical retry semantics, and exposes only historical candidate evidence rather than native permission
 
 ### Requirement: Exact context with explicit limits
