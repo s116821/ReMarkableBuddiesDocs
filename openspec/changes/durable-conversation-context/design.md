@@ -53,11 +53,10 @@ Alternative: storing only filenames or recapturing after output loses exact evid
 
 ### 3. Binding is an atomic logical association, not a native command
 
-The REM-25 integration extension in
-[existing-page-binding.md](../qualify-open-pdf-capture/existing-page-binding.md)
-adds an explicit existing-current/adjacent acquisition form with unchanged order.
-It preserves original insertion receipt bytes and the same claim/CAS/history
-mechanism below. Historical existing-page receipts retain their original order.
+The [archived receipt contract](../archive/2026-11-05-qualify-open-pdf-capture/existing-page-binding.md)
+describes historical receipts for existing current or adjacent pages with unchanged order.
+Those receipts retain their original order and insertion evidence. Current reuse
+requires a verified notebook and page identity matching the stored binding.
 
 A canonical binding record has a deterministic logical identity from native document ID and Buddy page ID, independent of installation/Store actor identity. Freeze its encoding as UUIDv5 using the RFC URL namespace and UTF-8 name `urn:remarkable-buddies:binding:v1:<document-uuid>:<page-uuid>`, where each UUID is canonical lowercase hyphenated text. Device qualification belongs to the receipt, not this key. Thus reinstall/restore retains the same claim key and cannot create a second claim merely by changing installation identity. Copied documents that retain identical native IDs intentionally contend on the same logical claim; ambiguity fails closed. It contains the logical conversation association and qualified receipt reference. Atomically CAS this record and the conversation root; do not build a separate identity registry. Imported logical associations do not authorize native operations on another device. Fresh current-device qualification is required even if the same logical IDs exist there.
 
@@ -112,7 +111,7 @@ After REM-36 acceptance and exact-plan review, implement domain schemas/APIs and
 
 ## Open Questions and Dependency Gates
 
-Before code: confirm final REM-36 commit/CAS/media APIs and accepted limits; independently review this exact plan with REM-25 and coordinator. Before native binding: REM-25 must qualify the receipt and insertion/adoption operation. Before external export: REM-23 verifies marker preservation on its actual backend. Before complete native mixed-Buddy experience: REM-38/39 provide routing/rendering and Writer; domain tests here do not close their gates. These dependencies do not permit weakening automatic page creation or silently treating unbound legacy targets as trusted.
+Before code: confirm final REM-36 commit/CAS/media APIs and accepted limits; independently review this exact plan with REM-25 and coordinator. Before native binding: REM-25 must qualify the insertion receipt and verify reuse of an existing binding. Before external export: REM-23 verifies marker preservation on its actual backend. Before complete native mixed-Buddy experience: REM-38/39 provide routing/rendering and Writer; domain tests here do not close their gates. These dependencies do not permit weakening automatic page creation or silently treating unbound legacy targets as trusted.
 
 ## Capture-facts integration amendment — pending coordinated review
 
