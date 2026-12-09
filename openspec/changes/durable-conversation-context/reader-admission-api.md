@@ -136,11 +136,11 @@ identified post-navigation branching and smart erase lower-call admission. These
 concrete decisions supersede any broader route implication above.
 
 Selected `Orchestrator::render_answer` is Unsupported in this increment because
-its post-navigation observations select header, Q&A, return or no-movement paths.
+a prepared blank page, an occupied page and a failed page turn require different actions.
 A linear plan cannot skip ordinals, edit its frozen arguments, republish for a
 branch or borrow another operation's steps. Refuse before the first navigation or
-other effect. Test all Blank, ExistingQA, Invalid and no-movement cases with zero
-selected backend entries. This is an explicit open full-task2.10 gate; it does not
+other effect. Cover a prepared blank page, an occupied or otherwise invalid successor, and a
+swipe that leaves the page unchanged. Each case requires zero selected backend entries. This is an explicit open full-task2.10 gate; it does not
 remove the required future branch-bound qualified observation design. Separately
 planned exact text/body/header/navigation primitives remain mechanically testable;
 no production selected render_answer is enabled by those primitive tests.
