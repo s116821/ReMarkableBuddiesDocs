@@ -40,7 +40,7 @@ Workflow/DeviceBackend routes below do not currently invoke it.
 | Progress | Workflow.show_progress/clear_progress to keyboard progress | These calls can type; selected routing must not misclassify them as read-only telemetry |
 | Trigger preparation | Workflow.prepare_reader_trigger before capture/Attempt; NativeTriggerDismiss touch start/release | Not covered by an answer intent that does not yet exist; selected trigger qualification/ownership requires a separate reviewed boundary |
 | Status methods | DeviceBackend line/status_stroke/status_clear/status_style_begin/end | Existing source-status restrictions remain; owning lease/restoration rules require explicit classification before any selected route is enabled |
-| Observation/cache/diagnostic | capture/details/history_snapshot/check guards/load-save header/record_failure | Inventory separately; cache or diagnostic success supplies no native effect authority, and observation may have backend setup side effects |
+| Observation and diagnostics | capture/details/history_snapshot/check guards/record_failure | A successful observation or diagnostic grants no permission to write to the page. Observation can have backend setup side effects. |
 
 The public backend trait also serves simulator and direct callers. An Orchestrator
 check alone leaves other entry points unaccounted for. RealDevice composite calls

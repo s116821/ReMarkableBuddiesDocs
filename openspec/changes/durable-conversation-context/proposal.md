@@ -15,7 +15,7 @@ Reader currently retains only process-local undo ownership, so a restart cannot 
 - Persist every source image actually supplied to inference with exact bytes, hash, dimensions, parent/crop transform and source document/page/viewport identity before use; retain explicit missing-media recovery states.
 - Integrate evidence and terminal turn recording into actual Reader orchestration while preserving REM-9 capture/input guards and current prompts/rendering; expose shared APIs for future Writer/routing consumers.
 - Define idempotent binding CAS after REM-25 native receipts, restart reconciliation, exact history/context limits, explicit corrections and a portable lightweight export marker.
-- Keep machine/preset instructions outside visible history, old native undo ownership separate from durable history, and legacy pages unadopted unless explicitly verified through the page-acquisition contract.
+- Keep machine/preset instructions outside visible history, old native undo ownership separate from durable history, and unbound legacy pages intact.
 - Provide reference-aware logical deletion/export/inspection through shared storage, deterministic restart/conflict/interruption/media tests, and representative authorized native evidence for changed Reader capture/persistence.
 
 ## Capabilities
