@@ -203,8 +203,20 @@ another submission on that document while the intent is unresolved. The
 handwritten question only with one exact local pending output intent and
 fresh proof of the already bound adjacent page. The earlier reply remains
 unconfirmed in the next request's history.
-Rendering later replies or Writer drafts, stock-only creation on newer
-firmware and physical qualification remain open.
+A profile with qualified live observation and capture can use the existing
+guarded stock append for a verified last-page Blank notebook, including a
+one-page notebook. Reserve the same selected operation before the first
+swipe and persist its dispatch claim. Bind the one stock-assigned successor
+only after the complete original order, exact new selection and blank
+destination are verified. Check the original ink and publish the same
+selected root, binding and receipt before classification. A missing or
+ambiguous confirmation ends the request. A retained claim fences another
+append from the same source. The InsertAfter recovery rules apply to its
+own acknowledged native requests.
+
+Rendering later replies or Writer drafts and physical qualification remain
+open. The modeled stock receiver exercises application behavior. It supplies
+no live editor observation or capture capability on firmware 3.29.2.1.
 
 [Selected service](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/workflow/selected_resident_reader.rs) ·
 [Installed placement](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/workflow/resident_source.rs) ·
