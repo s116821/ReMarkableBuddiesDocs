@@ -534,3 +534,8 @@ The checked entries record earlier work, including the retired desktop grant. Th
 - [x] Exercise isolated grant removal and same-account reconnect after reopening the Store with a synthetic OAuth provider. Cover interrupted removal, mismatched accounts and older profiles lacking retained tablet evidence. [Buddy implementation and evidence](https://github.com/s116821/ReMarkableBuddies/pull/349)
 - [ ] Verify both Manager editions relay isolated reconnect without desktop binding state and show the tablet's recovery-required result for older profiles.
 - [ ] Sync and archive only the completed connected behavior with the existing coordinated Docs, Buddy and Manager delivery.
+
+## Newly opened selected Writer page
+
+- [ ] Run the installed selected WriterCurrentPage entry through the ordinary lower-right release with a newly created bound page. Inspect the exact request and draft display on that page, reopen the Store to verify unchanged Markdown and source, and check one generation and zero exports.
+- [ ] Verify stale draft or selection, page edit or switch, and uncertain output suppress further page effects and never replay generation or output after restart. Keep the existing populated-page prepend limit separate.
