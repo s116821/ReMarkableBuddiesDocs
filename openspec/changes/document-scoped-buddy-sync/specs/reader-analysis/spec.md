@@ -182,6 +182,20 @@ preserve exact original-only recovery independently of fresh admission.
   original pending reply. A later process SHALL be able to inspect the
   completed exchange and its receipt.
 
+#### Scenario: Shared Reader opens a stock-assigned last-page successor
+
+- **WHEN** a qualified installed stock-append profile captures a verified last
+  page in a Blank notebook with no existing conversation
+- **THEN** the shared Reader SHALL use its existing guarded append under the
+  admitted selection and retain the original pages and ink.
+- **AND** a fresh observation SHALL verify the exact original order followed
+  by one selected, blank stock-assigned successor. The conversation, binding
+  and original operation receipt SHALL commit together before the first
+  provider call.
+- **AND** a missing or ambiguous result SHALL send no provider request and
+  publish no new binding. A retained dispatch claim SHALL fence a repeat
+  append from the same source.
+
 #### Scenario: A Reader request fails after the first shared page opens
 
 - **WHEN** an admitted recognition or answer request fails after the first
