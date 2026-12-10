@@ -115,11 +115,12 @@ The existing-neighbor route works as follows:
    including document, page and order. Resolve the immediate successor and its
    exact selected binding and root. Use the existing installed output profile
    and the selected domain effect admission to submit one guarded turn to that
-   successor. Pin the original effect before dispatch, hold the selection gate
-   through submission, and verify the resulting page and order afterward.
-   Leave a lost or ambiguous handoff with its original operation.
+   successor. Hold the selection gate through submission and verification of
+   the resulting page and order. End the original release if the handoff or
+   selection is ambiguous.
 2. After that verified opening, interpret intent and handwriting together from the
-   original capture. For a current-page note, retain the request and capture in
+   original capture. Reader uses a valid interpretation directly in its
+   guarded answer request. For a current-page note, retain the request and capture in
    the existing selected conversation. Adapt the existing selected whole-page
    normalizer and preparation to finish that same admitted user turn, then use
    the existing selected Writer generation and publication. The draft remains
@@ -127,10 +128,9 @@ The existing-neighbor route works as follows:
 
 The installed receiver regression uses a registered shared document, a bound
 adjacent page and a modeled output owner. It checks exact selection before the
-first model handoff, two Reader calls, one Writer user turn and draft, and zero
-provider calls
-when the resulting selection cannot be confirmed. This evidence does not
-qualify the physical device.
+first model handoff, two Reader calls, and one Writer user turn and draft. It
+requires zero model calls when the resulting selection cannot be confirmed.
+Physical device qualification remains open.
 
 The installed 3.28.0.172 Next operation sends guarded stock input. Use
 it while the selected document gate and original release are owned, then
