@@ -8,6 +8,7 @@ Keep the staged question, answer and saved-page evidence bound to the original e
 
 - [ ] Model an installed first shared Reader hold. Hold the answer response and verify the exact question and heading on the already bound page before the answer model call, with no answer text yet.
 - [ ] Release the answer and verify one heading, one question and one answer on the same page. Inspect the original exchange and its saved-answer evidence.
+- [ ] Move away during question staging and verify that the original conversation retains the acknowledged question and source without typing on the other page.
 - [ ] Change the page or its staged content before the answer write, and verify preservation and no replay. Check that source ink stays intact in each case.
 
 Physical tablet behavior, existing conversation pages and typed follow-ups remain separate.
