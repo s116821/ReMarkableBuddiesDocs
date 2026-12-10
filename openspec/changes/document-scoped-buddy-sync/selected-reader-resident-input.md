@@ -106,8 +106,7 @@ no adjacent-page ownership.
 the existing-neighbor route for a portrait, best-fit notebook and a selected
 binding produced by installed output. It uses the combined service's normal
 lower-right release. The current-page Writer path saves a draft in the opened
-conversation. Creation of a new bound page, native draft rendering and physical
-qualification remain separate.
+conversation. Native draft rendering and physical qualification remain open.
 
 The existing-neighbor route works as follows:
 
@@ -155,12 +154,19 @@ pre-model navigation.
 
 ### First conversation on a shared notebook
 
-For a verified ordinary final notebook page, the same installed release can open
-the first conversation through the already supported `InsertAfter` operation.
+For a verified ordinary notebook source, the same installed release can open
+its first conversation using `InsertAfter`. When the source already has a next
+page, confirm that it has no ambiguous binding and can be identified as an
+ordinary page. Return to the exact source before insertion. The full expected
+order includes every original page and exactly one new adjacent page.
+
 Admit the original capture, registered document, current selection and absent
-source association before sending input. Allocate one operation, conversation
-and adjacent target. Keep the resident journal’s original scope and uncertainty
-rules. Hold no Store or domain mutex while waiting for the tablet response.
+source association before the first effect. Reserve the current document and
+its admitted catalog and preference selections through the bounded operation
+and publication. Competing writes to those selections fail while reserved.
+The application holds no Store or domain mutex while waiting for the tablet.
+Journal the exact operation with its original conversation and selection link
+before sending it.
 
 Require the exact insertion reply and a fresh observation of the new selected
 page in the original document with the expected order. Use the installed blank
@@ -168,12 +174,18 @@ page evidence when building its binding. Publish the root and binding together
 against the admitted selected token before classification. An unknown handoff
 or publication stops the release without a model call or another insertion.
 A later release may reuse a committed association with fresh adjacent-page
-confirmation. A missing acknowledgment cannot grant live placement authority.
+confirmation. If the original insertion was positively acknowledged before
+publication failed, verify the same accepted selection, the exact recorded
+order with the original source still selected, the original adapter and
+profile, and the newly observed blank target. Conditionally publish the same
+operation and conversation. An unknown insertion blocks later holds on the
+source even when the order has changed. It cannot authorize another insertion
+or a provider call.
 
 The first accepted question and its generated reply belong to that selected
 conversation. A subsequent admitted hold reuses its binding and prior exchange.
-Unrelated successors, conflicting records and incomplete historical attempts
-remain outside this route. Native draft and answer rendering, stock-only
+Ambiguous successor ownership, conflicting records and incomplete historical
+attempts prevent creation. Native draft and answer rendering, stock-only
 creation on newer firmware and physical qualification remain open.
 
 [Selected service](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/workflow/selected_resident_reader.rs) ·
