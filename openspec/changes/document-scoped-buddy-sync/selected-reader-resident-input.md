@@ -149,10 +149,28 @@ insertion profile. The existing selected Pending receipt covers later
 assistant output and requires a Generated turn, so it does not represent
 pre-model navigation.
 
-New-page support additionally needs selected publication of the exact root
-and binding from the verified insertion receipt. A binding from history
-supplies identity for placement and never substitutes for a current device
-observation.
+### First conversation on a shared notebook
+
+For a verified ordinary final notebook page, the same installed release can open
+the first conversation through the already supported `InsertAfter` operation.
+Admit the original capture, registered document, current selection and absent
+source association before sending input. Allocate one operation, conversation
+and adjacent target. Keep the resident journal’s original scope and uncertainty
+rules. Hold no Store or domain mutex while waiting for the tablet response.
+
+Require the exact insertion reply and a fresh observation of the new selected
+page in the original document with the expected order. Use the installed blank
+page evidence when building its binding. Publish the root and binding together
+against the admitted selected token before classification. An unknown handoff
+or publication stops the release without a model call or another insertion.
+A later release may reuse a committed association with fresh adjacent-page
+confirmation. A missing acknowledgment cannot grant live placement authority.
+
+The first accepted question and its generated reply belong to that selected
+conversation. A subsequent admitted hold reuses its binding and prior exchange.
+Unrelated successors, conflicting records and incomplete historical attempts
+remain outside this route. Native draft and answer rendering, stock-only
+creation on newer firmware and physical qualification remain open.
 
 [Selected service](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/workflow/selected_resident_reader.rs) ·
 [Installed placement](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/workflow/resident_source.rs) ·
