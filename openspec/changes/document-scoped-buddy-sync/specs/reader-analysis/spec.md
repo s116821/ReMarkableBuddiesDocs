@@ -146,13 +146,16 @@ Selected interpretation and Generated drafts SHALL use canonical selected
 admission, exact acknowledged root/user references and preserved evidence.
 Failed publication SHALL stop without an ordinary write or later effect.
 An acknowledged Generated draft alone SHALL grant no native output authority.
-On the same qualified installed first opening, the Reader MAY publish a
+In the combined preview on the same qualified installed first opening, the
+Reader MAY publish a
 Pending intent for the exact Generated turn after revalidating the live
 destination, blank scene, runtime and selected binding. It SHALL confirm that
 intent before typing. An exact saved exchange on the same visit MAY complete
-that turn under its original intent and current selection. A changed page,
-unavailable proof or uncertain handoff SHALL NOT authorize a replay or a
-claimed save.
+that turn under its original intent and current selection, including a late
+save observed during the original session while input stays quiet. A changed
+page, unavailable proof or uncertain handoff SHALL NOT authorize a replay or
+a claimed save. An unresolved intent after restart SHALL stop a new submission
+on the document before the model.
 
 The installed resident Reader SHALL retain the original effective preference
 and canonical selected custody through every actual submission and result

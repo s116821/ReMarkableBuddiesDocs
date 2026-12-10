@@ -187,16 +187,20 @@ conversation. A subsequent admitted hold reuses its binding and prior exchange.
 Ambiguous successor ownership, conflicting records and incomplete historical
 attempts prevent creation.
 
-On the same admitted first opening, the installed Reader may write the title
-and formatted question, About and answer through the existing target lease.
+On the combined preview's same admitted first opening, the installed Reader
+may write the title and formatted question and answer through the existing
+target lease. The existing formatter includes About when it fits.
 It rechecks the current page and order, installed runtime and blank target
 before input. It reserves the admitted selections and publishes the exact
 Pending intent for the Generated turn before sending keys. The exact saved
 exchange can settle that intent only on the same page and visit, under the
-original render session and selected receipt. A change or uncertain effect
-retains the pending facts and never grants permission to retype the answer.
-Rendering later replies or Writer drafts, stock-only creation on newer
-firmware and physical qualification remain open.
+original render session and selected receipt. The installed idle callback can
+observe a late save during that session, while the original input witness
+remains quiet. A change or uncertain effect retains the pending facts. After
+a restart without a verified settlement, the pending intent stops another
+submission on that document before the model. It never grants permission to
+retype the answer. Rendering later replies or Writer drafts, stock-only
+creation on newer firmware and physical qualification remain open.
 
 [Selected service](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/workflow/selected_resident_reader.rs) ·
 [Installed placement](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/workflow/resident_source.rs) ·
