@@ -17,7 +17,7 @@ The Linux producer SHALL expose a separate strict prepare/apply/status interface
 #### Scenario: Local submission without confirmed save
 
 - **WHEN** retained ordinary Reader history proves the historical reply was locally submitted, save remains unconfirmed, and supported stock metadata positively proves deletion of the exact authoritative bound answer page
-- **THEN** the same conversation may be logically removed only through fresh original-bound Inspect, Prepare, deliberate Confirm and exact-receipt Status. Its retained reply SHALL keep its recorded delivery state without promotion to Completed
+- **THEN** the same conversation may be logically removed only through fresh Inspect and Prepare followed by deliberate Confirm of the original intent. Any subsequent Status SHALL acknowledge only the exact original receipt. Its retained reply SHALL keep its recorded delivery state without promotion to Completed
 - **AND** a changed target, a merely missing page, DeviceUncertain delivery, or an active record remains ineligible for this exception
 
 #### Scenario: Deliberate removal of a confirmed orphan

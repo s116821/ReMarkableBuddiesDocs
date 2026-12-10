@@ -10,4 +10,4 @@ The installed ordinary Reader can retain a schema-two ResidentCapture. Within pr
 
 ## Stable installed Reader submission
 
-Stable installed Reader can leave a locally submitted reply at SubmittedUnverified after a successful provider answer. Positive deletion of the exact authoritative bound page permits the existing logical-removal operation to proceed even though save was unconfirmed. Keep the recorded delivery state intact. A changed or merely missing page and active or DeviceUncertain records provide no admission to this exception. Track the separate saved-answer case on the combined preview without treating the two results as equivalent.
+Stable installed Reader can leave a locally submitted reply at SubmittedUnverified after a successful provider answer. Positive deletion of the exact authoritative bound page permits the existing logical-removal operation to proceed even though save was unconfirmed. Keep the recorded delivery state intact. A changed or merely missing page and active or DeviceUncertain records provide no admission to this exception. The combined preview has a separate saved-answer integration case tracked under REM-42.
