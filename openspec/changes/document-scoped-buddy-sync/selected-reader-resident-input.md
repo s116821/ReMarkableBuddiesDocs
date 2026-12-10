@@ -125,17 +125,32 @@ The first positive increment can reuse an existing adjacent conversation:
    page. Keep the existing Reader and explicitly queued regional Writer routes
    covered.
 
-The first increment needs a production selected page-opening owner in Buddy
-workflow and conversation admission. It can use the source facts and qualified
-output backend already present on the supported installed profile. New-page
-support additionally needs selected publication of the exact root and binding
-from the verified insertion receipt. A binding from history supplies identity
-for placement and never substitutes for a current device observation.
+The existing 3.28.0.172 Next operation can drive the live turn and a fresh
+Observe can confirm the expected neighbor while that request is still owned.
+Next sends input events and returns a refreshed input guard. It does not
+produce an operation-bound result after a lost handoff. A later Observe
+cannot distinguish the interrupted turn from independent navigation. The SDK
+client has a journaled SelectAdjacent/ReconcileSelection path, but the
+installed insertion profile disables native Select. The selected Store's
+existing Pending request also requires a Generated assistant turn and moves
+it to ReconcileRequired. Page opening precedes provider work and has no such
+turn to supply.
+
+The first increment needs a production selected page-opening owner and a
+reconcilable pre-model turn result. The effect owner must be able to supply
+the original operation's current-source precondition, exact destination and
+outcome across a lost handoff. Keep the durable admission and uncertainty
+guard associated with that original operation through selection activation.
+New-page support additionally needs selected publication of the exact root
+and binding from the verified insertion receipt. A binding from history
+supplies identity for placement and never substitutes for a current device
+observation.
 
 [Selected service](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/workflow/selected_resident_reader.rs) ·
 [Installed placement](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/workflow/resident_source.rs) ·
 [Selected binding inspection](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/conversation/binding_projection.rs) ·
-[Selected effect context](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/conversation/pending/reader_context.rs)
+[Selected effect context](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/conversation/pending/reader_context.rs) ·
+[Installed SDK profile](https://github.com/s116821/ReMarkableOpenSDK/blob/c87e5628f35af5647c1d2da3331ad5e07a55f0f8/native/rm2_3_28_0_172/BUILD.md)
 
 ## Existing registered document admission
 
