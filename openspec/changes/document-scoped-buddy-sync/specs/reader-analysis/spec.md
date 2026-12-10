@@ -188,9 +188,9 @@ preserve exact original-only recovery independently of fresh admission.
   page in a Blank notebook with no existing conversation
 - **THEN** the shared Reader SHALL use its existing guarded append under the
   admitted selection and retain the original pages and ink.
-- **AND** before recognition the opening result SHALL confirm the original page order
-  followed by one intended, different, blank stock-assigned successor and
-  that this successor is selected. The conversation, binding
+- **AND** the stock append SHALL preserve the original page order. Before recognition,
+  the opening result SHALL confirm that the intended different, stock-assigned
+  successor immediately to the right is selected. The conversation, binding
   and original operation receipt SHALL commit together before the first
   provider call.
 - **AND** a same, wrong, missing or ambiguous selection SHALL send no provider request and
