@@ -203,15 +203,17 @@ another submission on that document while the intent is unresolved. The
 handwritten question only with one exact local pending output intent and
 fresh proof of the already bound adjacent page. The earlier reply remains
 unconfirmed in the next request's history.
-A profile with qualified live observation and capture can use the existing
-guarded stock append for a verified last-page Blank notebook, including a
-one-page notebook. Reserve the same selected operation before the first
-swipe and persist its dispatch claim. Bind the one stock-assigned successor
-only after the complete original order, exact new selection and blank
-destination are verified. Check the original ink and publish the same
-selected root, binding and receipt before classification. A missing or
-ambiguous confirmation ends the request. A retained claim fences another
-append from the same source until its exact selected binding has been
+On the supported RM2 3.29 stock notebook path, use the saved selected source
+and its available handwriting under the [page-first opening contract](../open-conversation-before-model/specs/reader-answer-pages/spec.md).
+A confirmed existing binding to the right can be reused. The guarded stock
+append applies where the source is the last page of a Blank notebook,
+including a one-page notebook. Reserve the selected operation before the
+first swipe and persist its dispatch claim. Confirm the intended different,
+blank stock-assigned successor before binding it, and publish the selected
+root, binding and receipt before classification. A same, wrong, missing or
+ambiguous selection ends the request before a provider call. A retained
+claim fences another append from the same source until its exact selected
+binding has been
 reconciled with affirmative deletion. The InsertAfter recovery rules
 apply to its own acknowledged native requests.
 
@@ -231,9 +233,10 @@ claim remains historical evidence. Even with a saved page tombstone, it
 does not establish that this tablet has no unresolved append keyed by a
 different predecessor. Shared replacement requires the local claim chain.
 
-Rendering later replies or Writer drafts and physical qualification remain
-open. The modeled stock receiver exercises application behavior. It supplies
-no live editor observation or capture capability on firmware 3.29.2.1.
+Rendering later replies or Writer drafts remains open. The modeled stock
+receiver exercises application behavior. The physical RM2 3.29.2.1 trial
+remains open for saved source, intended adjacent selection before model
+dispatch, and a reply on that conversation page.
 
 [Selected service](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/workflow/selected_resident_reader.rs) ·
 [Installed placement](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/workflow/resident_source.rs) ·
