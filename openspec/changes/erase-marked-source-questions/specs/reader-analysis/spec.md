@@ -56,3 +56,19 @@ Reader SHALL present the exact interpreted question and retained source associat
 - **WHEN** the route is known to lack question-only presentation before an erase is submitted
 - **THEN** Reader retains the interpretation and original ink and reports that unsupported route
 - **AND** if a supported presentation later fails after an admitted erase, Reader retains the saved interpretation and reports that failure without replaying erasure
+
+### Requirement: Shared Reader retains a marked question without an answerable target
+
+When the existing shared handwritten Reader recognition admits a readable fragment with an associated handwritten question mark but finds no usable selected target, Reader SHALL store its exact wording and original admitted capture as an interpreted User turn in the confirmed Buddy conversation. On a newly created and preopened page, it SHALL present that turn as `Q: <exact question>` under the normal heading while the page is safely writable. That first presentation SHALL include a short locally generated clarification that Reader could not find a usable target, consistent with [the existing page-opening fallback](https://github.com/s116821/ReMarkableBuddiesDocs/pull/238). It SHALL make no answer-stage provider request, generate no answer or About line, and SHALL NOT treat the clarification as a generated answer in history. This path grants no source-ink erasure authority.
+
+#### Scenario: Readable marked question with no usable target
+
+- **WHEN** shared handwritten Reader recognizes the marked wording on the original source and confirms the newly created Buddy conversation page, but cannot establish a usable selected target
+- **THEN** the bound page shows the exact question and local clarification for that exchange and the exact interpreted User turn and source association survive, with no answer generation
+- **AND** if the confirmed page is no longer safely writable, Reader preserves the original interpretation without writing elsewhere or replaying output
+
+#### Scenario: A later request after reopening
+
+- **WHEN** the Store reopens and a distinct fresh request reaches the same admissible conversation
+- **THEN** Reader can reuse the existing binding and include the earlier question once as an unanswered User turn under the normal history rules
+- **AND** any new answer belongs only to the new request, with no extra page or replay of the prior output
