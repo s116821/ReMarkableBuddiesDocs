@@ -56,3 +56,19 @@ Reader SHALL present the exact interpreted question and retained source associat
 - **WHEN** the route is known to lack question-only presentation before an erase is submitted
 - **THEN** Reader retains the interpretation and original ink and reports that unsupported route
 - **AND** if a supported presentation later fails after an admitted erase, Reader retains the saved interpretation and reports that failure without replaying erasure
+
+### Requirement: Shared Reader retains a marked question without an answerable target
+
+When the existing shared handwritten Reader recognition admits a readable fragment with an associated handwritten question mark but finds no usable selected target, Reader SHALL store its exact wording and original admitted capture as an interpreted User turn in the confirmed Buddy conversation. It SHALL present that turn as `Q: <exact question>` while the bound page is safely writable, under the normal heading on a new page. The question-only exchange SHALL have no generated About line, answer, or failure text. It SHALL make no answer-stage provider request and SHALL create no Assistant or fabricated output completion. This path grants no source-ink erasure authority.
+
+#### Scenario: Readable marked question with no usable target
+
+- **WHEN** shared handwritten Reader recognizes the marked wording on the original source and confirms the intended Buddy conversation page, but cannot establish a usable selected target
+- **THEN** the bound page shows only the question for that exchange and the exact interpreted User turn and source association survive, with no answer generation
+- **AND** if the confirmed page is no longer safely writable, Reader preserves the original interpretation without writing elsewhere or replaying output
+
+#### Scenario: A later request after reopening
+
+- **WHEN** the Store reopens and a distinct fresh request reaches the same admissible conversation
+- **THEN** Reader can reuse the existing binding and include the earlier question once as an unanswered User turn under the normal history rules
+- **AND** any new answer belongs only to the new request, with no extra page or replay of the prior output
