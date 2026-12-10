@@ -208,7 +208,8 @@ preserve exact original-only recovery independently of fresh admission.
 - **AND** the previous backend history and facts SHALL remain eligible for
   normal optional context until explicit backend deletion.
 - **AND** absence alone, a current or moved Buddy page, or an unmatched
-  dispatch claim SHALL block a replacement append.
+  dispatch claim SHALL block a replacement append. A foreign binding
+  without the matching local claim SHALL remain historical only.
 
 #### Scenario: A Reader request fails after the first shared page opens
 

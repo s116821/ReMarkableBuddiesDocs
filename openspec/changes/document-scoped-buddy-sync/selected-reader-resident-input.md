@@ -226,6 +226,11 @@ and selected publication checks. The replacement starts with empty
 conversation history. Its predecessor's backend history and facts remain
 available under the normal optional context policy.
 
+A binding received from another tablet without the matching local stock
+claim remains historical evidence. Even with a saved page tombstone, it
+does not establish that this tablet has no unresolved append keyed by a
+different predecessor. Shared replacement requires the local claim chain.
+
 Rendering later replies or Writer drafts and physical qualification remain
 open. The modeled stock receiver exercises application behavior. It supplies
 no live editor observation or capture capability on firmware 3.29.2.1.
