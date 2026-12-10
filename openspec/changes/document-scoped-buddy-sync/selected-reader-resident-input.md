@@ -208,8 +208,9 @@ and its available handwriting under the [page-first opening contract](../open-co
 A confirmed existing binding to the right can be reused. The guarded stock
 append applies where the source is the last page of a Blank notebook,
 including a one-page notebook. Reserve the selected operation before the
-first swipe and persist its dispatch claim. Confirm the intended different,
-blank stock-assigned successor before binding it, and publish the selected
+first swipe and persist its dispatch claim. Confirm the original page order
+followed by one intended, different, blank stock-assigned successor, and
+confirm that successor is selected before binding it. Publish the selected
 root, binding and receipt before classification. A same, wrong, missing or
 ambiguous selection ends the request before a provider call. A retained
 claim fences another append from the same source until its exact selected
