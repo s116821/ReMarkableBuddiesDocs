@@ -51,6 +51,13 @@ Reader SHALL present the exact interpreted question and retained source associat
 - **THEN** the user can find that text with its original source for later correction, with no fabricated assistant turn or new correction record
 - **AND** any erase remains subject to the original source guard
 
+#### Scenario: Ordinary marked question after the Buddy page opened early
+
+- **WHEN** the ordinary source Reader has already opened the authoritative Buddy page, admits readable marked wording with its original capture, and abstains because there is no usable target
+- **THEN** Reader retains that interpreted User turn and, while the original page is safely writable, presents its `Q:` line once with no Assistant or synthetic failure reply for that abstention
+- **AND** if the confirmed view is lost, Reader retains the interpretation and source without writing elsewhere or replaying the presentation
+- **AND** separate provider failures, cancellations and unreadable or unadmitted requests keep their existing guarded handling
+
 #### Scenario: Presentation unavailable or uncertain
 
 - **WHEN** the route is known to lack question-only presentation before an erase is submitted

@@ -78,3 +78,4 @@ failure remains separate from the successful successor run.
 
 - [ ] Exercise a fresh shared source gesture with a readable marked question and no usable target. Verify the exact bound-page question, original interpreted User turn and capture link, no About or answer text, no answer-stage request or Assistant, and no source erase.
 - [ ] Reopen the Store and submit a distinct supported question to the same conversation. Check the earlier User turn occurs once in the model transcript, the new exchange uses the same bound page and the prior question is not duplicated. Check that an unsafe original output target does not redirect question-only presentation.
+- [ ] Exercise the ordinary preopened page with a legible marked question and no usable target. Verify it retains the exact User turn and capture and writes only the question when safe. A lost foreground preserves data without redirecting output. Keep genuine failure feedback controls separate.
