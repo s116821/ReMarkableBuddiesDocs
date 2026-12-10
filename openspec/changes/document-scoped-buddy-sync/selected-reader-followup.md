@@ -6,11 +6,14 @@ The selected conversation supplies the exact current chronology and earlier repl
 
 ## Verification
 
-- [ ] Use a modeled installed Reader hold on the ink source and positively observe the existing adjacent Buddy page before the next model submission.
-- [ ] Inspect the model input for one copy of the prior answer with its recorded delivery state and corrections, and a distinct current request. Verify the new exchange retains the conversation ID.
-- [ ] Verify that the old reply, delivery state, binding and insertion history remain intact, and that there is no second page insertion or replay of the old write.
-- [ ] Exercise refusal for unresolved insertion and conflicting or incomplete selected evidence.
+- [x] Use a modeled installed Reader hold on the ink source and positively observe the existing adjacent Buddy page before the next model submission.
+- [x] Inspect the model input for one copy of the prior answer with its recorded delivery state and a distinct current request. Verify the new exchange retains the conversation ID.
+- [x] Verify after reopening the Store that the old reply, delivery state, binding and insertion history remain intact, and that there is no second page insertion or replay of the old write.
+- [x] Exercise the wrong-source refusal, the existing unknown-insertion fence and exact recovery, and two selected uncertainty controls.
+- [ ] Exercise a conversation with an actual recorded correction in its history. Source review confirmed serialization of correction links and the instruction to prioritize a correction over the earlier reply.
 
-This change concerns fresh handwritten follow-up. Physical tablet qualification, typed follow-up and native delivery of the new reply require their own evidence.
+[Buddy #425](https://github.com/s116821/ReMarkableBuddies/pull/425) at `fc53eb2c76d12fd25940090d7db55ed962531196` passed the Linux all-feature installed fixture in 339.21 seconds. The same test binary passed two uncertainty controls. After reopening the Store, the model received the old `4` once with `reconcile-required` and a fresh `double that` request. The new reply `8` remained Generated. The existing same-visit save control also passed.
+
+This change concerns fresh handwritten follow-up. The fixture modeled model replies and the installed resident route. Live provider behavior, physical tablet qualification, typed follow-up and native delivery of the new reply require their own evidence.
 
 The ordinary same-visit save witness can complete the earlier reply if it has already verified the save while idle. A new gesture ends that witness's input custody. Any later verification of the original output is a separate operation with its own qualification.
