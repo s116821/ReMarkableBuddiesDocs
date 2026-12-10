@@ -10,6 +10,10 @@ When the user deliberately asks a new question on the original source page after
 - **AND** only the new request may produce a reply or page change there. Buddy never replays an operation or answer from the deleted page.
 - **AND** future questions reuse the replacement while its binding remains current, including after the service restarts.
 
+#### Scenario: The user also deletes the stored conversation
+- **WHEN** the user removes the orphaned conversation from the store before making the fresh request
+- **THEN** the fresh request can still start its own conversation. Buddy keeps the deleted conversation out of future contextual retrieval.
+
 #### Scenario: The user leaves the notebook or an earlier write is unresolved
 - **WHEN** the user leaves the page, a surviving page has moved, or Buddy cannot establish the outcome of the earlier creation
 - **THEN** Buddy preserves the original request and its binding without inferring a deletion or redirecting the previous answer.
