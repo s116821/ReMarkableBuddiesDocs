@@ -182,10 +182,10 @@ preserve exact original-only recovery independently of fresh admission.
   original pending reply. A later process SHALL be able to inspect the
   completed exchange and its receipt.
 
-#### Scenario: Provider failure after the first shared page opens
+#### Scenario: A Reader request fails after the first shared page opens
 
-- **WHEN** an admitted provider call fails after the first shared Reader page
-  opens
+- **WHEN** an admitted recognition or answer request fails after the first
+  shared Reader page opens
 - **THEN** Buddy SHALL retain the captured request, any verified wording, and
   one failed reply using the existing sanitized copy. A confirmed provider
   refusal uses the response-service message. An error that could have

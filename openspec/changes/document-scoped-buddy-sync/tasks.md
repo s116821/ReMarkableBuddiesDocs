@@ -326,7 +326,8 @@ The backend's actual busy-Store refusal case is accepted in Buddy [`fa5a3e1`](ht
 - [x] Exercise all three guarded Reader model stages through Generated using identical captured bytes, effective preference invalidation and joined selected memory in the local fixture.
 - [ ] Verify the installed input-only constructor, effective admission at startup and each genuine release, repeat and interruption behavior, and ordinary LocalOnly behavior on the qualified runtime.
 - [ ] Verify the first shared Reader reply writes one formatted exchange to the newly bound page. Check exact saved completion after reopen and no replay after an uncertain write, then repeat on the supported installed profile.
-- [ ] Verify one sanitized first-page reply on recognition or answer provider failure in the shared Reader. Verify the retained source and verified question, no keyboard write after navigation, and separate physical acceptance.
+- [x] Verify one sanitized first-page failure reply in the Linux installed-service fixture, covering both provider stages, local failure before dispatch, retained source and verified question, and no keyboard write after navigation. [Exact-head evidence](https://github.com/s116821/ReMarkableBuddies/pull/427#issuecomment-7584794787).
+- [ ] Verify the shared Reader failure reply and the moved-page refusal on the supported physical runtime.
 - [x] Verify the [modeled installed Reader follow-up after unresolved delivery](selected-reader-followup.md), including the selected placement and uncertainty controls. Actual corrected-history and physical evidence remain open in the linked checklist.
 - [ ] Independently review the paired source and contract, reconcile current hosted evidence and complete the later Main-owned installed Reader qualification.
 
