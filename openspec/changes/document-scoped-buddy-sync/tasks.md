@@ -327,6 +327,7 @@ The backend's actual busy-Store refusal case is accepted in Buddy [`fa5a3e1`](ht
 - [ ] Verify the installed input-only constructor, effective admission at startup and each genuine release, repeat and interruption behavior, and ordinary LocalOnly behavior on the qualified runtime.
 - [ ] Verify the first shared Reader reply writes one formatted exchange to the newly bound page. Check exact saved completion after reopen and no replay after an uncertain write, then repeat on the supported installed profile.
 - [ ] Verify one sanitized first-page reply on recognition or answer provider failure in the shared Reader. Verify the retained source and verified question, no keyboard write after navigation, and separate physical acceptance.
+- [x] Verify the [modeled installed Reader follow-up after unresolved delivery](selected-reader-followup.md), including the selected placement and uncertainty controls. Actual corrected-history and physical evidence remain open in the linked checklist.
 - [ ] Independently review the paired source and contract, reconcile current hosted evidence and complete the later Main-owned installed Reader qualification.
 
 ## Selected Reader source retrieval and research

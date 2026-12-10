@@ -197,10 +197,12 @@ exchange can settle that intent only on the same page and visit, under the
 original render session and selected receipt. The installed idle callback can
 observe a late save during that session, while the original input witness
 remains quiet. A change or uncertain effect retains the pending facts and
-never grants permission to retype the answer. In the current preview, an
-unresolved intent after restart also stops another submission on that document
-before the model. The separately tracked shared continuation should let a
-new question use the generated answer while its delivery is still unconfirmed.
+never grants permission to retype the answer. The first-output slice fences
+another submission on that document while the intent is unresolved. The
+[shared Reader follow-up](selected-reader-followup.md) permits a distinct
+handwritten question only with one exact local pending output intent and
+fresh proof of the already bound adjacent page. The earlier reply remains
+unconfirmed in the next request's history.
 Rendering later replies or Writer drafts, stock-only creation on newer
 firmware and physical qualification remain open.
 
