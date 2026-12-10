@@ -51,13 +51,6 @@ Reader SHALL present the exact interpreted question and retained source associat
 - **THEN** the user can find that text with its original source for later correction, with no fabricated assistant turn or new correction record
 - **AND** any erase remains subject to the original source guard
 
-#### Scenario: Ordinary marked question after the Buddy page opened early
-
-- **WHEN** the ordinary source Reader has already opened the authoritative Buddy page, admits readable marked wording with its original capture, and abstains because there is no usable target
-- **THEN** Reader retains that interpreted User turn and, while the original page is safely writable, presents its `Q:` line once with no Assistant or synthetic failure reply for that abstention
-- **AND** if the confirmed view is lost, Reader retains the interpretation and source without writing elsewhere or replaying the presentation
-- **AND** separate provider failures, cancellations and unreadable or unadmitted requests keep their existing guarded handling
-
 #### Scenario: Presentation unavailable or uncertain
 
 - **WHEN** the route is known to lack question-only presentation before an erase is submitted
@@ -66,12 +59,12 @@ Reader SHALL present the exact interpreted question and retained source associat
 
 ### Requirement: Shared Reader retains a marked question without an answerable target
 
-When the existing shared handwritten Reader recognition admits a readable fragment with an associated handwritten question mark but finds no usable selected target, Reader SHALL store its exact wording and original admitted capture as an interpreted User turn in the confirmed Buddy conversation. It SHALL present that turn as `Q: <exact question>` while the bound page is safely writable, under the normal heading on a new page. The question-only exchange SHALL have no generated About line, answer, or failure text. It SHALL make no answer-stage provider request and SHALL create no Assistant or fabricated output completion. This path grants no source-ink erasure authority.
+When the existing shared handwritten Reader recognition admits a readable fragment with an associated handwritten question mark but finds no usable selected target, Reader SHALL store its exact wording and original admitted capture as an interpreted User turn in the confirmed Buddy conversation. It SHALL present that turn as `Q: <exact question>` while the bound page is safely writable, under the normal heading on a new page. The preopened page SHALL show that question and a short locally generated clarification that Reader could not find a usable target, consistent with [the existing page-opening fallback](https://github.com/s116821/ReMarkableBuddiesDocs/pull/238). It SHALL make no answer-stage provider request, generate no answer or About line, and SHALL NOT treat the clarification as a generated answer in history. This path grants no source-ink erasure authority.
 
 #### Scenario: Readable marked question with no usable target
 
 - **WHEN** shared handwritten Reader recognizes the marked wording on the original source and confirms the intended Buddy conversation page, but cannot establish a usable selected target
-- **THEN** the bound page shows only the question for that exchange and the exact interpreted User turn and source association survive, with no answer generation
+- **THEN** the bound page shows the exact question and local clarification for that exchange and the exact interpreted User turn and source association survive, with no answer generation
 - **AND** if the confirmed page is no longer safely writable, Reader preserves the original interpretation without writing elsewhere or replaying output
 
 #### Scenario: A later request after reopening
