@@ -6,4 +6,4 @@ Distinguish the opt-in version-one report by its scope. Its candidate rows conta
 
 ## Settled ordinary Reader records
 
-The installed ordinary Reader can retain a schema-two resident capture and may use a schema-two ordinary existing-page binding. Within prepared removal, admit only those verified record shapes when the ordinary Reader identity and settled exchange are established. Discovery and preview retain the root. Verify the full explicit removal sequence and check both the original retained records and a separate conversation after Apply.
+The installed ordinary Reader can retain a schema-two ResidentCapture. Within prepared removal, admit that verified ordinary source shape when the Reader identity and settled exchange are established. Resolve the answer page through the existing authoritative binding. Discovery and preview retain the root. Verify the full explicit removal sequence and check both the original retained records and a separate conversation after Apply.
