@@ -196,6 +196,20 @@ preserve exact original-only recovery independently of fresh admission.
   publish no new binding. A retained dispatch claim SHALL fence a repeat
   append from the same source.
 
+#### Scenario: A Reader request fails after the first shared page opens
+
+- **WHEN** an admitted recognition or answer request fails after the first
+  shared Reader page opens
+- **THEN** Buddy SHALL retain the captured request, any verified wording, and
+  one failed reply using the existing sanitized copy. A confirmed provider
+  refusal uses the response-service message. An error that could have
+  happened locally before provider dispatch uses the general request-failed
+  message.
+- **AND** Buddy SHALL type the reply only while it still owns the same
+  verified writable page. A changed page leaves the reply in the original
+  conversation without further keyboard input. The reply SHALL NOT count
+  as a successful answer or enter subsequent model history.
+
 #### Scenario: Draft acknowledgment lost before retry
 - **WHEN** the same operation and original input are retried after an acknowledged selected draft publication
 - **THEN** the original receipt and pins SHALL be recovered before stale-head checks. The selected history SHALL contain one draft and no new live authority.
