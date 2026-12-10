@@ -7,6 +7,7 @@ When the user deliberately asks a new question on the original source page after
 #### Scenario: New question after the answer page was deleted
 - **WHEN** Buddy has confirmed deletion of the old bound page and the user makes a fresh hold on the handwritten source
 - **THEN** the replacement conversation starts with the new exchange and preserves the old conversation separately
+- **AND** only the new request may produce a reply or page change there. Buddy never replays an operation or answer from the deleted page.
 - **AND** future questions reuse the replacement while its binding remains current, including after the service restarts.
 
 #### Scenario: The user leaves the notebook or an earlier write is unresolved
