@@ -8,7 +8,9 @@ Capture the source and destination identities once. Carry the same conversation 
 
 Use a page-addressed writer when the installed backend can update the original destination while another notebook is open. A foreground-only writer preserves the exact unanswered delivery against the original exchange. It must never navigate back, type into the new notebook, or announce delivery before it is confirmed. Keep any output with an uncertain prior effect separate from a write that has never been submitted.
 
-Reader can use that saved answer when continuing the same conversation. Match the stored conversation, notebook and page when assembling bounded history. Reading it does not acknowledge a write to the tablet.
+Reader uses a complete generated answer in the next request on its bound conversation even if the last page write is pending or unconfirmed. Match the stored conversation, notebook and page when assembling bounded history. Include the exact answer once in chronological order and retain its separate delivery outcome. An explicit user correction takes precedence. An unconfirmed save supplies no evidence of a correction or of the current page contents. Reading context leaves delivery unchanged and grants no native permission. This is a narrow exception to the default draft exclusion described in [durable conversation context](../durable-conversation-context/design.md).
+
+A later accepted Submit may arrive while the earlier question is still generating. If the earlier request has not produced an answer, retain its user message without an assistant turn. Preserve both committed user messages, revoke the old response's authority, and use a verified in-flight interruption if supported. Otherwise cancel and join the prior worker and send a fresh request containing both messages in order, with the newer one as the current turn. The installed input owner must deliver the new Submit and its exact committed text while the earlier request is active. Ordinary keys, page movement and unreadable editor state supply no new message.
 
 ### Delivery after the user returns
 
