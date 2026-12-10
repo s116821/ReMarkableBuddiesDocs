@@ -32,6 +32,12 @@ On the supported installed handwritten path, Buddy SHALL submit the existing per
 - **THEN** the existing conversation opens before the first provider request, preserves its previous turns, and the notebook page count stays the same.
 - **AND** Buddy preserves its existing heading or user edits without inserting a duplicate heading.
 
+#### Scenario: Saved history contains an older exchange
+
+- **WHEN** Buddy reads back the installed Reader page after a distinct new exchange
+- **THEN** it SHALL only confirm the new exchange when it is saved above earlier exchanges, with prior content, formatting and scene records preserved
+- **AND** an incomplete save stays pending and an out-of-order save leaves the reply in Buddy history without a verified page publication.
+
 #### Scenario: Opening fails
 
 - **WHEN** Buddy cannot create or select the intended conversation page and confirm its identity

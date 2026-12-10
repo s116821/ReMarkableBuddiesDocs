@@ -14,6 +14,8 @@ The earlier text-fit change made a fully formatted answer a prerequisite for pag
 
 Use the page operation's completion and the current destination at the point of writing. Reuse observations that still establish the needed facts. An additional full-page capture or service query on the ordinary path needs an identifiable state change or new question to answer. This change introduces no workflow timer. Pending feedback, when supported, belongs on the Buddy page and may update when the request state changes.
 
+For the installed Reader save witness, compare the saved exchange against the original scene for the request. The retained baseline can prove the order of distinct exchanges when the new exchange precedes prior history and the earlier paragraphs, formatting and scene records match. A first exchange on a title-only page and incremental saves for the same exchange use the same original baseline. This readback cannot position a caret, establish the live input boundary or qualify placement on its own. Keep the stored reply when the native save cannot be confirmed.
+
 ## Verification
 
 Observe the ordinary service at the point where it sends the first provider request. The intended conversation page must already be current. Exercise both a one-page notebook and an existing adjacent conversation. Refuse one opening and check that the provider receives zero requests. For a successful opening, delay the provider response and then release a success or a failure. Check the outcome in that same conversation. On the installed tablet, record gesture release, visible page opening, first provider dispatch and visible reply separately. A page saved on disk alone cannot establish when it became visible.

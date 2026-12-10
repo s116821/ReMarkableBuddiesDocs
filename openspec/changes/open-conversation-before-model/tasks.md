@@ -9,4 +9,5 @@
 - [ ] Verify the signed build on the development tablet and record gesture release, visible page opening, first provider dispatch and visible reply.
 - [x] Verify in the combined service that recognition starts while the new heading save is pending, reply publication checks that heading, and editing or reusing the conversation never causes a duplicate heading or overwritten content. [Buddy #407](https://github.com/s116821/ReMarkableBuddies/pull/407) · [Combined CI](https://github.com/s116821/ReMarkableBuddies/actions/runs/48479640784).
 - [ ] On the physical tablet, verify that the new conversation shows its permanent heading as recognition starts, then displays the reply in the same conversation.
+- [ ] Verify that native Reader save readback refuses a new exchange appended after older history and still accepts a correctly ordered save, a first exchange after a title, and same-exchange partial progress.
 - [ ] Sync the verified requirements into the canonical specs and archive this change with its implementation delivery.
