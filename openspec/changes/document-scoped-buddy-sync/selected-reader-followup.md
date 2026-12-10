@@ -12,3 +12,5 @@ The selected conversation supplies the exact current chronology and earlier repl
 - [ ] Exercise refusal for unresolved insertion and conflicting or incomplete selected evidence.
 
 This change concerns fresh handwritten follow-up. Physical tablet qualification, typed follow-up and native delivery of the new reply require their own evidence.
+
+The ordinary same-visit save witness can complete the earlier reply if it has already verified the save while idle. A new gesture ends that witness's input custody. Any later verification of the original output is a separate operation with its own qualification.
