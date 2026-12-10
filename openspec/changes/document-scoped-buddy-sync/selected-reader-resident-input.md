@@ -115,9 +115,11 @@ The existing-neighbor route works as follows:
    including document, page and order. Resolve the immediate successor and its
    exact selected binding and root. Use the existing installed output profile
    and the selected domain effect admission to submit one guarded turn to that
-   successor. Hold the selection gate through submission and verification of
-   the resulting page and order. End the original release if the handoff or
-   selection is ambiguous.
+   successor. Recheck the exact selection under the ordered gates and keep them
+   through stock input submission. Release the gates before waiting for native
+   confirmation. After a fresh observation confirms the expected page and order,
+   reacquire the gates and revalidate the original selection. End the original
+   release if the selection changed or the handoff or observation is ambiguous.
 2. After that verified opening, interpret intent and handwriting together from the
    original capture. Both Reader requests use the bounded prior turns from the
    chosen conversation before appending the new question. Reader validates
@@ -132,7 +134,9 @@ The installed receiver regression uses a registered shared document, a bound
 adjacent page and a modeled output owner. It checks exact selection before the
 first model handoff, two Reader calls, and one authored Writer request and draft.
 The existing normalization admission has no request text. This regression
-requires zero model calls when the resulting selection cannot be confirmed.
+requires zero model calls when the resulting selection cannot be confirmed or
+when a selected publication advances the binding while confirmation is pending.
+The latter case must permit the publication without sending a second turn.
 The continuation checks that both Reader calls get the exact earlier exchange.
 A malformed interpretation ends the request before changing the conversation.
 Physical device qualification remains open.
