@@ -2,7 +2,7 @@
 
 This slice belongs to the combined shared-preview change. The first selected Reader exchange and its optional first-page output retain their own admission and save checks.
 
-The selected conversation supplies the exact current chronology and earlier reply text. The installed Reader must separately establish present source, destination, page order and input ownership before continuation. An insertion with unresolved placement cannot supply that evidence. An earlier unresolved answer can supply context after the page's own binding and current adjacency are established, while the earlier delivery record stays unresolved.
+The selected conversation supplies the exact current chronology and earlier reply text. The installed Reader must separately establish present source, destination, page order and input ownership before continuation. An insertion with unresolved placement cannot supply that evidence. A single exact local output intent in `OutputPending` can supply context after the page's own binding and current adjacency are established. Its reply remains `reconcile-required` and the model receives explicit instructions to honor corrections and treat delivery as unconfirmed.
 
 ## Verification
 
