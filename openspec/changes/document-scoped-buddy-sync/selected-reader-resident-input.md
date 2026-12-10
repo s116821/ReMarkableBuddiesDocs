@@ -119,8 +119,10 @@ The existing-neighbor route works as follows:
    the resulting page and order. End the original release if the handoff or
    selection is ambiguous.
 2. After that verified opening, interpret intent and handwriting together from the
-   original capture. Reader uses a valid interpretation directly in its
-   guarded answer request. For a current-page note, retain the request and capture in
+   original capture. Both Reader requests use the bounded prior turns from the
+   chosen conversation before appending the new question. Reader validates
+   its interpretation before publication and uses it in the guarded answer.
+   For a current-page note, retain the request and capture in
    the existing selected conversation. Adapt the existing selected whole-page
    normalizer and preparation to finish that same admitted user turn, then use
    the existing selected Writer generation and publication. The draft remains
@@ -130,6 +132,8 @@ The installed receiver regression uses a registered shared document, a bound
 adjacent page and a modeled output owner. It checks exact selection before the
 first model handoff, two Reader calls, and one Writer user turn and draft. It
 requires zero model calls when the resulting selection cannot be confirmed.
+The continuation checks that both Reader calls get the exact earlier exchange.
+A malformed interpretation ends the request before changing the conversation.
 Physical device qualification remains open.
 
 The installed 3.28.0.172 Next operation sends guarded stock input. Use
