@@ -118,7 +118,7 @@ The existing-neighbor route works as follows:
    successor. Pin the original effect before dispatch, hold the selection gate
    through submission, and verify the resulting page and order afterward.
    Leave a lost or ambiguous handoff with its original operation.
-2. After that verified opening, use the ordinary intent interpretation with the
+2. After that verified opening, interpret intent and handwriting together from the
    original capture. For a current-page note, retain the request and capture in
    the existing selected conversation. Adapt the existing selected whole-page
    normalizer and preparation to finish that same admitted user turn, then use
@@ -127,7 +127,8 @@ The existing-neighbor route works as follows:
 
 The installed receiver regression uses a registered shared document, a bound
 adjacent page and a modeled output owner. It checks exact selection before the
-first model handoff, one Writer user turn and draft, and zero provider calls
+first model handoff, two Reader calls, one Writer user turn and draft, and zero
+provider calls
 when the resulting selection cannot be confirmed. This evidence does not
 qualify the physical device.
 
