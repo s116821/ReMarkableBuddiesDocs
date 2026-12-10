@@ -1,0 +1,5 @@
+## Verification
+
+The [Buddy implementation](https://github.com/s116821/ReMarkableBuddies/pull/421) at `29ffaa976e37f4d3a6d3750cbd5952952efaea6f` exercises the ordinary Reader request with a modeled provider. The fixture seeds a conversation through Reader, checks the model input on a fresh request, deletes the earlier root through the ordinary Ledger API, then checks the next fresh model input. The deleted conversation's direct and source-only facts disappear from the request. An independent fact with the same claim remains eligible, and the original fact records are still inspectable. [Hosted Linux verification](https://github.com/s116821/ReMarkableBuddies/actions/runs/48523914400/job/149073647098)
+
+The Store proves deletion from a single current tombstone and its typed root parent. Source-only facts use a single recognized source head. A missing, conflicting, or unsupported reference supplies no deletion evidence. A turn link requires a conversation link in the current fact schema. The fixture models the Reader and provider input. It makes no claim about Manager's page observations, firmware or live-provider behavior.
