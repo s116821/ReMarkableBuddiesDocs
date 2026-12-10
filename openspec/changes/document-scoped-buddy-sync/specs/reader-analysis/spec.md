@@ -187,7 +187,10 @@ preserve exact original-only recovery independently of fresh admission.
 - **WHEN** an admitted provider call fails after the first shared Reader page
   opens
 - **THEN** Buddy SHALL retain the captured request, any verified wording, and
-  one failed reply using the existing sanitized response-service message.
+  one failed reply using the existing sanitized copy. A confirmed provider
+  refusal uses the response-service message. An error that could have
+  happened locally before provider dispatch uses the general request-failed
+  message.
 - **AND** Buddy SHALL type the reply only while it still owns the same
   verified writable page. A changed page leaves the reply in the original
   conversation without further keyboard input. The reply SHALL NOT count
