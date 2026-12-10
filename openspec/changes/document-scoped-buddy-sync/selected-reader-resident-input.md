@@ -130,7 +130,8 @@ The existing-neighbor route works as follows:
 
 The installed receiver regression uses a registered shared document, a bound
 adjacent page and a modeled output owner. It checks exact selection before the
-first model handoff, two Reader calls, and one Writer user turn and draft. It
+first model handoff, two Reader calls, and one authored Writer request and draft.
+The existing normalization admission has no request text. This regression
 requires zero model calls when the resulting selection cannot be confirmed.
 The continuation checks that both Reader calls get the exact earlier exchange.
 A malformed interpretation ends the request before changing the conversation.
