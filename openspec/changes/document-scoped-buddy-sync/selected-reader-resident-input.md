@@ -211,8 +211,25 @@ only after the complete original order, exact new selection and blank
 destination are verified. Check the original ink and publish the same
 selected root, binding and receipt before classification. A missing or
 ambiguous confirmation ends the request. A retained claim fences another
-append from the same source. The InsertAfter recovery rules apply to its
-own acknowledged native requests.
+append from the same source until its exact selected binding has been
+reconciled with affirmative deletion. The InsertAfter recovery rules
+apply to its own acknowledged native requests.
+
+On a later deliberate handwritten release from the same verified last
+page, follow local stock dispatch claims from the first opening. Match each
+claim to its exact installed selected binding and verify that its destination
+is absent from the live order and explicitly marked deleted in the current
+saved notebook table. A missing record, moved or existing page, or a stock
+claim without a matching binding fences another append. Key the next claim
+by the confirmed deleted predecessor and use the existing blank successor
+and selected publication checks. The replacement starts with empty
+conversation history. Its predecessor's backend history and facts remain
+available under the normal optional context policy.
+
+A binding received from another tablet without the matching local stock
+claim remains historical evidence. Even with a saved page tombstone, it
+does not establish that this tablet has no unresolved append keyed by a
+different predecessor. Shared replacement requires the local claim chain.
 
 Rendering later replies or Writer drafts and physical qualification remain
 open. The modeled stock receiver exercises application behavior. It supplies

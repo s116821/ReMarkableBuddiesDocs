@@ -194,7 +194,22 @@ preserve exact original-only recovery independently of fresh admission.
   provider call.
 - **AND** a missing or ambiguous result SHALL send no provider request and
   publish no new binding. A retained dispatch claim SHALL fence a repeat
-  append from the same source.
+  append from the same source until its exact selected binding and native
+  deletion are confirmed.
+
+#### Scenario: A new handwritten question follows confirmed stock Buddy-page deletion
+
+- **WHEN** a later deliberate handwritten release captures the same verified
+  last page and each prior stock claim matches an installed selected binding
+  whose destination is explicitly deleted in the current notebook
+- **THEN** the shared Reader SHALL key the guarded append by the last
+  confirmed deleted destination and publish a new conversation and binding
+  before model work. The replacement SHALL start with an empty transcript.
+- **AND** the previous backend history and facts SHALL remain eligible for
+  normal optional context until explicit backend deletion.
+- **AND** absence alone, a current or moved Buddy page, or an unmatched
+  dispatch claim SHALL block a replacement append. A foreign binding
+  without the matching local claim SHALL remain historical only.
 
 #### Scenario: A Reader request fails after the first shared page opens
 
