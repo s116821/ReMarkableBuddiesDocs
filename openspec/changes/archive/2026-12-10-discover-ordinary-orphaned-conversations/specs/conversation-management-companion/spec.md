@@ -7,7 +7,7 @@ Both connected Manager companions SHALL label a row as having a deleted Buddy pa
 #### Scenario: User chooses a confirmed row
 
 - **WHEN** a complete current report identifies a row and the user selects that row
-- **THEN** the companion enters its existing fresh Inspect and Prepare for that single conversation UUID and requires deliberate Confirm before any backend removal
+- **THEN** the companion uses that single conversation UUID for its existing workflow, which requires fresh Inspect and Prepare and deliberate Confirm before any backend removal
 
 #### Scenario: Discovery is unsupported, unavailable or stale
 
