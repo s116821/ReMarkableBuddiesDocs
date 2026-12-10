@@ -84,6 +84,59 @@ Ordinary LocalOnly startup, native output and ordinary Ledger behavior remain
 on their delivered paths. No new command, data-only shortcut, runtime option
 that bypasses admission, or fallback from explicit selected startup.
 
+## Opening an existing selected conversation for a Writer hold
+
+The ordinary lower-right hold is shared by Reader and Writer. A Writer
+submission must open and freshly confirm its conversation before its first
+provider call, including intent recognition. The installed selected service at
+Buddy `0a1c118b` captures the page under the selected document token, but runs
+with a refusing output backend. Its historical binding query returns an
+association only. The selected native-effect dispatcher and source implementer
+are currently test-only. An installed output profile by itself supplies no
+selected handoff.
+
+Ordinary output derives its placement and binding receipt from the installed
+owner, then writes the binding through the ordinary Ledger. The selected
+publication APIs validate and publish a selected closure. There is no installed
+operation joining this page effect and binding to the selected closure. The
+queued regional Writer starts a new selected draft root and likewise supplies
+no adjacent-page ownership.
+
+The first positive increment can reuse an existing adjacent conversation:
+
+1. At the ordinary release, retain the selected token and the original capture,
+   including document, page and order. Resolve the immediate successor and its
+   exact selected binding and root. Use the existing installed output profile
+   and the selected domain effect admission to submit one guarded turn to that
+   successor. Pin the original effect before dispatch, hold the selection gate
+   through submission, and verify the resulting page and order afterward.
+   Leave a lost or ambiguous handoff with its original operation.
+2. After that verified opening, use the ordinary intent interpretation with the
+   original capture. For a current-page note, retain the request and capture in
+   the existing selected conversation. Adapt the existing selected whole-page
+   normalizer and preparation to finish that same admitted user turn, then use
+   the existing selected Writer generation and publication. Preserve the draft
+   for later editing and export.
+3. Exercise the real installed release with a registered shared document,
+   an already-bound adjacent conversation and a modeled output owner, then
+   qualify the installed owner on the supported device. Verify opening before
+   the first provider call, one user turn and draft in that conversation,
+   refusal on stale selection or lost handoff, and no effect on an unrelated
+   page. Keep the existing Reader and explicitly queued regional Writer routes
+   covered.
+
+The first increment needs a production selected page-opening owner in Buddy
+workflow and conversation admission. It can use the source facts and qualified
+output backend already present on the supported installed profile. New-page
+support additionally needs selected publication of the exact root and binding
+from the verified insertion receipt. A binding from history supplies identity
+for placement and never substitutes for a current device observation.
+
+[Selected service](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/workflow/selected_resident_reader.rs) ·
+[Installed placement](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/workflow/resident_source.rs) ·
+[Selected binding inspection](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/conversation/binding_projection.rs) ·
+[Selected effect context](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/conversation/pending/reader_context.rs)
+
 ## Existing registered document admission
 
 The configured scope is an exact group/key/binding pin, not a wildcard. Verify
