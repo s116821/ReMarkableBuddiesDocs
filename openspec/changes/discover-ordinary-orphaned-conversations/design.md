@@ -7,3 +7,7 @@ Distinguish the opt-in version-one report by its scope. Its candidate rows conta
 ## Settled ordinary Reader records
 
 The installed ordinary Reader can retain a schema-two ResidentCapture. Within prepared removal, admit that verified ordinary source shape when the Reader identity and settled exchange are established. Resolve the answer page through the existing authoritative binding. Discovery and preview retain the root. Verify the full explicit removal sequence and check both the original retained records and a separate conversation after Apply.
+
+## Stable installed Reader submission
+
+Stable installed Reader can leave a locally submitted reply at SubmittedUnverified after a successful provider answer. Positive deletion of the exact authoritative bound page permits the existing logical-removal operation to proceed even though save was unconfirmed. Keep the recorded delivery state intact. A changed or merely missing page and active or DeviceUncertain records provide no admission to this exception. Track the separate saved-answer case on the combined preview without treating the two results as equivalent.
