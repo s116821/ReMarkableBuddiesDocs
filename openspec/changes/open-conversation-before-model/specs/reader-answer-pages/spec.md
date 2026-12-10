@@ -6,16 +6,31 @@ The ordinary lower-right hold on a supported open source page SHALL capture the 
 
 Answer size is checked when publishing the reply. A pending indicator is optional and SHALL NOT delay opening the page.
 
+On the supported installed handwritten path, Buddy SHALL submit the existing permanent `ReMarkableBuddies` heading once on a newly created conversation page as recognition starts. Model dispatch SHALL NOT wait for the heading to be saved. Before appending a question, answer or failure reply, Buddy SHALL verify any heading it submitted for the request against the current conversation and preserve user edits. If a safe append cannot be established, the result SHALL remain associated with the original conversation. Reopening a conversation SHALL NOT submit another heading. Source pages SHALL retain their original contents.
+
 #### Scenario: First handwritten request in a one-page notebook
 
 - **WHEN** a user submits from a one-page notebook
 - **THEN** the adjacent Buddy conversation becomes visible with the source page intact before the service sends its first provider request
 - **AND** a later Reader or Writer reply appears in that conversation using the original source capture.
 
+#### Scenario: A new heading is still being saved when recognition starts
+
+- **WHEN** the supported installed handwritten path opens a new conversation and submits its heading
+- **THEN** the conversation displays the existing heading once and model dispatch proceeds without waiting for its save
+- **AND** Buddy verifies the submitted heading against the current conversation before appending the reply.
+
+#### Scenario: The conversation changes before publication
+
+- **WHEN** the user edits the heading or the conversation contents while the request is pending
+- **THEN** Buddy preserves those edits and appends only if it can verify a safe write against the current conversation
+- **AND** if it cannot, the result stays with the original conversation without resubmitting the heading.
+
 #### Scenario: A conversation already exists beside the source
 
 - **WHEN** the user submits again from the associated source
 - **THEN** the existing conversation opens before the first provider request, preserves its previous turns, and the notebook page count stays the same.
+- **AND** Buddy preserves its existing heading or user edits without inserting a duplicate heading.
 
 #### Scenario: Opening fails
 
