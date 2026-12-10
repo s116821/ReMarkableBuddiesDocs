@@ -326,6 +326,7 @@ The backend's actual busy-Store refusal case is accepted in Buddy [`fa5a3e1`](ht
 - [x] Exercise all three guarded Reader model stages through Generated using identical captured bytes, effective preference invalidation and joined selected memory in the local fixture.
 - [ ] Verify the installed input-only constructor, effective admission at startup and each genuine release, repeat and interruption behavior, and ordinary LocalOnly behavior on the qualified runtime.
 - [ ] Verify the first shared Reader reply writes one formatted exchange to the newly bound page. Check exact saved completion after reopen and no replay after an uncertain write, then repeat on the supported installed profile.
+- [ ] Verify the [shared Reader follow-up after unresolved delivery](selected-reader-followup.md) through the installed receiver and its existing placement fences.
 - [ ] Independently review the paired source and contract, reconcile current hosted evidence and complete the later Main-owned installed Reader qualification.
 
 ## Selected Reader source retrieval and research
