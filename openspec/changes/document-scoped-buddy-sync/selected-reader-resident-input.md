@@ -17,7 +17,7 @@ Generated draft. Start with an already registered, current local document
 aggregate. Support both conversation-only closures and mixed conversation and
 document-memory closures. A fresh unbound conversation can start inside that
 aggregate. First-document registration, choosing or resuming a Buddy-page
-binding, native output and separate researched-answer receiving remain open.
+binding, native output and separate researched-answer receiving were separate from the original input-only slice.
 
 The SDK already supplies the private, bounded Observe and CaptureSource
 protocol. HistoricalCapture proves the original document/page/full-order
@@ -185,8 +185,18 @@ or a provider call.
 The first accepted question and its generated reply belong to that selected
 conversation. A subsequent admitted hold reuses its binding and prior exchange.
 Ambiguous successor ownership, conflicting records and incomplete historical
-attempts prevent creation. Native draft and answer rendering, stock-only
-creation on newer firmware and physical qualification remain open.
+attempts prevent creation.
+
+On the same admitted first opening, the installed Reader may write the title
+and formatted question, About and answer through the existing target lease.
+It rechecks the current page and order, installed runtime and blank target
+before input. It reserves the admitted selections and publishes the exact
+Pending intent for the Generated turn before sending keys. The exact saved
+exchange can settle that intent only on the same page and visit, under the
+original render session and selected receipt. A change or uncertain effect
+retains the pending facts and never grants permission to retype the answer.
+Rendering later replies or Writer drafts, stock-only creation on newer
+firmware and physical qualification remain open.
 
 [Selected service](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/workflow/selected_resident_reader.rs) ·
 [Installed placement](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/workflow/resident_source.rs) ·
@@ -425,7 +435,8 @@ submission and result publication, joining optional selected memory as
 applicable. It SHALL use one cumulative bounded request across the distinct
 analysis, verification and optional enrichment stages and preserve exact
 original-only recovery independently of fresh admission. A selected Generated
-draft SHALL stop before Pending, settlement or native output.
+draft alone SHALL grant no output authority. A first Reader exchange may use
+the independently admitted and verified first-page output described above.
 
 #### Scenario: Original request remains valid across multiple bounded calls
 

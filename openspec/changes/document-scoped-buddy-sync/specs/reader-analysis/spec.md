@@ -145,8 +145,14 @@ invalid references or changed joined state SHALL refuse publication.
 Selected interpretation and Generated drafts SHALL use canonical selected
 admission, exact acknowledged root/user references and preserved evidence.
 Failed publication SHALL stop without an ordinary write or later effect.
-An acknowledged Generated draft SHALL leave Pending, settlement and native
-output unavailable.
+An acknowledged Generated draft alone SHALL grant no native output authority.
+On the same qualified installed first opening, the Reader MAY publish a
+Pending intent for the exact Generated turn after revalidating the live
+destination, blank scene, runtime and selected binding. It SHALL confirm that
+intent before typing. An exact saved exchange on the same visit MAY complete
+that turn under its original intent and current selection. A changed page,
+unavailable proof or uncertain handoff SHALL NOT authorize a replay or a
+claimed save.
 
 The installed resident Reader SHALL retain the original effective preference
 and canonical selected custody through every actual submission and result
@@ -162,6 +168,17 @@ preserve exact original-only recovery independently of fresh admission.
 - **THEN** the existing model stages may complete using the original pins,
   and exactly one selected Generated result publishes without a new budget,
   fallback, or device effect.
+
+#### Scenario: First Reader exchange on a newly bound shared page
+
+- **WHEN** a supported installed release opens a new blank conversation page
+  before model submission and the original binding and input ownership remain
+  current after generation
+- **THEN** the existing target lease SHALL send at most one formatted first
+  exchange to that page. Preserve the source and other pages.
+- **AND** only exact saved readback on the same visit SHALL complete the
+  original pending reply. A later process SHALL be able to inspect the
+  completed exchange and its receipt.
 
 #### Scenario: Draft acknowledgment lost before retry
 - **WHEN** the same operation and original input are retried after an acknowledged selected draft publication
