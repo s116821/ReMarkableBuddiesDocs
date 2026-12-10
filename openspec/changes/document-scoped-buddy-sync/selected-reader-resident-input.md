@@ -125,22 +125,18 @@ The first positive increment can reuse an existing adjacent conversation:
    page. Keep the existing Reader and explicitly queued regional Writer routes
    covered.
 
-The existing 3.28.0.172 Next operation can drive the live turn and a fresh
-Observe can confirm the expected neighbor while that request is still owned.
-Next sends input events and returns a refreshed input guard. It does not
-produce an operation-bound result after a lost handoff. A later Observe
-cannot distinguish the interrupted turn from independent navigation. The SDK
-client has a journaled SelectAdjacent/ReconcileSelection path, but the
-installed insertion profile disables native Select. The selected Store's
-existing Pending request also requires a Generated assistant turn and moves
-it to ReconcileRequired. Page opening precedes provider work and has no such
-turn to supply.
+The installed 3.28.0.172 Next operation sends guarded stock input. Use
+it while the selected document gate and original release are owned, then
+freshly observe the exact target and unchanged document order before the
+first provider handoff. If submission or confirmation is lost, end that
+request without sending a second turn or calling a provider. A subsequent
+release requires a new source observation and admission. There is no
+requirement to reconstruct the interrupted navigation. The independent
+SelectAdjacent/ReconcileSelection protocol stays disabled in the installed
+insertion profile. The existing selected Pending receipt covers later
+assistant output and requires a Generated turn, so it does not represent
+pre-model navigation.
 
-The first increment needs a production selected page-opening owner and a
-reconcilable pre-model turn result. The effect owner must be able to supply
-the original operation's current-source precondition, exact destination and
-outcome across a lost handoff. Keep the durable admission and uncertainty
-guard associated with that original operation through selection activation.
 New-page support additionally needs selected publication of the exact root
 and binding from the verified insertion receipt. A binding from history
 supplies identity for placement and never substitutes for a current device
