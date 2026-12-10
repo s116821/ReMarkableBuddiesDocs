@@ -74,7 +74,8 @@ while removing the assertion's unsupported Debug requirement. That compiler
 failure remains separate from the successful successor run.
 [Hosted run 43631372352](https://github.com/s116821/ReMarkableBuddies/actions/runs/43631372352)
 
-## Shared question-only continuation acceptance
+## Shared marked question and clarification acceptance
 
-- [ ] Exercise a fresh shared source gesture with a readable marked question and no usable target. Verify the exact bound-page question and local clarification, original interpreted User turn and capture link, no About or generated answer, no answer-stage request, and no source erase.
-- [ ] Reopen the Store and submit a distinct supported question to the same conversation. Check the earlier User turn occurs once in the model transcript, the new exchange uses the same bound page and the prior question is not duplicated. Check that an unsafe original output target does not redirect question-only presentation.
+- [ ] Exercise a fresh shared source gesture with a readable marked question and no usable target. Verify the exact bound-page question and local clarification, original interpreted User turn and capture link, no About or generated answer, and no answer-stage request.
+- [ ] Reopen the Store and submit a distinct marked question on the original source. Check the earlier User turn occurs once in the model transcript, the local clarification is excluded from that transcript, the same bound page is reused, and the prior display is not replayed.
+- [ ] Verify fresh marked-question handling when the original confirmed view becomes unsafe for writing, including no write to another page. Verify source ink preservation on supported RM2 hardware.
