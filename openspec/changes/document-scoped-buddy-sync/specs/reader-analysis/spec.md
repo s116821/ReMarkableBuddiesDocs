@@ -184,15 +184,16 @@ preserve exact original-only recovery independently of fresh admission.
 
 #### Scenario: Shared Reader opens a stock-assigned last-page successor
 
-- **WHEN** a qualified installed stock-append profile captures a verified last
+- **WHEN** the supported RM2 3.29 stock notebook path admits a saved selected last
   page in a Blank notebook with no existing conversation
 - **THEN** the shared Reader SHALL use its existing guarded append under the
   admitted selection and retain the original pages and ink.
-- **AND** a fresh observation SHALL verify the exact original order followed
-  by one selected, blank stock-assigned successor. The conversation, binding
+- **AND** the stock append SHALL preserve the original page order. Before recognition,
+  the opening result SHALL confirm that the intended different, stock-assigned
+  successor immediately to the right is selected. The conversation, binding
   and original operation receipt SHALL commit together before the first
   provider call.
-- **AND** a missing or ambiguous result SHALL send no provider request and
+- **AND** a same, wrong, missing or ambiguous selection SHALL send no provider request and
   publish no new binding. A retained dispatch claim SHALL fence a repeat
   append from the same source until its exact selected binding and native
   deletion are confirmed.

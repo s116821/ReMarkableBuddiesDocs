@@ -4,6 +4,8 @@
 
 The ordinary lower-right hold on a supported open source page SHALL capture the submitted source and promptly open its conversation. Buddy SHALL start placement as soon as it has the source identity and required source pixels. It SHALL confirm that the intended conversation page is selected before sending the first provider request, including one for routing or handwriting recognition. If the source already has an associated adjacent Buddy page, Buddy SHALL open it. Otherwise it SHALL insert one adjacent conversation page while preserving the source and any ordinary neighbor. The captured source and the selected conversation SHALL remain associated with the same pending request.
 
+For the supported stock notebook path on RM2 3.29, the user's ordinary lower-right hold indicates that they have finished writing. Buddy SHALL use the saved selected source and its available handwriting for that request. It SHALL open the existing bound conversation immediately to the right, or create and select one adjacent conversation when safe placement allows it. Before the first provider request, Buddy SHALL confirm that the selected page is the intended conversation page and differs from the source. A same, incorrect, or unconfirmed page SHALL end the request without a provider call or a retry of an uncertain effect. This path requires neither proof of editor versus Page overview nor measurement of final-stroke save freshness. The existing live identity and capture contracts still govern the legacy native paths.
+
 Answer size is checked when publishing the reply. A pending indicator is optional and SHALL NOT delay opening the page.
 
 On the supported installed handwritten path, Buddy SHALL submit the existing permanent `ReMarkableBuddies` heading once on a newly created conversation page as recognition starts. Model dispatch SHALL NOT wait for the heading to be saved. Before appending a question, answer or failure reply, Buddy SHALL verify any heading it submitted for the request against the current conversation and preserve user edits. If a safe append cannot be established, the result SHALL remain associated with the original conversation. Reopening a conversation SHALL NOT submit another heading. Source pages SHALL retain their original contents.
@@ -13,6 +15,12 @@ On the supported installed handwritten path, Buddy SHALL submit the existing per
 - **WHEN** a user submits from a one-page notebook
 - **THEN** the adjacent Buddy conversation becomes visible with the source page intact before the service sends its first provider request
 - **AND** a later Reader or Writer reply appears in that conversation using the original source capture.
+
+#### Scenario: A saved notebook source opens an adjacent conversation on RM2 3.29
+
+- **WHEN** the user finishes writing and submits an ordinary lower-right hold on a supported notebook
+- **THEN** Buddy reads the available handwriting from the saved selected source and retains that source for the request
+- **AND** Buddy reuses the bound adjacent page or creates and selects one adjacent conversation before the first provider request, and stops cleanly if the selected page is the source, the wrong page, or unconfirmed
 
 #### Scenario: A new heading is still being saved when recognition starts
 
