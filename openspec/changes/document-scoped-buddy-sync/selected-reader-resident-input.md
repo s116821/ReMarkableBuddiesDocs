@@ -84,6 +84,82 @@ Ordinary LocalOnly startup, native output and ordinary Ledger behavior remain
 on their delivered paths. No new command, data-only shortcut, runtime option
 that bypasses admission, or fallback from explicit selected startup.
 
+## Opening an existing selected conversation for a Writer hold
+
+The ordinary lower-right hold is shared by Reader and Writer. A Writer
+submission must open and freshly confirm its conversation before its first
+provider call, including intent recognition. The installed selected service at
+Buddy `0a1c118b` captures the page under the selected document token, but runs
+with a refusing output backend. Its historical binding query returns an
+association only. The selected native-effect dispatcher and source implementer
+are currently test-only. An installed output profile by itself supplies no
+selected handoff.
+
+Ordinary output derives its placement and binding receipt from the installed
+owner, then writes the binding through the ordinary Ledger. The selected
+publication APIs validate and publish a selected closure. There is no installed
+operation joining this page effect and binding to the selected closure. The
+queued regional Writer starts a new selected draft root and likewise supplies
+no adjacent-page ownership.
+
+[Buddy #413](https://github.com/s116821/ReMarkableBuddies/pull/413) implements
+the existing-neighbor route for a portrait, best-fit notebook and a selected
+binding produced by installed output. It uses the combined service's normal
+lower-right release. The current-page Writer path saves a draft in the opened
+conversation. Creation of a new bound page, native draft rendering and physical
+qualification remain separate.
+
+The existing-neighbor route works as follows:
+
+1. At the ordinary release, retain the selected token and the original capture,
+   including document, page and order. Resolve the immediate successor and its
+   exact selected binding and root. Use the existing installed output profile
+   and the selected domain effect admission to submit one guarded turn to that
+   successor. Hold the selection gate through submission and verification of
+   the resulting page and order. End the original release if the handoff or
+   selection is ambiguous.
+2. After that verified opening, interpret intent and handwriting together from the
+   original capture. Both Reader requests use the bounded prior turns from the
+   chosen conversation before appending the new question. Reader validates
+   its interpretation before publication and uses it in the guarded answer.
+   For a current-page note, retain the request and capture in
+   the existing selected conversation. Adapt the existing selected whole-page
+   normalizer and preparation to finish that same admitted user turn, then use
+   the existing selected Writer generation and publication. The draft remains
+   in the selected conversation for later editing and export.
+
+The installed receiver regression uses a registered shared document, a bound
+adjacent page and a modeled output owner. It checks exact selection before the
+first model handoff, two Reader calls, and one authored Writer request and draft.
+The existing normalization admission has no request text. This regression
+requires zero model calls when the resulting selection cannot be confirmed.
+The continuation checks that both Reader calls get the exact earlier exchange.
+A malformed interpretation ends the request before changing the conversation.
+Physical device qualification remains open.
+
+The installed 3.28.0.172 Next operation sends guarded stock input. Use
+it while the selected document gate and original release are owned, then
+freshly observe the exact target and unchanged document order before the
+first provider handoff. If submission or confirmation is lost, end that
+request without sending a second turn or calling a provider. A subsequent
+release requires a new source observation and admission. There is no
+requirement to reconstruct the interrupted navigation. The independent
+SelectAdjacent/ReconcileSelection protocol stays disabled in the installed
+insertion profile. The existing selected Pending receipt covers later
+assistant output and requires a Generated turn, so it does not represent
+pre-model navigation.
+
+New-page support additionally needs selected publication of the exact root
+and binding from the verified insertion receipt. A binding from history
+supplies identity for placement and never substitutes for a current device
+observation.
+
+[Selected service](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/workflow/selected_resident_reader.rs) ·
+[Installed placement](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/workflow/resident_source.rs) ·
+[Selected binding inspection](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/conversation/binding_projection.rs) ·
+[Selected effect context](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/conversation/pending/reader_context.rs) ·
+[Installed SDK profile](https://github.com/s116821/ReMarkableOpenSDK/blob/c87e5628f35af5647c1d2da3331ad5e07a55f0f8/native/rm2_3_28_0_172/BUILD.md)
+
 ## Existing registered document admission
 
 The configured scope is an exact group/key/binding pin, not a wildcard. Verify
