@@ -196,11 +196,13 @@ Pending intent for the Generated turn before sending keys. The exact saved
 exchange can settle that intent only on the same page and visit, under the
 original render session and selected receipt. The installed idle callback can
 observe a late save during that session, while the original input witness
-remains quiet. A change or uncertain effect retains the pending facts. After
-a restart without a verified settlement, the pending intent stops another
-submission on that document before the model. It never grants permission to
-retype the answer. Rendering later replies or Writer drafts, stock-only
-creation on newer firmware and physical qualification remain open.
+remains quiet. A change or uncertain effect retains the pending facts and
+never grants permission to retype the answer. In the current preview, an
+unresolved intent after restart also stops another submission on that document
+before the model. The separately tracked shared continuation should let a
+new question use the generated answer while its delivery is still unconfirmed.
+Rendering later replies or Writer drafts, stock-only creation on newer
+firmware and physical qualification remain open.
 
 [Selected service](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/workflow/selected_resident_reader.rs) ·
 [Installed placement](https://github.com/s116821/ReMarkableBuddies/blob/0a1c118b9564d41de094372d89789bf19f19cc81/src/workflow/resident_source.rs) ·

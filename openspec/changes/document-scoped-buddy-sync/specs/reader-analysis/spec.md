@@ -154,8 +154,7 @@ intent before typing. An exact saved exchange on the same visit MAY complete
 that turn under its original intent and current selection, including a late
 save observed during the original session while input stays quiet. A changed
 page, unavailable proof or uncertain handoff SHALL NOT authorize a replay or
-a claimed save. An unresolved intent after restart SHALL stop a new submission
-on the document before the model.
+a claimed save.
 
 The installed resident Reader SHALL retain the original effective preference
 and canonical selected custody through every actual submission and result
