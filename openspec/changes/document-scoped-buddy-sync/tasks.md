@@ -537,5 +537,5 @@ The checked entries record earlier work, including the retired desktop grant. Th
 
 ## Newly opened selected Writer page
 
-- [ ] Run the installed selected WriterCurrentPage entry through the ordinary lower-right release with a newly created bound page. Inspect the exact request and draft display on that page, reopen the Store to verify unchanged Markdown and source, and check one generation and zero exports.
+- [ ] Run the installed selected WriterCurrentPage entry through the ordinary lower-right release with a newly created bound page. Inspect the exact request and draft display on that page, reopen the Store to verify unchanged Markdown and source, and check one generation and zero exports. Exercise both a displayable draft and the fixed notice for a draft that exceeds page limits.
 - [ ] Verify stale draft or selection, page edit or switch, and uncertain output suppress further page effects and never replay generation or output after restart. Keep the existing populated-page prepend limit separate.
