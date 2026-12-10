@@ -102,7 +102,14 @@ operation joining this page effect and binding to the selected closure. The
 queued regional Writer starts a new selected draft root and likewise supplies
 no adjacent-page ownership.
 
-The first positive increment can reuse an existing adjacent conversation:
+[Buddy #413](https://github.com/s116821/ReMarkableBuddies/pull/413) implements
+the existing-neighbor route for a portrait, best-fit notebook and a selected
+binding produced by installed output. It uses the combined service's normal
+lower-right release. The current-page Writer path saves a draft in the opened
+conversation. Creation of a new bound page, native draft rendering and physical
+qualification remain separate.
+
+The existing-neighbor route works as follows:
 
 1. At the ordinary release, retain the selected token and the original capture,
    including document, page and order. Resolve the immediate successor and its
@@ -115,15 +122,14 @@ The first positive increment can reuse an existing adjacent conversation:
    original capture. For a current-page note, retain the request and capture in
    the existing selected conversation. Adapt the existing selected whole-page
    normalizer and preparation to finish that same admitted user turn, then use
-   the existing selected Writer generation and publication. Preserve the draft
-   for later editing and export.
-3. Exercise the real installed release with a registered shared document,
-   an already-bound adjacent conversation and a modeled output owner, then
-   qualify the installed owner on the supported device. Verify opening before
-   the first provider call, one user turn and draft in that conversation,
-   refusal on stale selection or lost handoff, and no effect on an unrelated
-   page. Keep the existing Reader and explicitly queued regional Writer routes
-   covered.
+   the existing selected Writer generation and publication. The draft remains
+   in the selected conversation for later editing and export.
+
+The installed receiver regression uses a registered shared document, a bound
+adjacent page and a modeled output owner. It checks exact selection before the
+first model handoff, one Writer user turn and draft, and zero provider calls
+when the resulting selection cannot be confirmed. This evidence does not
+qualify the physical device.
 
 The installed 3.28.0.172 Next operation sends guarded stock input. Use
 it while the selected document gate and original release are owned, then
