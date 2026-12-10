@@ -53,3 +53,28 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 
 - **WHEN** Buddy cannot identify the source notebook and page at the gesture or Submit, or cannot confirm the destination for that question
 - **THEN** Buddy starts no provider request or further page write. Any page operation already submitted stays in the existing recovery process.
+
+## ADDED Requirements
+
+### Requirement: A bound Reader follow-up can use a generated answer before delivery is confirmed
+
+The ordinary Reader follow-up SHALL include a prior complete generated Reader answer for the same bound conversation in its bounded model history even when delivery is pending or unconfirmed. It SHALL include the exact text once in ledger order and identify its current delivery outcome. An explicit user correction SHALL take precedence over the earlier answer. Reading this context SHALL leave the delivery state, saved page, and any independently edited content untouched. A question without a complete generated answer SHALL NOT acquire an inferred assistant turn.
+
+#### Scenario: The answer is generated and the tablet save is pending
+
+- **WHEN** Buddy generated 4 for a question and the user submits “double that” in the same conversation before the page save is confirmed
+- **THEN** the model receives the original question and exact answer once, followed by the new user request, and the original answer remains unconfirmed on the tablet.
+
+#### Scenario: The user explicitly corrects an earlier answer
+
+- **WHEN** a user explicitly corrects the prior answer in the follow-up or there is a verified correction in its bound history
+- **THEN** the Reader prompt gives the correction priority without rewriting or duplicating the earlier reply.
+
+### Requirement: A later Reader Submit supersedes an unfinished generation in the same conversation
+
+When the installed input owner accepts a new user submission for the same bound conversation during generation, Reader SHALL preserve both exact user turns in their original order and prevent the earlier request from publishing a superseded answer. Reader SHALL use the provider's verified in-flight interruption when supported. Otherwise Reader SHALL cancel and join the owned request before starting one replacement model request with both user messages. The replacement SHALL answer the newly submitted turn. Raw input, unrelated navigation and duplicate submissions SHALL create no turn. An unfinished question SHALL add no inferred assistant turn.
+
+#### Scenario: The provider cannot accept a new message during its current request
+
+- **WHEN** the same conversation accepts a second genuine Submit before the first request has produced an answer
+- **THEN** the first worker is canceled and joined, its late result cannot be saved or displayed, and one replacement request receives both committed questions in order with no inferred prior answer.

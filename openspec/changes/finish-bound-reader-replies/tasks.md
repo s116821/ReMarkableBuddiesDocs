@@ -7,7 +7,12 @@
 - [x] For a saved typed follow-up, verify one answer when B stays open, when the user returns to unchanged A, and when A has been edited. [Application tests](https://github.com/s116821/ReMarkableBuddies/pull/340#issuecomment-7453132011)
 - [x] Exercise returning to My files before and during a submitted follow-up in the shared Reader dispatcher. The answer stays bound to A with no answer write. A stock-app restart remains distinguishable from closing a notebook. [Reader change](https://github.com/s116821/ReMarkableBuddies/pull/343) · [Hosted tests](https://github.com/s116821/ReMarkableBuddies/actions/runs/47638290300/job/146046558116)
 
-## 2. Verify delivery
+## 2. Continue a bound Reader conversation
+
+- [x] Exercise the ordinary typed receiver with a complete prior answer before a tablet save, an explicit correction, and an earlier accepted question with no answer. Verify exactly one prior answer when eligible and an unchanged delivery outcome. [Linux application and installed-workflow checks](https://github.com/s116821/ReMarkableBuddies/pull/409). These cover prompt construction and stale result refusal after a modeled Submit. Live provider behavior and the installed input handoff remain open.
+- [ ] Exercise a later accepted same-page Submit during an installed in-flight model request. Verify native interruption or one cancel-and-restart, both user turns in order, and no late publication. The installed Submit producer and physical acceptance remain open.
+
+## 3. Verify delivery
 
 - [x] After reopening the store, check that A's next typed prompt includes its saved answer exactly once, B's prompt excludes it, and the original delivery state is preserved. [Application change](https://github.com/s116821/ReMarkableBuddies/pull/342) · [Combined application tests](https://github.com/s116821/ReMarkableBuddies/actions/runs/47632909924/job/146029360055)
 - [x] Persist the verified question scene digest and original question and binding revisions with the deferred reply. Verify they survive a Store reopen and that stale evidence cannot block saving the reply. [Installed-service and Ledger results](https://github.com/s116821/ReMarkableBuddies/pull/380#issuecomment-7524911454)
