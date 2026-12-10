@@ -7,4 +7,6 @@
 - [x] Verify that the combined service observes a new or existing conversation by first provider dispatch, keeps post-open failures in that conversation, and preserves a different page after navigation away. [Service test results](https://github.com/s116821/ReMarkableBuddies/pull/227#issuecomment-7157362340)
 - [x] Verify the stable release entry point opens a new or existing conversation before its first provider request and sends zero requests on a refused opening. [Stable service checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/47980660546/job/147188965018)
 - [ ] Verify the signed build on the development tablet and record gesture release, visible page opening, first provider dispatch and visible reply.
+- [ ] Verify in the combined service that recognition starts while the new heading save is pending, reply publication checks that heading, and editing or reusing the conversation never causes a duplicate heading or overwritten content.
+- [ ] On the physical tablet, verify that the new conversation shows its permanent heading as recognition starts, then displays the reply in the same conversation.
 - [ ] Sync the verified requirements into the canonical specs and archive this change with its implementation delivery.
