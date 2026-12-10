@@ -1,0 +1,5 @@
+## Design
+
+Use the current ordinary conversation root and its authoritative stock notebook page binding to identify the exact document and answer page. Read only the bounded stock metadata needed for that identity. Report a match only on explicit supported deletion evidence for that exact bound page. A live or moved page, an unbound conversation or page absence alone supplies no positive evidence. If required evidence cannot be inspected reliably within the existing custody and bounds, report discovery unavailable or the applicable honest refusal. Keep the existing ordinary root view independent of the deleted-page classification.
+
+Distinguish the opt-in version-one report by its scope. Its candidate rows contain only the conversation UUID and a bounded safe title. Both companion editions validate the complete report under the current wired connection and label only positively identified rows. Clear those labels on disconnect or identity switch. The title and label help the user choose a row; only its UUID enters the existing selected-target flow. Existing fresh Inspect, Prepare, once-only Confirm and original Status govern any logical removal.
