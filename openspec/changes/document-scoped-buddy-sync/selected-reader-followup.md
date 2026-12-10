@@ -12,7 +12,7 @@ The selected conversation supplies the exact current chronology and earlier repl
 - [x] Exercise the wrong-source refusal, the existing unknown-insertion fence and exact recovery, and two selected uncertainty controls.
 - [ ] Exercise a conversation with an actual recorded correction in its history. Source review confirmed serialization of correction links and the instruction to prioritize a correction over the earlier reply.
 
-[Buddy #425](https://github.com/s116821/ReMarkableBuddies/pull/425) at `fc53eb2c76d12fd25940090d7db55ed962531196` passed the Linux all-feature installed fixture in 339.21 seconds. The same test binary passed two uncertainty controls. After reopening the Store, the model received the old `4` once with `reconcile-required` and a fresh `double that` request. The new reply `8` remained Generated. The existing same-visit save control also passed.
+Buddy #425 at `fc53eb2c76d12fd25940090d7db55ed962531196` passed the Linux all-feature installed fixture in 339.21 seconds. The same test binary passed two uncertainty controls. After reopening the Store, each modeled handoff received the old `4` once with `reconcile-required` and a distinct fresh request. Reader stored `double that` and its reply `8` in a new exchange, with the reply still Generated. The existing same-visit save control also passed. [Exact fixture result](https://github.com/s116821/ReMarkableBuddies/pull/425#issuecomment-7584691720)
 
 This change concerns fresh handwritten follow-up. The fixture modeled model replies and the installed resident route. Live provider behavior, physical tablet qualification, typed follow-up and native delivery of the new reply require their own evidence.
 
