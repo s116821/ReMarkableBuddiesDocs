@@ -352,7 +352,8 @@ Checks passed 1,302 library tests and ten mandatory composed groups covering
 The remaining fixture task includes unfinished active-parse/kernel-resource
 evidence; installed source authority and live model behavior remain separate.
 
-- [ ] Verify selected stock web research through the installed stock receiver fixture with the exact saved source and selected binding, including Disabled, handwritten no-internet and policy change during lookup. Retain separate physical and live-model acceptance.
+- [x] Verify selected stock notebook web research through the installed stock receiver fixture. After four completed exchanges, the fifth question researches with the three most recent exchanges, uses the exact saved source and selected binding, and saves the reply in the same exchange. Disabled and handwritten no-internet skip lookup. A policy change during lookup prevents publication of the stale answer. [Combined Checks at 4674fbd3](https://github.com/s116821/ReMarkableBuddies/actions/runs/48984016672/job/150663274227).
+- [ ] Verify selected stock notebook research with the approved live model and on the supported tablet.
 
 ## Ordinary Reader follow-up source inheritance
 
