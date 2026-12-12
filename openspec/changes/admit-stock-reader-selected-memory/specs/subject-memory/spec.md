@@ -12,9 +12,9 @@ On the supported stock notebook Reader path in SharedGroup mode, Buddy SHALL ass
 
 #### Scenario: A selected stock reply reaches the page or stays associated with it
 
-- **WHEN** the request opened a newly bound selected stock conversation and its first-question output can be safely staged
-- **THEN** the first answer SHALL use the same bound page with the existing stock write and exact save checks
-- **AND** when safe staging is unavailable or the selected page is a previously used binding, Buddy SHALL retain the generated reply for the original conversation and destination without claiming visible output.
+- **WHEN** the confirmed newly bound or previously bound selected stock page is still selected and writable
+- **THEN** Buddy SHALL stage the question and write the generated answer on that page using the existing stock write and exact save checks. On a reused page the new exchange SHALL appear above prior exchanges and preserve the saved history.
+- **AND** when staging or save confirmation is unavailable, Buddy SHALL retain the generated reply for the original conversation and destination without claiming successful delivery.
 
 #### Scenario: Disabled memory on a selected stock request
 
