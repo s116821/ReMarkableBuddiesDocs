@@ -7,4 +7,6 @@
 
 ## Verification
 
-Exercise the selected stock Writer receiver with controlled shared synchronization and a controlled destination. Check one confirmed write, zero writes for a draft, refusal on competing selection, and no write replay after an uncertain response or reopen.
+The focused Linux run used saved stock-page drafting, the shared Worker and controlled HTTP destinations. Capacities confirmed one create in the configured space, the exact body readback and zero calls when replaying the confirmed operation after reopen. The Mem control confirmed a fresh save after a superseded attempt sent nothing and refused a repeat write after a lost acknowledgment. Source review confirmed that draft-only routing does not admit an export. [Implementation and exact-revision evidence](https://github.com/s116821/ReMarkableBuddies/pull/516#issuecomment-7658072364)
+
+Modeled stock input and synthetic credentials covered this source change. Physical page display and live Capacities export remain separate acceptance steps.
