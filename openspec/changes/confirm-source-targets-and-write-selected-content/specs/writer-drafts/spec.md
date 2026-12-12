@@ -37,3 +37,19 @@ Circled Writer input SHALL use the existing typed Writer dispatch, shared target
 - **THEN** that attempt explicitly refuses before refinement's expiry/page filtering can return a Reader fallback
 - **AND** unexpired queued bytes remain intact for the selected receiver; an expired owned slot may be retired under its existing lock without authorizing Reader for that attempt
 - **AND** an absent slot and the existing matching/foreign/expired refinement behavior remain unchanged.
+
+### Requirement: Selected stock current-page notes use the shared submission
+
+On the supported RM2 stock notebook path, Buddy SHALL route an ordinary “make a note from this page” request from an explicitly selected shared document through the same source hold and request interpretation used for Reader. A fresh Writer draft SHALL retain the original saved page image and the exact admitted source page in the bound conversation. Selecting a shared document and creating a draft SHALL grant no export authority.
+
+#### Scenario: A shared stock notebook requests a draft
+
+- **WHEN** one stock source hold opens the adjacent conversation and the recognized request is to make a current-page note
+- **THEN** Writer uses the retained stock capture and its verified page number to generate one editable draft for that conversation
+- **AND** Buddy displays the saved draft or a short notice on the still-current bound page, without sending the draft to a note destination
+
+#### Scenario: Source order or destination is unavailable
+
+- **WHEN** the stock capture cannot establish its page number from the exact retained order
+- **THEN** Buddy does not generate a note from a guessed page
+- **AND** if the display destination changes after a draft is saved, the draft stays with the original conversation without writing to the newly selected page.
