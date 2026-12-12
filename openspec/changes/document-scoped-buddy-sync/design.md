@@ -406,6 +406,14 @@ insufficient. Explicit no-web intent must survive every stage without altering
 the original question. The leaf is proposed precode until review and source
 verification complete, and it grants neither native effects nor qualification.
 
+The selected stock notebook shares the selected handoff, memory and publication
+checks. Once the adjacent binding and Interpret are current, its existing
+stock recognition provides the validated web intent. Required and unrestricted
+uses the same guarded web lookup as the ordinary stock notebook. The current
+selected winner provides the saved page image and transcript. Recognition,
+lookup and answer use the existing stock allowance and deadline. The final answer uses the same
+selected Generated publication and guarded saved-page output.
+
 ### Ordinary Reader follow-up source inheritance
 
 The [ordinary follow-up contract](ordinary-reader-source-followups.md) joins one
