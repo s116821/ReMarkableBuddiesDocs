@@ -8,6 +8,9 @@ The stock notebook [page opening contract](../open-conversation-before-model/spe
 - Query memory through the configured selected receiver after recognition. Scope the query to the validated original document, admit eligible global and document facts under the existing profile and catalog, and preserve the selection and memory pins at provider handoff and consuming publication. Store and display only the resulting reply for the admitted exchange.
 - Keep saved page identity, revision and output checks in the stock route. Selected membership and memory supply contextual data, separate from any approval to type. When selection becomes stale, refuse stale publication or output and preserve already durable records.
 
+- Keep the existing ordinary Local-only route on its own configured context. Shared routing uses selected memory only after the registered source and the adjacent conversation have been admitted. Recognition uses the saved handwriting and the existing Reader inputs, with subject memory supplied only to the answer request.
+- A newly opened selected page can show the first question and answer through guarded stock output. A previously bound selected page currently keeps the new answer as AwaitingPage because stock cannot safely insert the exchange into its existing text. The same retained outcome applies when fresh-page staging is unavailable. Keeping a reply does not establish that the reply appeared or saved on the page.
+
 ## Verification
 
-Use the normal stock Reader receiver with controlled saved notebook evidence, selected Store and provider. Keep native SDK, stock and memory ownership assertions explicit. Report modeled evidence separately from any physical observation.
+The mocked-provider fixture exercises the selected request and answer handoff with a supplied stock-opening receipt. It can verify provenance, context, refusal and retained output. The installed stock opening, first-page keyboard output and save require separate evidence. Report modeled results separately from any physical observation.

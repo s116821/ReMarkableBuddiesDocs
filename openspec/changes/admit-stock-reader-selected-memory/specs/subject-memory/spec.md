@@ -10,6 +10,12 @@ On the supported stock notebook Reader path in SharedGroup mode, Buddy SHALL ass
 - **THEN** the receiving answer layer SHALL query the configured selected memory for the original source document and include usable facts as bounded separate context
 - **AND** it SHALL apply the existing same-Store selected tokens and memory authorization at model handoff and consuming answer publication. Any page write SHALL use existing stock target and save checks.
 
+#### Scenario: A selected stock reply reaches the page or stays associated with it
+
+- **WHEN** the request opened a newly bound selected stock conversation and its first-question output can be safely staged
+- **THEN** the first answer SHALL use the same bound page with the existing stock write and exact save checks
+- **AND** when safe staging is unavailable or the selected page is a previously used binding, Buddy SHALL retain the generated reply for the original conversation and destination without claiming visible output.
+
 #### Scenario: Disabled memory on a selected stock request
 
 - **WHEN** subject memory is disabled

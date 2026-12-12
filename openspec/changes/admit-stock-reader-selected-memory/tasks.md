@@ -6,6 +6,7 @@
 
 ## 2. Verify and deliver
 
-- [ ] Verify the normal receiving path with selected memory enabled and disabled, including distinct stock capture evidence, relevant facts only in the answer and an exact same-conversation result.
+- [ ] Run the mocked-provider selected receiving fixture with memory enabled and disabled. Check the supplied stock-opening receipt, distinct stock capture evidence, facts only in the answer request, and an exact same-conversation retained result.
+- [ ] Verify the installed selected stock entry from an actual opening through a first visible answer and exact save. Verify a previously bound selected page retains the new answer without claiming or replaying page output.
 - [ ] Verify the applicable stale or foreign ownership control, and preserve existing SDK and local behavior. Record exact code and Docs revisions and modeled evidence.
 - [ ] Sync and archive after the implementation matches this contract and evidence is reviewed.
