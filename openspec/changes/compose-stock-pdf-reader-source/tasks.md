@@ -8,7 +8,8 @@
 - [x] Exercise an annotated input through the stock source consumer and verify the original assets remain intact.
 - [x] Verify the candidate with the normal ARM toolchain.
 - [ ] Verify the paired review revisions with the ordinary hosted checks.
-- [ ] On the matching RM2 firmware, verify printed-to-ink registration and a normal Reader reply using an annotated fixture in both storage modes before enabling the path in ordinary builds.
+- [ ] Verify printed-to-ink registration once with a matched annotated source and stock frame on the matching RM2 firmware. The geometry is shared by both storage modes.
+- [ ] Verify a normal Reader reply in each storage mode before enabling the path in ordinary builds.
 
 The offline stock source regression invokes the normal saved metadata and scene
 reader, full raster compositor and recognition input builder. It selects original
