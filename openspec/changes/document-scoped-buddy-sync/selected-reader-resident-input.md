@@ -212,7 +212,9 @@ keep the existing Blank capture. For an explicitly assigned registered
 stock template, capture the saved ink and compose it with that page's
 verified paper after opening the adjacent conversation and before contacting
 the model. Other pages' paper is not needed. Unsupported or unreadable paper
-must not produce an ink-only substitute. Keep the stock-assigned template on
+must not produce an ink-only substitute. If the newly opened page is still
+owned and empty, use the existing short failure reply without recording a
+question or image. Keep the stock-assigned template on
 the empty successor and apply the existing page and scene ownership checks.
 Reserve the selected operation before the
 first swipe and persist its dispatch claim. A successful stock append preserves

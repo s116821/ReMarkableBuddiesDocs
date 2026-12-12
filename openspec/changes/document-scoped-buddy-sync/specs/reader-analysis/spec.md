@@ -196,7 +196,9 @@ preserve exact original-only recovery independently of fresh admission.
 - **AND** for a supported registered stock template, ordinary and shared stock Reader SHALL use the verified
   saved source paper and ink together in model input after the destination opens. The empty successor SHALL keep its
   stock-assigned template under the existing destination identity and scene checks. An unsupported or unavailable source
-  template SHALL send no model request. Blank remains supported without reading template assets.
+  template SHALL send no model request. If the newly opened destination is still owned and empty, Reader SHALL display
+  one short canned failure there. It SHALL NOT retain a transcribed question or source image for that failure.
+  Blank remains supported without reading template assets.
 - **AND** a same, wrong, missing or ambiguous selection SHALL send no provider request and
   publish no new binding. A retained dispatch claim SHALL fence a repeat
   append from the same source until its exact selected binding and native

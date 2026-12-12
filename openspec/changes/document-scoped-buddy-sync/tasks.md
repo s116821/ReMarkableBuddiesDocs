@@ -546,5 +546,5 @@ This fixture does not qualify physical RM2 presentation, an instrumented export 
 
 ## Registered stock notebook paper
 
-- [ ] Verify on a bounded stock fixture that Reader sends both the registered paper and saved ink, loads only the source template, preserves the Blank fast path, and refuses an unavailable template without sending ink alone.
+- [ ] Verify on a bounded stock fixture that Reader sends both the registered paper and saved ink, loads only the source template, preserves the Blank fast path, and refuses an unavailable template without sending ink alone. Verify that an owned empty successor shows one canned failure without retaining a question or image.
 - [ ] Verify through the ordinary and shared stock entry points that the empty adjacent page keeps its stock template and opens before the first model request.
