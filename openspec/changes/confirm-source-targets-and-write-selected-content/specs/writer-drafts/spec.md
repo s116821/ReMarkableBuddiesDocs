@@ -40,7 +40,7 @@ Circled Writer input SHALL use the existing typed Writer dispatch, shared target
 
 ### Requirement: Selected stock current-page notes use the shared submission
 
-On the supported RM2 stock notebook path, Buddy SHALL route an ordinary “make a note from this page” request from an explicitly selected shared document through the same source hold and request interpretation used for Reader. A fresh Writer draft SHALL retain the original saved page image and the exact admitted source page in the bound conversation. Selecting a shared document and creating a draft SHALL grant no export authority.
+On the supported RM2 stock notebook path, Buddy SHALL route an ordinary “make a note from this page” request from an explicitly selected shared document through the same source hold and request interpretation used for Reader. A fresh Writer draft SHALL retain the original saved page image and the exact admitted source page and its captured order in the bound conversation. Selecting a shared document and creating a draft SHALL grant no export authority.
 
 #### Scenario: A shared stock notebook requests a draft
 
@@ -48,8 +48,14 @@ On the supported RM2 stock notebook path, Buddy SHALL route an ordinary “make 
 - **THEN** Writer uses the retained stock capture and its verified page number to generate one editable draft for that conversation
 - **AND** Buddy displays the saved draft or a short notice on the still-current bound page, without sending the draft to a note destination
 
-#### Scenario: Source order or destination is unavailable
+#### Scenario: A shared notebook grows or moves its intact pair
 
-- **WHEN** the stock capture cannot establish its page number from the exact retained order
-- **THEN** Buddy does not generate a note from a guessed page
-- **AND** if the display destination changes after a draft is saved, the draft stays with the original conversation without writing to the newly selected page.
+- **WHEN** unrelated pages are added or the adjacent source and conversation move together
+- **THEN** Buddy uses the source position in the order verified with this capture and reuses the conversation identified by its stable page IDs
+- **AND** Buddy refuses an unverified source position without substituting a different page.
+
+#### Scenario: The user leaves or draft generation fails
+
+- **WHEN** a verified stock capture and binding remain admitted after the foreground changes
+- **THEN** Buddy can finish the model and Store work for the original conversation, with keyboard output allowed only on its verified visible destination
+- **AND** after an accepted Writer request fails to normalize or generate, Buddy retains the request and shows a short failure reply only if that conversation is still the verified visible destination.
