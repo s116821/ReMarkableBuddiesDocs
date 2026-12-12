@@ -246,8 +246,9 @@ preserve exact original-only recovery independently of fresh admission.
   page containing stock typed text and pen strokes
 - **THEN** Buddy SHALL open or reuse the adjacent conversation before model
   work. The ordinary and shared Reader SHALL send the original page with
-  its typed text, handwriting and paper in their respective positions. A
-  pen circle around typed words SHALL refer to those words.
+  its typed text, handwriting and paper in their respective positions.
+  Typed words inside a pen-drawn circle SHALL be eligible as the subject
+  under the usual interpretation and clarification rules.
 - **AND** a current page already bound as a Buddy conversation SHALL NOT
   start another source conversation. Typed words on an ordinary page do
   not establish that binding.
