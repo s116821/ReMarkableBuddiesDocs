@@ -185,7 +185,7 @@ preserve exact original-only recovery independently of fresh admission.
 #### Scenario: Shared Reader opens a stock-assigned last-page successor
 
 - **WHEN** the supported RM2 3.29 stock notebook path admits a saved selected last
-  page in a Blank notebook with no existing conversation
+  page in a Blank notebook or a supported registered-template notebook with no existing conversation
 - **THEN** the shared Reader SHALL use its existing guarded append under the
   admitted selection and retain the original pages and ink.
 - **AND** the stock append SHALL preserve the original page order. Before recognition,
@@ -193,6 +193,12 @@ preserve exact original-only recovery independently of fresh admission.
   successor immediately to the right is selected. The conversation, binding
   and original operation receipt SHALL commit together before the first
   provider call.
+- **AND** for a supported registered stock template, ordinary and shared stock Reader SHALL use the verified
+  saved source paper and ink together in model input after the destination opens. The empty successor SHALL keep its
+  stock-assigned template under the existing destination identity and scene checks. An unsupported or unavailable source
+  template SHALL send no model request. If the newly opened destination is still owned and empty, Reader SHALL display
+  one short canned failure there. It SHALL NOT retain a transcribed question or source image for that failure.
+  Blank remains supported without reading template assets.
 - **AND** a same, wrong, missing or ambiguous selection SHALL send no provider request and
   publish no new binding. A retained dispatch claim SHALL fence a repeat
   append from the same source until its exact selected binding and native
