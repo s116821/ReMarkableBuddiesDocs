@@ -6,4 +6,4 @@ The stock notebook Reader recognizes a handwritten question and its internet int
 
 - Apply the saved research policy to the ordinary stock notebook Reader while preserving explicit no-internet intent and the existing disabled flow.
 - Use the existing guarded research and answer provider pipeline with the original bound source, conversation, and personalization snapshot.
-- Keep selected-storage research outside this change.
+- Keep selected-storage and legacy-sync research outside this change. The legacy stock Reader retains its existing image and memory answer route.

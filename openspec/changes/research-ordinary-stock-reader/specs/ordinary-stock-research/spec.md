@@ -2,7 +2,7 @@
 
 ### Requirement: Ordinary stock Reader honors the saved research policy
 
-The ordinary stock Reader SHALL evaluate the accepted configured research policy using the current handwritten request's verified internet intent after confirming the adjacent Buddy conversation. It SHALL keep the current request, bounded conversation context, admitted memory, captured source image, and accepted personalization associated with the original exchange.
+The stock Reader with admitted ordinary local or isolated-backup dispatch SHALL evaluate the accepted configured research policy using the current handwritten request's verified internet intent after confirming the adjacent Buddy conversation. It SHALL keep the current request, bounded conversation context, admitted memory, captured source image, and accepted personalization associated with the original exchange.
 
 #### Scenario: Research required on an ordinary stock notebook page
 
@@ -14,6 +14,11 @@ The ordinary stock Reader SHALL evaluate the accepted configured research policy
 
 - **WHEN** the accepted policy disables research or the verified current handwritten request explicitly forbids internet use
 - **THEN** the usual recognition and answer calls SHALL proceed without lookup or search credential resolution.
+
+#### Scenario: Legacy sync uses its existing stock Reader route
+
+- **WHEN** legacy sync without a Reader selection starts the stock Reader on its existing supported route
+- **THEN** the Reader SHALL continue its existing saved-image answer path without constructing a local research dispatch.
 
 #### Scenario: Required research or the approved provider is unavailable
 
