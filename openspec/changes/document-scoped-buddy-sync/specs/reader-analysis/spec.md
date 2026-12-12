@@ -240,6 +240,21 @@ preserve exact original-only recovery independently of fresh admission.
   append from the same source until its exact selected binding and native
   deletion are confirmed.
 
+#### Scenario: A handwritten question refers to typed text on the source page
+
+- **WHEN** the user makes the source gesture on an ordinary supported notebook
+  page containing stock typed text and pen strokes
+- **THEN** Buddy SHALL open or reuse the adjacent conversation before model
+  work. The ordinary and shared Reader SHALL send the original page with
+  its typed text, handwriting and paper in their respective positions. A
+  pen circle around typed words SHALL refer to those words.
+- **AND** a current page already bound as a Buddy conversation SHALL NOT
+  start another source conversation. Typed words on an ordinary page do
+  not establish that binding.
+- **AND** if the saved layout cannot be rendered together, Buddy SHALL
+  withhold the partial image from the model. On a newly opened, still
+  empty and owned destination it SHALL show the existing short failure reply.
+
 #### Scenario: A new handwritten question follows confirmed stock Buddy-page deletion
 
 - **WHEN** a later deliberate handwritten release captures the same verified

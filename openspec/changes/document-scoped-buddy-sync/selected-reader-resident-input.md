@@ -216,6 +216,11 @@ must not produce an ink-only substitute. If the newly opened page is still
 owned and empty, use the existing short failure reply without recording a
 question or image. Keep the stock-assigned template on
 the empty successor and apply the existing page and scene ownership checks.
+For a source with both pen strokes and stock typed text, capture the same
+saved scene and render both layers onto the paper. Use the persisted page
+binding to distinguish a Buddy conversation from an ordinary typed page.
+Retain the existing short failure behavior if a visible layer cannot be
+rendered. The original notebook page remains intact.
 Reserve the selected operation before the
 first swipe and persist its dispatch claim. A successful stock append preserves
 the original page order. Confirm that the intended different stock-assigned
