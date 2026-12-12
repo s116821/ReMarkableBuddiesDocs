@@ -1,0 +1,25 @@
+## Context
+
+Buddy captures a marked source page and opens or reuses an adjacent conversation page before asking the model. Its foreground writer sends input to the page on screen, which can change while the model is answering.
+
+## Decisions
+
+Capture the source and destination identities once. Carry the same conversation and exchange through recognition, generation and placement. Normal navigation may revoke permission for foreground input. It cannot cancel already accepted model work. Keep explicit cancellation, service failure and source or destination conflicts distinct.
+
+Use a page-addressed writer when the installed backend can update the original destination while another notebook is open. A foreground-only writer preserves the exact unanswered delivery against the original exchange. It must never navigate back, type into the new notebook, or announce delivery before it is confirmed. Keep any output with an uncertain prior effect separate from a write that has never been submitted.
+
+Reader uses a complete generated answer in the next request on its bound conversation even if the last page write is pending or unconfirmed. Match the stored conversation, notebook and page when assembling bounded history. Include the exact answer once in chronological order and retain its separate delivery outcome. An explicit user correction takes precedence. An unconfirmed save supplies no evidence of a correction or of the current page contents. Reading context leaves delivery unchanged and grants no native permission. This is a narrow exception to the default draft exclusion described in [durable conversation context](../durable-conversation-context/design.md).
+
+A later accepted Submit may arrive while the earlier question is still generating. If the earlier request has not produced an answer, retain its user message without an assistant turn. Preserve both committed user messages, revoke the old response's authority, and use a verified in-flight interruption if supported. Otherwise cancel and join the prior worker and send a fresh request containing both messages in order, with the newer one as the current turn. The installed input owner must deliver the new Submit and its exact committed text while the earlier request is active. Ordinary keys, page movement and unreadable editor state supply no new message.
+
+### Delivery after the user returns
+
+The installed service's existing file notification watcher follows a specific scene file to verify a write already submitted. An equivalent notification for stock selection changes could wake the idle service. A notification supplies no foreground identity or write authority. Before sending keyboard input, verify the active notebook, page, current visit and unchanged target through the live adapter.
+
+The current foreground writer requires a live request lease, which the service releases when generation ends. Keyboard delivery on return needs fresh write admission for the verified visit. Claim the pending reply before the first effect. Duplicate notifications must not submit a second write. If a previous effect is uncertain, reconcile it before attempting delivery.
+
+[Buddy #380](https://github.com/s116821/ReMarkableBuddies/pull/380) stores a verified digest of the question scene with the deferred reply and pins the original question and binding revisions. Use that digest to compare the persisted scene on return. The installed [page observation](https://github.com/s116821/ReMarkableOpenSDK/blob/v0.2.0/src/native_adapter.rs#L130-L147) supplies a page ID and order. The [current renderer](https://github.com/s116821/ReMarkableBuddies/blob/07e00394d1464d6d5705bf1eb31970d21568f810/src/workflow/resident_output/development.rs#L1350-L1398) selects body mode and types under the original request's guard. Before sending keyboard input on a fresh visit, verify the current editor contents, including any unsaved edits, and the insertion point after the saved question. A supported page-addressed append can deliver the exact reply once to the original exchange while another notebook is open if it preserves independent edits and confirms the result. Leave the reply pending when the writer cannot verify its preconditions.
+
+## Verification
+
+Start a question in A and open B while the model is working. Verify B stays visible and unchanged, then return to A and read the answer once in the original exchange. Check that reopening A used the saved reply. A writer that supports updates by page ID can also demonstrate delivery while B is still open.

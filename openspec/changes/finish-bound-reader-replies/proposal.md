@@ -1,0 +1,21 @@
+## Why
+
+A Reader question belongs to the notebook where it was asked. Today, leaving the conversation while an answer is pending can cancel a valid model request or replace its answer with a cancellation message.
+
+## What Changes
+
+- Bind the captured question and its reply to the original notebook, conversation page and exchange.
+- Let ordinary navigation proceed independently of a bound model request. Preserve the actual reply for its destination without writing into the newly viewed notebook.
+- Exercise switching notebooks while a reply is in flight and verify the destination on return.
+- Continue a bound conversation from a generated answer while the tablet save remains unconfirmed. Preserve the exact reply, its separate delivery state, and the priority of an explicit user correction.
+- On a new Submit during generation, preserve both requests in order and discard any superseded response. The installed input owner must supply a genuine submission before this path can run.
+
+## Capabilities
+
+### Modified Capabilities
+
+- `reader-cancellation-integration`: distinguish leaving a page from canceling a bound Reader request.
+
+## Impact
+
+Buddy’s installed Reader and its conversation history. The SDK still needs a compatible way to open the original conversation page and direct updates to it on the physical tablet.
