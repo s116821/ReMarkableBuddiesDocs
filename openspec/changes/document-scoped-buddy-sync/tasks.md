@@ -352,6 +352,8 @@ Checks passed 1,302 library tests and ten mandatory composed groups covering
 The remaining fixture task includes unfinished active-parse/kernel-resource
 evidence; installed source authority and live model behavior remain separate.
 
+- [ ] Verify selected stock web research through the installed stock receiver fixture with the exact saved source and selected binding, including Disabled, handwritten no-internet and policy change during lookup. Retain separate physical and live-model acceptance.
+
 ## Ordinary Reader follow-up source inheritance
 
 - [x] Independently review the [ordinary follow-up contract](ordinary-reader-source-followups.md) and dispatch delta before implementation.

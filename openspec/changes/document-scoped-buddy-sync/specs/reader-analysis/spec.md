@@ -138,6 +138,42 @@ invalid references or changed joined state SHALL refuse publication.
   current-preference authorization or provider work, and SHALL create no second
   Generated record or native effect.
 
+### Requirement: Selected stock notebook Reader honors saved web research policy
+
+The selected stock notebook Reader SHALL apply the effective saved research
+policy to the current handwritten request's validated internet intent after
+opening the bound conversation and committing the stock interpretation. Required
+with no restriction SHALL use one existing guarded web lookup followed by one
+answer request. The final answer SHALL retain the exact selected turn, bounded
+conversation history, admitted memory, captured source image, personalization
+and validated citations. The captured page is the source for this route.
+
+#### Scenario: Required lookup on a shared notebook
+
+- **WHEN** the selected stock Reader has confirmed the adjacent conversation
+  and its current handwritten question admits research under Required policy
+- **THEN** it SHALL research the original captured question and send the
+  resulting bounded evidence and exact stored source image to the final answer.
+  It SHALL use the existing selected request guards at both handoffs and publish
+  the reply through the same bound conversation and output path.
+
+#### Scenario: Disabled, handwritten no-internet or unclear intent
+
+- **WHEN** research is Disabled or the current handwritten request explicitly
+  forbids internet use
+- **THEN** recognition and the existing answer route SHALL require no web lookup
+  or search credential resolution.
+- **AND** under Required policy, unclear intent SHALL produce the existing
+  clarification failure instead of authorizing a lookup.
+
+#### Scenario: Lookup unavailable or admission changes
+
+- **WHEN** an admitted required lookup fails while the selected request remains current
+- **THEN** Buddy SHALL retain the verified request and use the existing
+  sanitized failure reply on its still-owned page.
+- **AND** a changed selected request, policy, memory admission or owning session
+  SHALL prevent further provider handoff and stale answer publication.
+
 ## MODIFIED Requirements
 
 ### Requirement: Selected request and draft publication
