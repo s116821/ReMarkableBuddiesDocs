@@ -34,6 +34,13 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **WHEN** Reader saved an answer for A while B was open and the user types a follow-up in A's bound conversation
 - **THEN** Reader includes that answer once in A's history within the usual context limits. B's requests cannot use it. Reading the answer for context preserves its pending page-delivery state.
 
+#### Scenario: The original page saves after the user switches notebooks
+
+- **WHEN** the stock 3.29 writer has finished typing the reply into A's bound conversation page and the stock app saves that page after the user opens B
+- **THEN** Reader SHALL record delivery once only after read-only verification of the exact saved reply on A's original page and exchange, preserving earlier content
+- **AND** verification sends no further keys, changes no focus, and starts no model request
+- **AND** an incomplete, conflicting, or unverifiable save leaves delivery unconfirmed.
+
 #### Scenario: Return after the reply has finished
 
 - **WHEN** the user returns to A after Reader saved its reply while B was open, and the adapter verifies the current visit and unchanged destination
