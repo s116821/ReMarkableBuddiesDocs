@@ -12,6 +12,7 @@
 - [ ] Add actual simulator/localhost/executable regression and negative fault/race/budget/old-reader controls for the combined source.
 - [ ] Pass affected formatting/lint/tests and exact paired independent review/CI with original failures retained.
 - [ ] Complete representative live handwriting/highlight/circle and required supported-device About/gestures/Submit evidence before whole-feature acceptance.
+- [ ] Verify the selected stock current-page draft through the shared hold, exact retained source and adjacent conversation. Keep physical readback and the remaining selected Writer scopes open until exercised.
 - [ ] Finish remaining native and selected Writer routes without narrowing pre-1.0 obligations.
 - [ ] Sync actually completed canonical specs and archive only after all corresponding acceptance in the same paired delivery.
 - [ ] Implement selected format6 ordinary target archives and generation-local plan-bound restore provenance while preserving format4 encoding/admission and exact global-receipt compatibility.
