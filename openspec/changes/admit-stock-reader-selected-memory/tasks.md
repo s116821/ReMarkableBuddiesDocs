@@ -6,7 +6,8 @@
 
 ## 2. Verify and deliver
 
-- [ ] Run the mocked-provider selected receiving fixture with memory enabled and disabled. Check the supplied stock-opening receipt, distinct stock capture evidence, facts only in the answer request, and an exact same-conversation retained result.
+- [x] Run the mocked-provider selected receiving fixture with memory enabled and disabled. Check the supplied stock-opening receipt, distinct stock capture evidence, facts only in the answer request, and an exact same-conversation retained result. [Hosted regression on Buddy `1479e225`](https://github.com/s116821/ReMarkableBuddies/actions/runs/48937597853/job/150514632130).
 - [ ] Verify the installed selected stock entry from an actual opening through a first visible answer and exact save. Verify a previously bound selected page retains the new answer without claiming or replaying page output.
-- [ ] Verify the applicable stale or foreign ownership control, and preserve existing SDK and local behavior. Record exact code and Docs revisions and modeled evidence.
+- [x] Verify stale selected memory refuses answer publication and a foreign memory binding refuses provider dispatch in that same hosted fixture.
+- [ ] Verify the installed SDK and ordinary local routes preserve their existing behavior.
 - [ ] Sync and archive after the implementation matches this contract and evidence is reviewed.
