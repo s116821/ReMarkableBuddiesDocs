@@ -206,8 +206,17 @@ unconfirmed in the next request's history.
 On the supported RM2 3.29 stock notebook path, use the saved selected source
 and its available handwriting under the [page-first opening contract](../open-conversation-before-model/specs/reader-answer-pages/spec.md).
 A confirmed existing binding to the right can be reused. The guarded stock
-append applies where the source is the last page of a Blank notebook,
-including a one-page notebook. Reserve the selected operation before the
+append applies where the source is the last page of a supported portrait
+notebook, including a one-page notebook. Ordinary and shared stock Reader
+keep the existing Blank capture. For an explicitly assigned registered
+stock template, capture the saved ink and compose it with that page's
+verified paper after opening the adjacent conversation and before contacting
+the model. Other pages' paper is not needed. Unsupported or unreadable paper
+must not produce an ink-only substitute. If the newly opened page is still
+owned and empty, use the existing short failure reply without recording a
+question or image. Keep the stock-assigned template on
+the empty successor and apply the existing page and scene ownership checks.
+Reserve the selected operation before the
 first swipe and persist its dispatch claim. A successful stock append preserves
 the original page order. Confirm that the intended different stock-assigned
 successor immediately to the right is selected before binding it. The runtime
