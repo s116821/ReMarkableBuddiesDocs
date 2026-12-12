@@ -2,7 +2,9 @@
 
 ## Purpose
 Compose deliberate supplied-text Writer stages with the existing exporter under fresh intent, exact selection and truthful uncertainty boundaries.
+
 ## Requirements
+
 ### Requirement: Deliberate Writer stages compose with the existing exporter
 The component SHALL expose explicit bounded generate-and-export,
 refine-and-export, selected-draft export and known-ID reconciliation through the
@@ -95,6 +97,7 @@ model stages before cost. Model cost SHALL remain separate from no-send claims.
 - **WHEN** a write future was polled before cancellation, response loss or failure
 - **THEN** the effect remains bound to its admitted frozen body and is verified/reconciled through the known destination identity without automatic resend or a false no-effect claim.
 
+
 #### Scenario: Archived proposal and own admission revisions
 - **WHEN** a fresh notebook proposal reaches export admission or an intervening archive/plan/draft/root revision changes
 - **THEN** exact returned post-admission references allow the unchanged operation and reject changed lineage without self-invalidation or refreshing heads to bless it.
@@ -135,7 +138,7 @@ A deliberate stock current-page save in shared mode SHALL retain the exact bound
 
 #### Scenario: A competing revision interrupts a save
 
-- **WHEN** a competing selection supersedes the admitted save before dispatch, or the original request lacks an exact acknowledgement
+- **WHEN** a competing selection supersedes the admitted save before dispatch, or the original request lacks an exact Worker acknowledgment
 - **THEN** Buddy sends nothing for that stale request and preserves the selected winner.
 - **AND** once Buddy records that the original attempt was unsent, a fresh explicit save can proceed under a new winning admission.
 

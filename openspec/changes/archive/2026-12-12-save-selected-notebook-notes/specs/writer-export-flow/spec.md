@@ -12,7 +12,7 @@ A deliberate stock current-page save in shared mode SHALL retain the exact bound
 
 #### Scenario: A competing revision interrupts a save
 
-- **WHEN** a competing selection supersedes the admitted save before dispatch, or the original request lacks an exact acknowledgement
+- **WHEN** a competing selection supersedes the admitted save before dispatch, or the original request lacks an exact Worker acknowledgment
 - **THEN** Buddy sends nothing for that stale request and preserves the selected winner.
 - **AND** once Buddy records that the original attempt was unsent, a fresh explicit save can proceed under a new winning admission.
 
