@@ -91,6 +91,10 @@ notebook support, live-model fidelity, or completion of the wider Reader roadmap
 Its implementation, verification and eventual completed-scope specification sync
 remain part of the existing linked delivery, not a planning-only merge.
 
+The selected stock notebook entry uses its verified handwritten intent and
+the saved research policy once the adjacent conversation is bound. Its saved
+source image and selected conversation supply the request context.
+
 ## Ordinary Reader follow-up source inheritance
 
 Connect the existing ordinary Reader follow-up to the named-source Ledger
