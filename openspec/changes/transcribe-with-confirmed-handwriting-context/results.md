@@ -372,8 +372,11 @@ Clippy with library and test targets and strict OpenSpec validation passed.
 Initial compile failures during the type conversion and a shared Windows
 executable link collision were resolved before the final sequential run.
 Older typed refusal and opaque preservation have source-trace evidence.
-An older-binary round trip, independent exact-source review and hosted
-checks remain open. No native UI, provider or efficacy result is credited.
+At this checkpoint, the older-binary round trip, independent exact-source review
+and hosted checks were pending. Later evidence is recorded under
+[Prior-binary compatibility](#prior-binary-compatibility) and in the
+[enrollment checklist](tasks.md#explicit-image-bound-writer-enrollment-after-abstention).
+No native UI, provider or efficacy result is credited.
 
 Buddy f7ecb3b adds exact mixed-context checks through Partial, PartialMath
 and StructuredMath in addition to WholePage and both Reader payload builders.

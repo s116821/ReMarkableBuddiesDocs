@@ -148,5 +148,8 @@ model-qualification prerequisite, implicit selector activation or premature arch
 - [x] Independently accept the exact custody, intent, compatibility and payload boundaries at Docs 6a1504d2.
 - [x] Implement the typed source/API boundary and verify focused local controls, including frozen legacy vectors.
 - [x] Verify typed refusal and exact opaque notebook backup/restore through the prior binary.
-- [ ] Complete independent implementation review and exact-head hosted checks.
+- [x] Complete independent implementation review and exact-head hosted checks.
+  [Independent acceptance](https://github.com/s116821/ReMarkableBuddiesDocs/pull/108#issuecomment-6704901513),
+  [Buddy CI on f7ecb3b](https://github.com/s116821/ReMarkableBuddies/actions/runs/42357465114),
+  and [Docs CI on dfc2932](https://github.com/s116821/ReMarkableBuddiesDocs/actions/runs/42358076954).
 - [ ] Attach and qualify the real native image and explicit user-intent owner separately.
