@@ -44,11 +44,11 @@ revision or diff and binary checksum for each hardware test batch.
   select a fresh test profile, then restart Buddy normally. If the earlier run
   consumed the build's one activation per boot, coordinate a normal tablet reboot
   and verify readiness after startup. Keep the configured provider, credentials,
-  and the user's notebooks. For the one-page Reader test,
-  use a disposable copy of the handwritten input. Before cueing a finger press,
-  verify that the installed service is listening, the copy has exactly one page,
-  and it has no prior requests, page bindings or pending insertions that can
-  affect this run. Resolve a failed setup check before involving the tester.
+  and the user's notebooks. Use a disposable test copy. Before cueing a finger
+  press, verify that the installed service is listening, the copy has the
+  expected pages and ink for the case below, and it has no prior requests, page
+  bindings or pending insertions that can affect this run. Resolve a failed
+  setup check before involving the tester.
   Continuation, upgrade and recovery tests keep the specific history they exercise.
 - Check free space on both the installation and notebook filesystems. Measure the
   notebook filesystem again after staging. The tablet can refuse to add a page
@@ -71,17 +71,30 @@ selects the topic; surrounding page content and model general knowledge are vali
 supporting context. Do not impose a source-only restriction. Paper-specific values
 must still match the paper rather than be invented or replaced from memory. Preserve its
 original bytes and page order; compare hashes and inspect native annotations.
-For an installation with automatic answer-page creation, start with one disposable
-notebook page. An existing example with handwriting works. For example, circle a
-calculation and write “What is the answer to this?” next to it.
-With the page open, hold one finger in the configured corner (lower-right by
-default) for three seconds and release. Verify that Buddy captures the source and
-visibly opens the new adjacent conversation page **before the first model request**.
-Use the observed page transition and the request-start event from the same run
-to establish their order. Confirm that the answer appears on that page and the
-original ink is intact. A blank successor supplies different
-starting data and skips automatic insertion. Test the standalone archive separately
-when that distribution is the subject of the task. [Installation modes](https://github.com/s116821/ReMarkableBuddies/blob/main/README.md#using-reader-on-the-tablet)
+
+For [automatic answer-page creation](../../../openspec/specs/reader-answer-pages/spec.md#requirement-successor-navigation-and-identity-heuristic),
+start with insertion in the middle of a two-page notebook.
+
+1. Prepare a source page with saved handwriting and a question, followed by an
+   ordinary non-conversation page with distinct saved ink. Open the source and
+   record both original pages, their order and their ink.
+2. Hold one finger in the lower-right corner for three seconds and release once.
+   Verify that Buddy captures the source and visibly selects the new adjacent
+   Buddy page **before the first provider request**. Compare the page transition
+   and the request-start event from the same run. Confirm the answer is visible
+   on that same page.
+3. Check the notebook order is `[source, new Buddy page, original neighbor]`
+   and both original pages and their saved ink are intact. Return to the source
+   and submit again. Verify that Buddy selects the same conversation page before
+   the first provider request, keeps the first turn visible and leaves the
+   notebook at three pages.
+
+Test last-page append separately from a disposable one-page notebook with saved
+handwriting. Use the same hold and verify `[source, new Buddy page]`, intact
+source ink, selection before the first provider request and the answer visible
+on the Buddy page.
+Test the standalone archive with its prepared blank successor when that
+distribution is in scope. [Installation modes](https://github.com/s116821/ReMarkableBuddies/blob/main/README.md#using-reader-on-the-tablet)
 
 Ask a follow-up and confirm it appears in the same conversation with the first
 turn intact. Check the visible question transcription and answer.
@@ -99,8 +112,8 @@ Retain the failing handwriting when diagnosing a miss. Record whether Buddy saw
 the actual gesture, received a provider response, saved the page, and displayed
 the answer. If a finger press produced no request, record the failed trigger.
 
-Check a short tap versus a held trigger, an occupied successor page, and navigation
-back to the source. Inspect UI state between dependent actions: selecting an eraser
+Check a short tap versus a held trigger and navigation back to the source.
+Inspect UI state between dependent actions: selecting an eraser
 and opening its menu can require separate taps. Confirm old ink is gone before
 drawing another fixture. Keep printed content separate from editable test ink.
 
