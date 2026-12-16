@@ -14,7 +14,7 @@
 - [x] Verify bounded saved-scene rendering with flat black ink, a proven empty page, extended paper and refusal of unrendered content or unknown paper.
 - [x] Render a published RM2 page containing all nine stock drawing tools through the saved-notebook path. Check coloured and overlapping ink, full stroke extent, and refusal of unsupported layouts and edits.
 - [x] Verify that OCR images exclude pinned template artwork, including a printed heading on a page with ink. Cover blank paper-only pages, contrast for white strokes, and refusal on variant or extent mismatch.
-- [ ] Verify an installed-source notebook requiring multiple bounded OCR requests, including a native-order gap, a blank original and failure of a later batch before Writer generation.
+- [x] Verify two OCR batches through the installed Writer’s saved-notebook path in [hosted CI](https://github.com/s116821/ReMarkableBuddies/actions/runs/49834169767/job/153550135486). The [fixture](https://github.com/s116821/ReMarkableBuddies/blob/a45f0a0d/src/workflow/orchestrator/stock_reader/writer/notebook/tests.rs) skips Buddy page 2, preserves blank page 3 and stops before drafting or exporting if page 6 is unreadable.
 - [ ] Qualify a complete ordered notebook source from the ordinary tablet service, then verify notebook generation and guarded draft placement.
 - [ ] Verify continuation intent routing through its existing submission path and blank start separately on RM2.
 - [ ] Record hosted and tablet evidence, sync the spec and archive this change.
