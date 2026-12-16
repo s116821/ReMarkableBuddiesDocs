@@ -77,6 +77,20 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 - **WHEN** a user explicitly corrects the prior answer in the follow-up or there is a verified correction in its bound history
 - **THEN** the Reader prompt gives the correction priority without rewriting or duplicating the earlier reply.
 
+### Requirement: A saved draft survives a fresh visit to its bound conversation
+
+After restart, Buddy SHALL recognize the current unsent top edit on a locally bound page when the verified conversation and its earlier contents still match. Reading the draft SHALL leave the page and ledger unchanged. Only an explicit Submit for the current edit may commit that text.
+
+#### Scenario: The tablet saves an answer and the next draft together
+
+- **WHEN** the user reopens the conversation after Buddy restarts and continues typing above the saved answer
+- **THEN** Buddy recognizes the whole draft, excluding the answer and prior exchanges, and waits for Submit.
+
+#### Scenario: The editor did not confirm clearing
+
+- **WHEN** Buddy restarts after committing a submitted question and the same text remains visible
+- **THEN** the prior draft boundary cannot authorize a second submission, clear or model request.
+
 ### Requirement: A later Reader Submit supersedes an unfinished generation in the same conversation
 
 When the installed input owner accepts a new user submission for the same bound conversation during generation, Reader SHALL preserve both exact user turns in their original order and prevent the earlier request from publishing a superseded answer. Reader SHALL use the provider's verified in-flight interruption when supported. Otherwise Reader SHALL cancel and join the owned request before starting one replacement model request with both user messages. The replacement SHALL answer the newly submitted turn. Raw input, unrelated navigation and duplicate submissions SHALL create no turn. An unfinished question SHALL add no inferred assistant turn.

@@ -20,6 +20,12 @@ The current foreground writer requires a live request lease, which the service r
 
 [Buddy #380](https://github.com/s116821/ReMarkableBuddies/pull/380) stores a verified digest of the question scene with the deferred reply and pins the original question and binding revisions. Use that digest to compare the persisted scene on return. The installed [page observation](https://github.com/s116821/ReMarkableOpenSDK/blob/v0.2.0/src/native_adapter.rs#L130-L147) supplies a page ID and order. The [current renderer](https://github.com/s116821/ReMarkableBuddies/blob/07e00394d1464d6d5705bf1eb31970d21568f810/src/workflow/resident_output/development.rs#L1350-L1398) selects body mode and types under the original request's guard. Before sending keyboard input on a fresh visit, verify the current editor contents, including any unsaved edits, and the insertion point after the saved question. A supported page-addressed append can deliver the exact reply once to the original exchange while another notebook is open if it preserves independent edits and confirms the result. Leave the reply pending when the writer cannot verify its preconditions.
 
+### Recovering a draft after a restart
+
+One save can contain both the answer and the next draft. Keep the actual file digest as delivery evidence. For each verified local conversation page, cache only the character count and a fingerprint of the conversation without the draft. Include the store generation, owner, page binding and conversation revision in that fingerprint. Replace the entry on the next verified presentation. Keep it out of sync and backups.
+
+On a fresh visit, the count locates a possible edit directly below the heading. Accept it only if removing that span in memory reproduces the fingerprint, including layout, formatting, earlier turns and ink. A missing or stale entry leaves the page alone. A successful Submit changes the conversation revision before clearing, so a lost acknowledgement cannot make the same draft eligible after restart. The current editor still owns Submit and the conditional clear.
+
 ## Verification
 
 Start a question in A and open B while the model is working. Verify B stays visible and unchanged, then return to A and read the answer once in the original exchange. Check that reopening A used the saved reply. A writer that supports updates by page ID can also demonstrate delivery while B is still open.
