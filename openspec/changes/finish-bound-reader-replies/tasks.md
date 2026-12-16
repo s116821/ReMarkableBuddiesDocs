@@ -10,6 +10,7 @@
 ## 2. Continue a bound Reader conversation
 
 - [x] Recover an unsent draft on a fresh visit after Store reopen. Check exact submission, preservation of the previous answer and refusal to repeat a retained turn after a lost clear. [Buddy #548](https://github.com/s116821/ReMarkableBuddies/pull/548) · [Hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/49916889265/job/153845031924)
+- [ ] Verify the first edit saved together with a new title, Writer result or terminal notice using the existing application scenarios. Check the original file digest, unchanged prior text and absence of answer completion.
 - [ ] On the tablet, restart Buddy with unsent text above a saved answer. Check that only explicit Submit sends the text and that the preceding answer stays visible.
 
 - [x] Exercise the ordinary typed receiver with a complete prior answer before a tablet save, an explicit correction, and an earlier accepted question with no answer. Verify exactly one prior answer when eligible and an unchanged delivery outcome. [Linux application and installed-workflow checks](https://github.com/s116821/ReMarkableBuddies/pull/409). These cover prompt construction and stale result refusal after a modeled Submit. Live provider behavior and the installed input handoff remain open.

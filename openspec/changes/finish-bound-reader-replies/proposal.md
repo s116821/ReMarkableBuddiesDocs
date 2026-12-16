@@ -9,6 +9,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 - Exercise switching notebooks while a reply is in flight and verify the destination on return.
 - Continue a bound conversation from a generated answer while the tablet save remains unconfirmed. Preserve the exact reply, its separate delivery state, and the priority of an explicit user correction.
 - Recognize an unsent follow-up when the user reopens the same conversation after a restart, even if the tablet saved it alongside the previous answer.
+- Let users start typing as soon as Buddy finishes a new conversation title, Writer draft or notice, even when the editor saves both changes together.
 - On a new Submit during generation, preserve both requests in order and discard any superseded response. The installed input owner must supply a genuine submission before this path can run.
 
 ## Capabilities
