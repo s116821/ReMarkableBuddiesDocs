@@ -73,7 +73,7 @@ for key in ('BUDDY_CRASH_FIXTURE', 'BUDDY_LOCK_FIXTURE', 'BUDDY_SELECTED_READER_
     environment.pop(key, None)
 
 def run(binary, test, key, root):
-    subprocess.run([binary, '--exact', test], check=True, timeout=30,
+    subprocess.run([binary, '--include-ignored', '--exact', test], check=True, timeout=30,
                    env={**environment, key: str(root)})
 
 def version(root):
@@ -107,6 +107,8 @@ PY
 git worktree remove "$READER_PROOF/old"
 ```
 
+The exact filter runs one named helper. Including ignored tests keeps the
+command working across revisions where the fixture moved out of ordinary CI.
 The old refusal fixture asserts `Store::open` returns an error. The preceding
 ordinary-open positive control, supported generation header, absence of a live
 Store owner during refusal, and subsequent current-reader reopen qualify that
