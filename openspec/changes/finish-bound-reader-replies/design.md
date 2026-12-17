@@ -26,6 +26,12 @@ One save can contain both the answer and the next draft. Keep the actual file di
 
 On a fresh visit, the count locates a possible edit directly below the heading. Accept it only if removing that span in memory reproduces the fingerprint, including layout, formatting, earlier turns and ink. A missing or stale entry leaves the page alone. A successful Submit changes the conversation revision before clearing, so a lost acknowledgement cannot make the same draft eligible after restart. The current editor still owns Submit and the conditional clear.
 
+## Immediate typing after a presentation
+
+Once Buddy releases the last key for a new title or Writer result, use the same read-only save watcher as a finished answer. Carry the exact conversation revision that created the title or authorized the Writer result. A later save may establish an editable starting point only while that revision and page binding still match. A title, draft or notice cannot settle a Reader answer.
+
+For a terminal typed notice, compare the original target's saved content independently of keyboard activity. Keep foreground checks on the intermediate question because Buddy still has keys to send. In both paths, exclude only a separable top edit from the comparison and retain the real file digest.
+
 ## Verification
 
 Start a question in A and open B while the model is working. Verify B stays visible and unchanged, then return to A and read the answer once in the original exchange. Check that reopening A used the saved reply. A writer that supports updates by page ID can also demonstrate delivery while B is still open.

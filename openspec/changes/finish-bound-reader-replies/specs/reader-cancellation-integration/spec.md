@@ -91,6 +91,12 @@ After restart, Buddy SHALL recognize the current unsent top edit on a locally bo
 - **WHEN** Buddy restarts after committing a submitted question and the same text remains visible
 - **THEN** the prior draft boundary cannot authorize a second submission, clear or model request.
 
+#### Scenario: Typing begins before the first save
+
+- **WHEN** the editor saves a completed blank conversation title, Writer result or terminal notice together with the user's first top edit
+- **THEN** Buddy SHALL recognize only the user's edit as the unsent draft while preserving the verified display, earlier history and original page identity.
+- **AND** readback SHALL NOT issue more keys, confirm a Reader answer, replace a newer conversation revision or submit the draft.
+
 ### Requirement: A later Reader Submit supersedes an unfinished generation in the same conversation
 
 When the installed input owner accepts a new user submission for the same bound conversation during generation, Reader SHALL preserve both exact user turns in their original order and prevent the earlier request from publishing a superseded answer. Reader SHALL use the provider's verified in-flight interruption when supported. Otherwise Reader SHALL cancel and join the owned request before starting one replacement model request with both user messages. The replacement SHALL answer the newly submitted turn. Raw input, unrelated navigation and duplicate submissions SHALL create no turn. An unfinished question SHALL add no inferred assistant turn.
