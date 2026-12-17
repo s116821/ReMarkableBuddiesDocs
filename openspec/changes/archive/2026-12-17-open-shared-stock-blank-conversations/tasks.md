@@ -7,5 +7,5 @@
 
 ## 2. Verification and delivery
 
-- [ ] 2.1 Exercise the shared placement and no-turn behavior in existing coverage and review the installation boundary.
-- [ ] 2.2 Verify the paired changes, reconcile the canonical requirement and archive the completed change.
+- [x] 2.1 Exercise the shared placement and no-turn behavior in existing coverage and review the installation boundary.
+- [x] 2.2 Verify the paired changes, reconcile the canonical requirement and archive the completed change.
