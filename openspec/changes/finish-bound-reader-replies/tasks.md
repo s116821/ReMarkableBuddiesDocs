@@ -9,6 +9,7 @@
 
 ## 2. Continue a bound Reader conversation
 
+- [ ] Connect a native Submit after a verified clear to the existing on-page writer. Preserve the submitted visit and use the saved reply as the boundary for the next draft. [Buddy #568](https://github.com/s116821/ReMarkableBuddies/pull/568)
 - [x] Verify a modeled native Reader answer saved together with the next top edit. Reopen the store and recover only the draft. Reject a changed answer, preserve the saved file digest and leave Submit to the editor. [Buddy #564](https://github.com/s116821/ReMarkableBuddies/pull/564)
 - [x] Exercise the native submission receiver after reopening. Reject a changed edit, retain the exact turn before clearing, refuse a replay and supply the earlier exchange to the modeled Reader. [Buddy #565](https://github.com/s116821/ReMarkableBuddies/pull/565) · [Release the original store before restart](https://github.com/s116821/ReMarkableBuddies/pull/566) · [Hosted restart and submission checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50117453752/job/154530496482)
 - [x] Recover an unsent draft on a fresh visit after Store reopen. Check exact submission, preservation of the previous answer and refusal to repeat a retained turn after a lost clear. [Buddy #548](https://github.com/s116821/ReMarkableBuddies/pull/548) · [Hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/49916889265/job/153845031924)

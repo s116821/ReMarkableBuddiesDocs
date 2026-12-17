@@ -32,6 +32,8 @@ One save can contain both the answer and the next draft. Keep the actual file di
 
 On a fresh visit, the count locates a possible edit directly below the heading. Accept it only if removing that span in memory reproduces the fingerprint, including layout, formatting, earlier turns and ink. A missing or stale entry leaves the page alone. A successful Submit changes the conversation revision before clearing, so a lost acknowledgement cannot make the same draft eligible after restart. The native editor supplies a deliberate Submit and clears only the same revision and draft after the user turn is durable. The receiver checks that the original conversation, layout and ink remain intact before requesting an answer. A confirmed Reader reply supplies the next comparison point only when it matches the latest completed turn on that visit. Losing that comparison point never repeats delivery.
 
+After explicit Submit and a verified clear, Buddy writes the new exchange immediately below the heading on that same page. The editor supplies the conditional clear. Buddy supplies the keyboard, the original input guard and the saved-page readback. Use the captured editor process to check each write and keep the full native session and page identity in the receipt. No insertion or navigation is needed for this reply.
+
 ## Immediate typing after a presentation
 
 Once Buddy releases the last key for a new title or Writer result, use the same read-only save watcher as a finished answer. Carry the exact conversation revision that created the title or authorized the Writer result. A later save may establish an editable starting point only while that revision and page binding still match. A title, draft or notice cannot settle a Reader answer.
