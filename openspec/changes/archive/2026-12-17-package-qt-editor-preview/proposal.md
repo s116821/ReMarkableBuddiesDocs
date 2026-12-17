@@ -1,7 +1,7 @@
 ## Why
 
 On RM2 3.29.2.1 a question in the middle of a notebook needs a conversation
-page of its own. Swiping to an ordinary neighbor would displace its content.
+page of its own. Writing on the existing neighbor would mix the answer with other notes.
 The earlier installed package targets a different editor and sync process.
 
 ## What Changes

@@ -10,8 +10,8 @@ without them.
 
 #### Scenario: A question precedes another ordinary page
 
-- **WHEN** Reader is activated on the source page with an unbound page immediately to its right
-- **THEN** insert and select one new conversation page between the originals before calling the model
+- **WHEN** no current or adjacent conversation resolves and Reader confirms an ordinary page immediately to the right of the original source
+- **THEN** recheck the source, session and page order, insert one conversation page between the originals and verify it is selected before calling the model
 - **AND** keep the original page identities, order and content intact
 
 #### Scenario: A component belongs to another build
