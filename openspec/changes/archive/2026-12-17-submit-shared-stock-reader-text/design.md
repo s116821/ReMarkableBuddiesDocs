@@ -11,6 +11,6 @@ Shared notebooks use one selected document history. A local-only submission can 
 
 ## Risks
 
-A selection can change while the editor clears input. Refuse a stale handoff without appending the question a second time or sending it to another conversation.
+A selection can change while the editor clears input. Refuse a stale handoff without appending the question a second time or sending it to another conversation. Keep the pending submission through a stale observation so the same editor can finish on the matching clear event.
 
 This step produces a conversation data view. It does not send a provider request, recapture the left page, render a reply or change how the editor detects Submit.
