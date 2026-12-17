@@ -10,6 +10,11 @@ Buddy SHALL use the committed typed question and its own selected conversation f
 - **THEN** the provider receives that question once with the prior exchange
 - **AND** Buddy retains the reply “8” in the same conversation and presents the new question and answer above the previous exchange without repeating its subject heading
 
+#### Scenario: Recent text no longer includes the original question
+
+- **WHEN** the initial handwritten question has left the recent text history and its source is still bound to the selected conversation
+- **THEN** Buddy can send the original page with the recent turns without expanding that history or capturing the conversation page
+
 #### Scenario: Selection changes
 
 - **WHEN** the selected document, committed request or conversation binding has changed before handoff
