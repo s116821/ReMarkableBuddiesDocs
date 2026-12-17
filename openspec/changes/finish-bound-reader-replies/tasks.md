@@ -9,6 +9,7 @@
 
 ## 2. Continue a bound Reader conversation
 
+- [ ] Verify a native Reader answer saved together with the next top edit. Reopen the store and recover only the draft. Reject a changed answer, preserve the saved file digest and leave Submit to the editor. [Buddy #564](https://github.com/s116821/ReMarkableBuddies/pull/564)
 - [x] Recover an unsent draft on a fresh visit after Store reopen. Check exact submission, preservation of the previous answer and refusal to repeat a retained turn after a lost clear. [Buddy #548](https://github.com/s116821/ReMarkableBuddies/pull/548) · [Hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/49916889265/job/153845031924)
 - [x] In the existing application scenarios, verify the first edit saved with a new title, Writer result or terminal notice. The readback kept the actual file digest and earlier text, rejected a changed notice and issued no answer receipt. [Buddy #549](https://github.com/s116821/ReMarkableBuddies/pull/549) · [Fixture correction](https://github.com/s116821/ReMarkableBuddies/pull/550) · [Hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/49933126432/job/153901698057)
 - [ ] On the tablet, restart Buddy with unsent text above a saved answer. Check that only explicit Submit sends the text and that the preceding answer stays visible.

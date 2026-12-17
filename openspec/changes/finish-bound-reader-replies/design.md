@@ -22,6 +22,12 @@ The current foreground writer requires a live request lease, which the service r
 
 ### Recovering a draft after a restart
 
+The installed Reader requires quiet input through the last answer key. After
+release, its page observer checks the saved reply against the original editor
+session, page and visit. Reader sends no more keys and needs no screenshot.
+Like the stock Reader, it excludes only a possible edit below the heading
+from the comparison and records the boundary after the answer commits.
+
 One save can contain both the answer and the next draft. Keep the actual file digest as delivery evidence. For each verified local conversation page, cache only the character count and a fingerprint of the conversation without the draft. Include the store generation, owner, page binding and conversation revision in that fingerprint. Replace the entry on the next verified presentation. Keep it out of sync and backups.
 
 On a fresh visit, the count locates a possible edit directly below the heading. Accept it only if removing that span in memory reproduces the fingerprint, including layout, formatting, earlier turns and ink. A missing or stale entry leaves the page alone. A successful Submit changes the conversation revision before clearing, so a lost acknowledgement cannot make the same draft eligible after restart. The current editor still owns Submit and the conditional clear.
