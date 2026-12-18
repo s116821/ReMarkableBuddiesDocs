@@ -1,9 +1,10 @@
-## Remaining native work
+## Installed conversation history
 
-- [ ] Define and implement the actual native owned-range/presentation capability and conditional adapter without weakening delivered controller eligibility.
-- [ ] Integrate actual semantic history input and native range effects while preserving drafts, focus, header/status, older exchanges and unrelated user edits.
-- [ ] Implement durable native settlement and read-only reconciliation for interruption/unknown outcomes without automatic replay or compensation.
-- [ ] Qualify real-device ownership/latency, newline/persistence, cancellation/edit races, departure/revisit, replacement/restore and restart behavior; retain external-export and source invariance.
-- [ ] Complete independent source/native evidence review and current required checks, then synchronize/archive this remaining scope in its own coordinated implementation delivery.
+- [x] Extend the [SDK's selected editor](https://github.com/s116821/ReMarkableOpenSDK/pull/93) with conditional removal and insertion. [Hosted interoperability and Qt checks](https://github.com/s116821/ReMarkableOpenSDK/actions/runs/50227044622).
+- [x] Forward quiet four-finger Undo and two-finger Redo to the existing history controller in the ordinary installed app. Preserve all other gesture routes.
+- [x] Bind the exchange to a fresh local reply and verify the exact page, visit, ledger revisions, live text and saved result. Retire the grant on uncertainty.
+- [ ] Verify that the journal can settle an interrupted edit from a later save without replaying it, including a restart before readback.
+- [ ] Verify first and repeated actions on the physical tablet, including timing, paragraph breaks, drafts, older ink, cancellation, leaving the page and restoring a backup. Confirm source records and external notes stay unchanged.
+- [ ] Review the device evidence and required checks before synchronizing and archiving this change.
 
-All tasks above remain unfinished. The completed host controller/simulator is recorded only in [its finite archive](../archive/2026-11-06-own-host-exchange-history/verification.md); its old receipts are not native evidence.
+[Host controller evidence](../archive/2026-11-06-own-host-exchange-history/verification.md) covers the modeled backend only.

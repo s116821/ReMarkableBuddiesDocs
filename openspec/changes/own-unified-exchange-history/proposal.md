@@ -1,6 +1,6 @@
 ## Why
 
-The host ownership controller and maintained modeled fixture are completed separately in [the host archive](../archive/2026-11-06-own-host-exchange-history/verification.md). The application still lacks an actual native exact-range effect adapter and durable settlement after uncertain or interrupted native mutations.
+The [host controller](../archive/2026-11-06-own-host-exchange-history/verification.md) can authorize the newest complete exchange. The installed editor also needs a way to remove or restore just that exchange and account for an interrupted save.
 
 ## What Changes
 
