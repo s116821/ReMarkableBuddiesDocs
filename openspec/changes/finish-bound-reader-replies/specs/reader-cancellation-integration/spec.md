@@ -91,6 +91,12 @@ After restart, Buddy SHALL recognize the current unsent top edit on a locally bo
 - **WHEN** Buddy restarts after committing a submitted question and the same text remains visible
 - **THEN** the prior draft boundary cannot authorize a second submission, clear or model request.
 
+#### Scenario: A new question follows an interrupted clear
+
+- **WHEN** Buddy verifies the same bound transcript in a fresh editor session after restart and the user explicitly submits different text there
+- **THEN** Buddy SHALL accept the new question once and retain the earlier question in history without clearing or sending it again.
+- **AND** only the outstanding clear for that exact retained question may be superseded. A page visit, file save or new draft ID alone SHALL NOT release an editor operation.
+
 #### Scenario: Typing begins before the first save
 
 - **WHEN** the editor saves a completed blank conversation title, Writer result or terminal notice together with the user's first top edit
