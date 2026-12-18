@@ -9,6 +9,9 @@
 
 ## 2. Continue a bound Reader conversation
 
+- [ ] Arm the existing opt-in editor after the ordinary local Blank Start title save. Extend the application scenario to verify an empty ledger before Submit, exact recovery of a top edit saved with the title or reopened after restart, refusal of a changed title or binding, and one first question on explicit Submit.
+- [ ] On the tablet, open a new conversation with the three-contact Blank Start and verify that opening and saving send no question. With the editor shortcut enabled, verify that the first typed draft survives reopening and that explicit Submit answers exactly once on the same page.
+
 - [x] Route an accepted native follow-up through the on-page writer after a verified clear. Preserve the submitted visit and use the saved reply as the boundary for the next draft. [Buddy #568](https://github.com/s116821/ReMarkableBuddies/pull/568) · [Combined build and integration](https://github.com/s116821/ReMarkableBuddies/actions/runs/50146678129)
 - [x] Connect the selected editor to the idle local Reader handler in the preview. Retain the committed draft before asking the editor to clear it. A page save alone never sends a message. [Editor and transport](https://github.com/s116821/ReMarkableOpenSDK/pull/90#issuecomment-7825011884) · [Buddy service](https://github.com/s116821/ReMarkableBuddies/pull/572)
 - [x] Verify a modeled native Reader answer saved together with the next top edit. Reopen the store and recover only the draft. Reject a changed answer, preserve the saved file digest and leave Submit to the editor. [Buddy #564](https://github.com/s116821/ReMarkableBuddies/pull/564)
