@@ -5,5 +5,5 @@
 
 ## 2. Verify the path
 
-- [ ] Cover pending feedback and unchanged answer output in existing pipeline scenarios.
-- [ ] Record the SDK and application revisions and what still needs observation on the tablet.
+- [x] Cover pending feedback and unchanged answer output in existing pipeline scenarios.
+- [x] Record the SDK and application revisions and what still needs observation on the tablet.

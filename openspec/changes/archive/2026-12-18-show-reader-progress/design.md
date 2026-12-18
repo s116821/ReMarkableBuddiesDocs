@@ -18,6 +18,6 @@ This is best-effort feedback. A missing or offscreen header can leave the questi
 
 ## Verification
 
-The [editor change](https://github.com/s116821/ReMarkableOpenSDK/pull/96) exercises a matching and mismatched page, a page change, a subsequent request and a disconnected client. The [Reader change](https://github.com/s116821/ReMarkableBuddies/pull/587) extends the ordinary handwritten question scenario to cover an expired or unavailable display connection.
+The [editor change](https://github.com/s116821/ReMarkableOpenSDK/pull/96) merged at `94f12b2e`. [SDK checks](https://github.com/s116821/ReMarkableOpenSDK/actions/runs/50319804648) covered matching and mismatched pages, navigation, the next request and disconnection. The [Reader change](https://github.com/s116821/ReMarkableBuddies/pull/587) merged into the preview at `5be04443`. The [combined workflow](https://github.com/s116821/ReMarkableBuddies/actions/runs/50322404175) exercises a handwritten turn with progress available or refused and checks the final answer independently.
 
 On the tablet, submit one handwritten question. Check the order of the page turn, interpreted question, temporary status and answer. Reopen the page to confirm that the status was never saved. A short reply may finish before the display refreshes.
