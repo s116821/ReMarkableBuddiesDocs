@@ -62,6 +62,10 @@ Once Buddy releases the last key for a new title or Writer result, use the same 
 
 For a terminal typed notice, compare the original target's saved content independently of keyboard activity. Keep foreground checks on the intermediate question because Buddy still has keys to send. In both paths, exclude only a separable top edit from the comparison and retain the real file digest.
 
+## Continue after a failed typed request
+
+Keep the result of answering separate from the saved text that the editor can use for the next draft. A provider error can leave a verified notice at the top of the original conversation. Reuse that boundary for the opt-in listener on the next idle pass, without waiting for navigation. The error remains a failure and grants no answer or Undo receipt. A missing or changed save, newer question or failed service cannot arm this path.
+
 ## Correcting the question in a saved exchange
 
 Use the same verified presentation as the latest exchange. Derive the editable range from the displayed question after its optional source label. The label, answer and surrounding history stay outside the range. Use the saved turn's own capture and its position when the page was captured. A newer capture of the same notebook page cannot substitute for that image.
