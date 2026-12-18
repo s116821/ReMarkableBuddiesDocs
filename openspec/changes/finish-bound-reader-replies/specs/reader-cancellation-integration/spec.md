@@ -111,3 +111,17 @@ When the installed input owner accepts a new user submission for the same bound 
 
 - **WHEN** the same conversation accepts a second genuine Submit before the first request has produced an answer
 - **THEN** the first worker is canceled and joined, its late result cannot be saved or displayed, and one replacement request receives both committed questions in order with no inferred prior answer.
+
+### Requirement: Identify an explicit correction of a handwritten question
+
+For a completed handwritten exchange, Reader SHALL bind an explicit replacement of the displayed question to its original user turn and capture revisions. It SHALL distinguish that replacement from a new draft. The replacement SHALL NOT authorize clearing the field, relabel another turn, or change the original source.
+
+#### Scenario: The user submits a corrected question
+
+- **WHEN** the user submits changed question text in the verified span of the latest saved handwritten exchange
+- **THEN** the correction refers to that exact interpreted turn and original page image, excluding the source label, answer and surrounding history
+
+#### Scenario: A different action or source is observed
+
+- **WHEN** the user submits an ordinary draft, leaves the question unchanged, or the original turn, page binding or capture no longer matches
+- **THEN** no handwriting example is confirmed from that action

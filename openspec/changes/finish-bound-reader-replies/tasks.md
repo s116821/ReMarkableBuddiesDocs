@@ -23,6 +23,9 @@
 - [x] Exercise the ordinary typed receiver with a complete prior answer before a tablet save, an explicit correction, and an earlier accepted question with no answer. Verify exactly one prior answer when eligible and an unchanged delivery outcome. [Linux application and installed-workflow checks](https://github.com/s116821/ReMarkableBuddies/pull/409). These cover prompt construction and stale result refusal after a modeled Submit. The installed handoff and live provider behavior during generation remain open.
 - [ ] On the tablet, submit a second message from the same page after the first typed question is confirmed on disk and while its answer is generating. Verify that Buddy cancels and joins the first worker, the outer loop starts one replacement with both exact user turns in order, and no superseded answer is published. Verify that a save or duplicate Submit creates no turn and an unrelated edit is preserved.
 
+- [x] Bind the editor's replacement result to the original turn and page image of the latest saved handwritten question. Extend the existing correction scenario to distinguish ordinary drafts and refuse mismatched evidence. This covers the receiver only.
+- [ ] Connect the correction to the agreed Submit shortcut and answer presentation on the tablet. Verify that a corrected question starts one replacement request and preserves the original history.
+
 ## 3. Verify delivery
 
 - [x] After reopening the store, check that A's next typed prompt includes its saved answer exactly once, B's prompt excludes it, and the original delivery state is preserved. [Application change](https://github.com/s116821/ReMarkableBuddies/pull/342) · [Combined application tests](https://github.com/s116821/ReMarkableBuddies/actions/runs/47632909924/job/146029360055)
