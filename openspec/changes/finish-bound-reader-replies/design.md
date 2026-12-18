@@ -32,7 +32,15 @@ One save can contain both the answer and the next draft. Keep the actual file di
 
 On a fresh visit, the count locates a possible edit directly below the heading. Accept it only if removing that span in memory reproduces the fingerprint, including layout, formatting, earlier turns and ink. A missing or stale entry leaves the page alone. A successful Submit changes the conversation revision before clearing, so a lost acknowledgement cannot make the same draft eligible after restart. The native editor supplies a deliberate Submit and clears only the same revision and draft after the user turn is durable. The receiver checks that the original conversation, layout and ink remain intact before requesting an answer. A confirmed Reader reply supplies the next comparison point only when it matches the latest completed turn on that visit. Losing that comparison point never repeats delivery.
 
-After explicit Submit and a verified clear, Buddy writes the new exchange immediately below the heading on that same page. The editor supplies the conditional clear. Buddy supplies the keyboard, the original input guard and the saved-page readback. Use the captured editor process to check each write and keep the full native session and page identity in the receipt. No insertion or navigation is needed for this reply.
+### Submitting a draft in the local preview
+
+The ordinary local Reader preview requires the matching Qt editor plugin and an explicit keyboard trial. After verifying a new answer or follow-up on disk, Buddy keeps that transcript boundary in memory. While idle, Buddy subscribes through an authenticated connection to the focused editor on that page. Restarting the service loses this subscription. Waiting for the user holds no write lease and has no typing deadline. A page save or a change of focus cannot submit a draft.
+
+For an opt-in keyboard trial, `REMARKABLE_BUDDIES_PREVIEW_SUBMIT=return` maps Return or an input method's newline at the end of the draft to Submit. Leaving it unset keeps the stock Return behavior. The permanent shortcut is undecided.
+
+On Submit, Buddy checks the original visit under a fresh input guard and saves the exact text with its draft ID. Only then can the editor clear that same draft. If the clear is uncertain, preserve the saved turn and do not submit it again. Buddy reads the saved page and uses file notifications if the edit has yet to reach disk. It needs the unchanged transcript without the draft before it continues.
+
+Once the editor confirms the clear and the saved page matches the original conversation on the same visit, Buddy attempts to type the new exchange immediately below the heading. Keep the input guard acquired on Submit through the last key. Check the editor process before each write and save the session and page identity with the readback. A page change, conflicting edit or failed save can leave a retained turn without confirmed delivery. This reply requires no insertion or navigation.
 
 ## Immediate typing after a presentation
 
