@@ -34,7 +34,9 @@ On a fresh visit, the count locates a possible edit directly below the heading. 
 
 ### Submitting a draft in the local preview
 
-The ordinary local Reader preview requires the matching Qt editor plugin and an explicit keyboard trial. After verifying a new answer or follow-up on disk, Buddy keeps that transcript boundary in memory. While idle, Buddy subscribes through an authenticated connection to the focused editor on that page. Restarting the service loses this subscription. Waiting for the user holds no write lease and has no typing deadline. A page save or a change of focus cannot submit a draft.
+The ordinary local Reader preview requires the matching Qt editor plugin and an explicit keyboard trial. After verifying a new answer or follow-up on disk, Buddy keeps that transcript boundary in memory. While idle, Buddy subscribes through an authenticated connection to the focused editor on that page. Waiting for the user holds no write lease and has no typing deadline. A page save or a change of focus cannot submit a draft.
+
+At startup and after a saved selection changes, the idle service can recover the boundary for the open conversation. It watches the settings and notebook directories for completed writes and replacements. These events only prompt a fresh check. Buddy reads the scene only for a locally bound conversation and checks the visit and cached fingerprint. It subscribes to the matching page through the live editor, which checks the selected document and page before accepting a draft. A page change can reach Buddy before the old listener closes. Keep that notification until the listener releases the connection. If the two saved records disagree or the active page does not match, the draft stays on the tablet. The next settings or notebook metadata save can prompt a fresh check. No polling timer, model call or write is needed to restore the listener.
 
 For an opt-in keyboard trial, `REMARKABLE_BUDDIES_PREVIEW_SUBMIT=return` maps Return or an input method's newline at the end of the draft to Submit. Leaving it unset keeps the stock Return behavior. The permanent shortcut is undecided.
 
