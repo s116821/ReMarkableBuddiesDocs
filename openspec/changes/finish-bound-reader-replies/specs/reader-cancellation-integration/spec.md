@@ -72,6 +72,14 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 - **WHEN** Buddy generated 4 for a question and the user submits “double that” in the same conversation before the page save is confirmed
 - **THEN** the model receives the original question and exact answer once, followed by the new user request, and the original answer remains unconfirmed on the tablet.
 
+#### Scenario: Submit above a new answer while its page save is outstanding
+
+- **WHEN** the ordinary local Reader has released the last key on a newly inserted conversation page, the shortcut is enabled and the complete page save is still outstanding at idle
+- **THEN** Buddy SHALL offer the existing draft listener for that page and exact displayed text without waiting for a file change
+- **AND** an explicit Submit may wait on that connection, but Buddy SHALL NOT clear, retain or dispatch the edit until the verified save supplies the same draft boundary
+- **AND** a partial save, navigation, mismatched text or replacement gesture SHALL NOT authorize a new turn
+- **AND** if the early listener refuses the edit, Buddy SHALL keep the verified page available for an ordinary post-save Submit without replaying the refused edit
+
 #### Scenario: The user explicitly corrects an earlier answer
 
 - **WHEN** a user explicitly corrects the prior answer in the follow-up or there is a verified correction in its bound history
