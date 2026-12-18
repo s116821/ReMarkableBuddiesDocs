@@ -9,6 +9,9 @@
 
 ## 2. Continue a bound Reader conversation
 
+- [ ] Preserve the next draft boundary through a failed typed delivery with verified feedback. Check recovery on the same visit, preservation of the error and refusal without verified text.
+- [ ] On the tablet, verify that a fresh explicit Submit works above a saved failure message without reopening the notebook.
+
 - [ ] Arm the existing opt-in editor after the ordinary local Blank Start title save. Extend the application scenario to verify an empty ledger before Submit, exact recovery of a top edit saved with the title or reopened after restart, refusal of a changed title or binding, and one first question on explicit Submit.
 - [ ] On the tablet, open a new conversation with the three-contact Blank Start and verify that opening and saving send no question. With the editor shortcut enabled, verify that the first typed draft survives reopening and that explicit Submit answers exactly once on the same page.
 

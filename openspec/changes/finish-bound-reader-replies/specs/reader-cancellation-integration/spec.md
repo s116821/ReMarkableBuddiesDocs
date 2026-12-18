@@ -103,6 +103,12 @@ After restart, Buddy SHALL recognize the current unsent top edit on a locally bo
 - **THEN** Buddy SHALL recognize only the user's edit as the unsent draft while preserving the verified display, earlier history and original page identity.
 - **AND** readback SHALL NOT issue more keys, confirm a Reader answer, replace a newer conversation revision or submit the draft.
 
+#### Scenario: Submit again above a verified failure reply
+
+- **WHEN** the service remains healthy and a typed request fails after Buddy verifies the saved notice on the original conversation and exchange
+- **THEN** the enabled editor SHALL accept a fresh explicit Submit on that visit without requiring navigation or automatically resending the failed question
+- **AND** the failure SHALL remain recorded as such. An unverified notice SHALL NOT supply a draft boundary.
+
 ### Requirement: Submit the first typed question on a new local Reader conversation
 
 On the ordinary local installed Reader route, Buddy SHALL prepare an empty bound conversation after the released three-contact Blank Start without committing a turn or starting a model request. After verifying its saved title and empty conversation revision, Buddy SHALL use the existing opt-in editor subscription for the first typed question.
