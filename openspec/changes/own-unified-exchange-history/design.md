@@ -16,6 +16,20 @@ reply to the journaled operation, then consume the notebook's save notification
 and verify the original page, remaining text, formatting and ink. A later edit
 or uncertain result consumes the live grant. Never retry a removal on reopen.
 
+## Interrupted saves
+
+Before sending an edit, keep the original file digest and a fingerprint of
+the page without the owned exchange in the same local journal entry. The
+fingerprint covers the binding, conversation revision, formatting and ink.
+Record the editor reply and the file observed on disk separately.
+
+On return, compare the exact page and all surrounding content. If the
+requested result is present, refresh the draft boundary and retire only that
+reservation. The unchanged original file is conclusive only once the editor
+process that could still save it has been replaced. A different file, binding
+or conversation revision leaves the edit unresolved. This check sends no
+editor command and cannot restore permission to Undo or Redo.
+
 ## Remaining verification
 
 On an RM2, verify a first reply and a typed follow-up. Undo twice and confirm
