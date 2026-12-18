@@ -103,6 +103,21 @@ After restart, Buddy SHALL recognize the current unsent top edit on a locally bo
 - **THEN** Buddy SHALL recognize only the user's edit as the unsent draft while preserving the verified display, earlier history and original page identity.
 - **AND** readback SHALL NOT issue more keys, confirm a Reader answer, replace a newer conversation revision or submit the draft.
 
+### Requirement: Submit the first typed question on a new local Reader conversation
+
+On the ordinary local installed Reader route, Buddy SHALL prepare an empty bound conversation after the released three-contact Blank Start without committing a turn or starting a model request. After verifying its saved title and empty conversation revision, Buddy SHALL use the existing opt-in editor subscription for the first typed question.
+
+#### Scenario: Submit on a verified title-only page
+
+- **WHEN** the user explicitly submits the current top edit on the new bound conversation through the opt-in editor
+- **THEN** Buddy commits the exact text as the first user turn and handles clearing and answering through the existing bound Submit flow.
+
+#### Scenario: Preserve the unsent first edit across a save or restart
+
+- **WHEN** the title is saved together with a top edit, or Buddy restarts and reopens the same empty conversation with that edit
+- **THEN** Buddy recovers only the exact unsent top edit when the saved title, page binding and conversation revision still match, and leaves the text on the page until explicit Submit.
+- **AND** a save or reopen commits no turn and starts no model request.
+
 ### Requirement: A later Reader Submit supersedes an unfinished generation in the same conversation
 
 When the installed input owner accepts a new user submission for the same bound conversation during generation, Reader SHALL preserve both exact user turns in their original order and prevent the earlier request from publishing a superseded answer. Reader SHALL use the provider's verified in-flight interruption when supported. Otherwise Reader SHALL cancel and join the owned request before starting one replacement model request with both user messages. The replacement SHALL answer the newly submitted turn. Raw input, unrelated navigation and duplicate submissions SHALL create no turn. An unfinished question SHALL add no inferred assistant turn.
