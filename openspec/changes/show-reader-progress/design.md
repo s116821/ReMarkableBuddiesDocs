@@ -8,7 +8,7 @@ Use a non-editable status beside the heading during composition. This change add
 
 ## Decisions
 
-Reader starts the answer request before offering feedback on a bound destination with a displayed question. Research and composition share the same indication. The editor resolves the same document and page before drawing. Its peer connection and the editor visit own the item.
+Reader starts the answer request before offering feedback on a bound destination with a displayed question. Research and composition share one nonblocking write to the active editor connection under the original request deadline and input checks. Reader neither opens a connection solely for progress nor waits for a display reply. The editor resolves the same document and page before drawing. Its peer connection and the editor visit own the item.
 
 Completion, interruption or departure retires the indication. The editor's existing idle timeout can also remove it during a long request. Reader reconnects before delivering the answer so the optional connection cannot block normal delivery. A refusal or unavailable space leaves the same guarded answer path available.
 
