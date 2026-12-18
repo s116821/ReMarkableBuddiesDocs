@@ -78,6 +78,7 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 - **THEN** Buddy SHALL offer the existing draft listener for that page and exact displayed text without waiting for a file change
 - **AND** an explicit Submit may wait on that connection, but Buddy SHALL NOT clear, retain or dispatch the edit until the verified save supplies the same draft boundary
 - **AND** a partial save, navigation, mismatched text or replacement gesture SHALL NOT authorize a new turn
+- **AND** if the early listener refuses the edit, Buddy SHALL keep the verified page available for an ordinary post-save Submit without replaying the refused edit
 
 #### Scenario: The user explicitly corrects an earlier answer
 

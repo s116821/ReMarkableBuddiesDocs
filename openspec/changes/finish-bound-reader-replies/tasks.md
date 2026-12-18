@@ -9,10 +9,10 @@
 
 ## 2. Continue a bound Reader conversation
 
-- [ ] Offer the existing Submit listener at idle while a new handwritten answer is saving. Match the projected page and text against the verified draft boundary before consuming an offer. Exercise the first edit saved alongside the answer in the existing Reader scenario.
+- [x] Offer the existing Submit listener at idle while a new handwritten answer is saving. Match the projected page and text against the verified draft boundary before consuming an offer. Exercise the first edit saved alongside the answer in the existing Reader scenario. [Hosted Reader and save checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50350061094/job/155325050892)
 - [ ] On the tablet, Submit “double that” as soon as the first answer appears. Confirm the draft is accepted once, with 8 above 4. Check that typing without Submit sends nothing.
 
-- [ ] Preserve the next draft boundary through a failed typed delivery with verified feedback. Check recovery on the same visit, preservation of the error and refusal without verified text.
+- [x] Preserve the next draft boundary through a failed typed delivery with verified feedback. Check recovery on the same visit, preservation of the error and refusal without verified text. [Hosted cases](https://github.com/s116821/ReMarkableBuddies/actions/runs/50343072806/job/155300628370)
 - [ ] On the tablet, verify that a fresh explicit Submit works above a saved failure message without reopening the notebook.
 
 - [x] Arm the opt-in editor after the ordinary local Blank Start title save. The application scenario verifies an empty ledger before Submit, recovery of a top edit saved with the title and after restart, refusal of a changed title or binding, and one first question on Submit. [Preview implementation](https://github.com/s116821/ReMarkableBuddies/pull/582) · [Hosted check](https://github.com/s116821/ReMarkableBuddies/actions/runs/50279166295/job/155080866153)
