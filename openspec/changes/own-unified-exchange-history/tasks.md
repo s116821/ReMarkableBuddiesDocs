@@ -3,7 +3,8 @@
 - [x] Extend the [SDK's selected editor](https://github.com/s116821/ReMarkableOpenSDK/pull/93) with conditional removal and insertion. [Hosted interoperability and Qt checks](https://github.com/s116821/ReMarkableOpenSDK/actions/runs/50227044622).
 - [x] Forward quiet four-finger Undo and two-finger Redo to the existing history controller in the ordinary installed app. Preserve all other gesture routes.
 - [x] Bind the exchange to a fresh local reply and verify the exact page, visit, ledger revisions, live text and saved result. Retire the grant on uncertainty.
-- [ ] Verify that the journal can settle an interrupted edit from a later save without replaying it, including a restart before readback.
+- [x] Keep a local comparison baseline with each history edit. Reconcile the saved page on return without replaying the command or claiming a missing editor receipt.
+- [ ] On the tablet, interrupt before the editor reply and between reply and save. Reopen after a restart and verify the next typed question works without duplicating the exchange.
 - [ ] Verify first and repeated actions on the physical tablet, including timing, paragraph breaks, drafts, older ink, cancellation, leaving the page and restoring a backup. Confirm source records and external notes stay unchanged.
 - [ ] Review the device evidence and required checks before synchronizing and archiving this change.
 
