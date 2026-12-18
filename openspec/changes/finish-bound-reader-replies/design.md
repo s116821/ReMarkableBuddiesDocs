@@ -44,6 +44,10 @@ On Submit, Buddy checks the original visit under a fresh input guard and saves t
 
 Once the editor confirms the clear and the saved page matches the original conversation on the same visit, Buddy attempts to type the new exchange immediately below the heading. Keep the input guard acquired on Submit through the last key. Check the editor process before each write and save the session and page identity with the readback. A page change, conflicting edit or failed save can leave a retained turn without confirmed delivery. This reply requires no insertion or navigation.
 
+After the submitted question is confirmed on disk, arm the opt-in Qt editor subscription for that visit while the answer is generating. The editor event supplies the next explicit Submit without a polling timer. Apply the same visit and draft checks before committing the exact text, and clear only the accepted draft. A save alone leaves edits in place.
+
+For the [same-conversation supersession requirement](specs/reader-cancellation-integration/spec.md#requirement-a-later-reader-submit-supersedes-an-unfinished-generation-in-the-same-conversation), committing the second question invalidates the earlier output. Cancel and join Buddy's earlier provider worker, then hand the committed second turn to the outer loop for one replacement request. The handoff reuses the existing turn and draft ID. Joining the local worker establishes local cancellation only. Provider-side cancellation remains unverified.
+
 ## Immediate typing after a presentation
 
 Once Buddy releases the last key for a new title or Writer result, use the same read-only save watcher as a finished answer. Carry the exact conversation revision that created the title or authorized the Writer result. A later save may establish an editable starting point only while that revision and page binding still match. A title, draft or notice cannot settle a Reader answer.
