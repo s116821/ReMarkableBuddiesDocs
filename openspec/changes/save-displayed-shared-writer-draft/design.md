@@ -6,7 +6,7 @@ The existing [selected Save](https://github.com/s116821/ReMarkableBuddies/pull/5
 
 - Arm the existing optional editor from the confirmed, complete current-page draft. Keep the exact page, conversation, revision and displayed draft together. A compact notice cannot establish a reviewed draft.
 - Check the live edit and selected records before retaining an explicit Save. Clear only that retained edit. Require the unchanged draft after clearing and use the existing export owner with its original correlation, Worker acknowledgment and reconciliation rules.
-- Report the actual outcome above the draft. A failed page update cannot replay a write. Allow a later Reader follow-up in that same conversation with the original source.
+- As with stock Save, confirmation of the cleared page commits the request to that draft. Later navigation can suppress the status without changing the request. Report the actual outcome above the draft when the page remains available. A failed page update cannot replay a write. Allow a later Reader follow-up in that same conversation with the original source.
 - Keep Reader interruptions and Writer saves separate. Navigation, page saves and ordinary typing do not request export.
 
 ## Limits

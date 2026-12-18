@@ -10,8 +10,13 @@ After presenting a full current-page Writer draft in a shared conversation, Budd
 - **THEN** Buddy SHALL offer the existing note and correlation to the destination once, without asking the model to regenerate it
 - **AND** Buddy SHALL report the actual outcome on the unchanged page and allow a further Reader question in that conversation
 
+#### Scenario: Leave after submitting
+
+- **WHEN** the editor has verified the cleared page and the user navigates elsewhere while the export is in flight
+- **THEN** Buddy SHALL keep the original note and destination and SHALL NOT type feedback on the newly opened page
+
 #### Scenario: No authority to send
 
-- **WHEN** the draft is only a notice, the visit or selected draft changes, the editor cannot confirm clearing, or the command was already consumed
+- **WHEN** the draft is only a notice, the visit changes before the editor verifies the cleared page, the selected draft changes before export, the editor cannot confirm clearing, or the command was already consumed
 - **THEN** Buddy SHALL NOT send that command to the destination
 - **AND** ordinary typing, page saves and reopening a conversation SHALL NOT repeat an export
