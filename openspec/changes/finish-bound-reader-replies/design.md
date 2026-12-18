@@ -58,6 +58,12 @@ Once Buddy releases the last key for a new title or Writer result, use the same 
 
 For a terminal typed notice, compare the original target's saved content independently of keyboard activity. Keep foreground checks on the intermediate question because Buddy still has keys to send. In both paths, exclude only a separable top edit from the comparison and retain the real file digest.
 
+## Correcting the question in a saved exchange
+
+Use the same verified presentation as the latest exchange. Derive the editable range from the displayed question after its optional source label. The label, answer and surrounding history stay outside the range. Use the saved turn's own capture and its position when the page was captured. A newer capture of the same notebook page cannot substitute for that image.
+
+A supporting editor can report either a draft or an explicit replacement on one subscription. Only drafts take the existing conditional clear path. Match a replacement to the pinned question and pass the exact replacement and original image reference to the [handwriting receiver](../transcribe-with-confirmed-handwriting-context/runtime-integration-contract.md#correcting-a-saved-reader-question-on-its-conversation-page). A correction does not authorize erasing text. The application still owns presentation and resubmission.
+
 ## Verification
 
 Start a question in A and open B while the model is working. Verify B stays visible and unchanged, then return to A and read the answer once in the original exchange. Check that reopening A used the saved reply. A writer that supports updates by page ID can also demonstrate delivery while B is still open.
