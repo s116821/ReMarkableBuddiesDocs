@@ -6,6 +6,7 @@ A person submitting a handwritten question stays on the source page while Buddy 
 
 - Capture the submitted page and open its conversation immediately. Reopen the associated adjacent Buddy page, or insert one when the conversation has no page yet.
 - Use the captured source for routing, recognition and answering. A model reply, generated text size, optional indicator or fixed delay cannot be a prerequisite for opening the conversation.
+- Submit the existing `ReMarkableBuddies` heading once on a newly opened conversation as recognition starts. Verify the heading before appending the reply and preserve any user edits.
 - Present an unsuccessful request as a short Buddy reply in the conversation the user opened. Preserve the source and keep diagnostic details in the log.
 
 ## Capabilities

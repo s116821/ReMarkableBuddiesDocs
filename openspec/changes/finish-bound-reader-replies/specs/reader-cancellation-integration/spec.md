@@ -1,0 +1,169 @@
+## RENAMED Requirements
+
+- FROM: `### Requirement: Reader ownership loss cancels provider wait`
+- TO: `### Requirement: A Reader request belongs to its original conversation page`
+
+## MODIFIED Requirements
+
+### Requirement: A Reader request belongs to its original conversation page
+
+Reader SHALL keep an accepted question bound to its captured source, original notebook, conversation page and exchange. Changing the foreground notebook or returning to My files SHALL allow the bound model request to finish. The answer SHALL be delivered only to that destination. A foreground-only backend SHALL keep the exact answer available for delivery when it cannot address the original page, without reopening the notebook, typing into another page, or claiming a successful page write. An explicitly canceled request or invalidated source capture SHALL use the existing cooperative cancellation path.
+
+#### Scenario: Open notebook B while the answer for A is pending
+
+- **WHEN** a question started in notebook A has a bound conversation page and the user opens B before the provider responds
+- **THEN** the answer remains associated with the same exchange in A, ordinary navigation does not start another provider request, and B stays visible and unchanged.
+
+#### Scenario: The original conversation page was deleted or independently edited
+
+- **WHEN** an answer arrives for a destination that was deleted or changed incompatibly
+- **THEN** Buddy retains the answer with its original exchange, preserves the user's edits, and does not substitute the currently displayed page or a neighboring page.
+
+#### Scenario: Leave immediately after submitting a typed follow-up
+
+- **WHEN** the composer has saved the user's follow-up in conversation A and the user opens notebook B before the provider call or its reply
+- **THEN** Reader answers that saved turn once, keeps both turns attached to A's conversation page, and leaves B visible and unchanged.
+
+#### Scenario: Return to the original conversation before its typed reply arrives
+
+- **WHEN** the user returns to A and the writer can verify the original page and unchanged question on this visit
+- **THEN** Reader places the reply once on A using the current visit, without another provider request.
+
+#### Scenario: Continue the conversation after its reply was saved while away
+
+- **WHEN** Reader saved an answer for A while B was open and the user types a follow-up in A's bound conversation
+- **THEN** Reader includes that answer once in A's history within the usual context limits. B's requests cannot use it. Reading the answer for context preserves its pending page-delivery state.
+
+#### Scenario: The original page saves after the user switches notebooks
+
+- **WHEN** the stock 3.29 writer has finished typing the reply into A's bound conversation page and the stock app saves that page after the user opens B
+- **THEN** Reader SHALL record delivery once only after read-only verification of the exact saved reply on A's original page and exchange, preserving earlier content
+- **AND** verification sends no further keys, changes no focus, and starts no model request
+- **AND** an incomplete, conflicting, or unverifiable save leaves delivery unconfirmed.
+
+#### Scenario: Return after the reply has finished
+
+- **WHEN** the user returns to A after Reader saved its reply while B was open, and the adapter verifies the current visit and unchanged destination
+- **THEN** Reader delivers the saved reply once to the original exchange using the current visit, without another model call or user action. A duplicate notification has no effect. An unverified destination, incompatible edit or uncertain prior write leaves the reply pending or in reconciliation.
+
+#### Scenario: Return to a finished shared typed reply in the same service run
+
+- **WHEN** an accepted installed shared typed Reader reply finishes after its foreground visit is lost and before an answer claim, and the user returns to the original page in the same editor session
+- **THEN** Reader SHALL use only its running-service reference to the verified saved question scene revision, original binding and accepted generated reply. It SHALL freshly admit current effective Reader settings and the exact selected winner, and verify the original placement, unchanged saved scene and current live editor text before writing
+- **AND** Reader SHALL persist a pending claim before one native insertion below the original question, confirm completion only from exact saved readback and re-arm optional explicit Submit from that boundary
+- **AND** a changed or unverified destination, superseded selection, disabled Reader, duplicate notification or restart SHALL grant no new write. Reader SHALL preserve uncertain output for reconciliation without retry and SHALL NOT redirect the reply, rerun the model or treat stored history alone as approval.
+
+#### Scenario: Leave after the first heading but before the question
+
+- **WHEN** a new local handwritten conversation has saved its permanent heading, the user leaves before question input starts, and the answer finishes while away
+- **THEN** on return to the same bound page with the unchanged verified heading, Reader SHALL insert the missing question and answer once below it, without a second heading, hold or model call
+- **AND** changed content, absent evidence or uncertain input SHALL NOT authorize insertion
+
+#### Scenario: Explicit cancellation
+
+- **WHEN** the request is explicitly canceled during recognition or answer generation
+- **THEN** Reader records the cancellation, stops and joins the provider worker, preserves the captured request and any verified interpretation, and discards late responses without starting another request.
+
+#### Scenario: The service or session owning the request is lost
+
+- **WHEN** the request guard detects loss of the owning service or session while the provider is withholding its recognition or answer response
+- **THEN** Reader cancels and joins the provider worker and returns while the response is still withheld. It records the cancellation, preserves the source and any verified interpretation, and publishes neither a preliminary nor a late answer.
+
+#### Scenario: Unidentified source at submission
+
+- **WHEN** Buddy cannot identify the source notebook and page at the gesture or Submit, or cannot confirm the destination for that question
+- **THEN** Buddy starts no provider request or further page write. Any page operation already submitted stays in the existing recovery process.
+
+## ADDED Requirements
+
+### Requirement: A bound Reader follow-up can use a generated answer before delivery is confirmed
+
+The ordinary Reader follow-up SHALL include a prior complete generated Reader answer for the same bound conversation in its bounded model history even when delivery is pending or unconfirmed. It SHALL include the exact text once in ledger order and identify its current delivery outcome. An explicit user correction SHALL take precedence over the earlier answer. Reading this context SHALL leave the delivery state, saved page, and any independently edited content untouched. A question without a complete generated answer SHALL NOT acquire an inferred assistant turn.
+
+#### Scenario: The answer is generated and the tablet save is pending
+
+- **WHEN** Buddy generated 4 for a question and the user submits “double that” in the same conversation before the page save is confirmed
+- **THEN** the model receives the original question and exact answer once, followed by the new user request, and the original answer remains unconfirmed on the tablet.
+
+#### Scenario: Submit above a new answer while its page save is outstanding
+
+- **WHEN** the ordinary local Reader has released the last key on a newly inserted conversation page, the shortcut is enabled and the complete page save is still outstanding at idle
+- **THEN** Buddy SHALL offer the existing draft listener for that page and exact displayed text without waiting for a file change
+- **AND** an explicit Submit may wait on that connection, but Buddy SHALL NOT clear, retain or dispatch the edit until the verified save supplies the same draft boundary
+- **AND** a partial save, navigation, mismatched text or replacement gesture SHALL NOT authorize a new turn
+- **AND** if the early listener refuses the edit, Buddy SHALL keep the verified page available for an ordinary post-save Submit without replaying the refused edit
+
+#### Scenario: The user explicitly corrects an earlier answer
+
+- **WHEN** a user explicitly corrects the prior answer in the follow-up or there is a verified correction in its bound history
+- **THEN** the Reader prompt gives the correction priority without rewriting or duplicating the earlier reply.
+
+### Requirement: A saved draft survives a fresh visit to its bound conversation
+
+After restart, Buddy SHALL recognize the current unsent top edit on a locally bound page when the verified conversation and its earlier contents still match. Reading the draft SHALL leave the page and ledger unchanged. Only an explicit Submit for the current edit may commit that text.
+
+#### Scenario: The tablet saves an answer and the next draft together
+
+- **WHEN** the user reopens the conversation after Buddy restarts and continues typing above the saved answer
+- **THEN** Buddy recognizes the whole draft, excluding the answer and prior exchanges, and waits for Submit.
+
+#### Scenario: The editor did not confirm clearing
+
+- **WHEN** Buddy restarts after committing a submitted question and the same text remains visible
+- **THEN** the prior draft boundary cannot authorize a second submission, clear or model request.
+
+#### Scenario: A new question follows an interrupted clear
+
+- **WHEN** Buddy verifies the same bound transcript in a fresh editor session after restart and the user explicitly submits different text there
+- **THEN** Buddy SHALL accept the new question once and retain the earlier question in history without clearing or sending it again.
+- **AND** only the outstanding clear for that exact retained question may be superseded. A page visit, file save or new draft ID alone SHALL NOT release an editor operation.
+
+#### Scenario: Typing begins before the first save
+
+- **WHEN** the editor saves a completed blank conversation title, Writer result or terminal notice together with the user's first top edit
+- **THEN** Buddy SHALL recognize only the user's edit as the unsent draft while preserving the verified display, earlier history and original page identity.
+- **AND** readback SHALL NOT issue more keys, confirm a Reader answer, replace a newer conversation revision or submit the draft.
+
+#### Scenario: Submit again above a verified failure reply
+
+- **WHEN** the service remains healthy and a typed request fails after Buddy verifies the saved notice on the original conversation and exchange
+- **THEN** the enabled editor SHALL accept a fresh explicit Submit on that visit without requiring navigation or automatically resending the failed question
+- **AND** the failure SHALL remain recorded as such. An unverified notice SHALL NOT supply a draft boundary.
+
+### Requirement: Submit the first typed question on a new local Reader conversation
+
+On the ordinary local installed Reader route, Buddy SHALL prepare an empty bound conversation after the released three-contact Blank Start without committing a turn or starting a model request. After verifying its saved title and empty conversation revision, Buddy SHALL use the existing opt-in editor subscription for the first typed question.
+
+#### Scenario: Submit on a verified title-only page
+
+- **WHEN** the user explicitly submits the current top edit on the new bound conversation through the opt-in editor
+- **THEN** Buddy commits the exact text as the first user turn and handles clearing and answering through the existing bound Submit flow.
+
+#### Scenario: Preserve the unsent first edit across a save or restart
+
+- **WHEN** the title is saved together with a top edit, or Buddy restarts and reopens the same empty conversation with that edit
+- **THEN** Buddy recovers only the exact unsent top edit when the saved title, page binding and conversation revision still match, and leaves the text on the page until explicit Submit.
+- **AND** a save or reopen commits no turn and starts no model request.
+
+### Requirement: A later Reader Submit supersedes an unfinished generation in the same conversation
+
+When the installed input owner accepts a new user submission for the same bound conversation during generation, Reader SHALL preserve both exact user turns in their original order and prevent the earlier request from publishing a superseded answer. Reader SHALL use the provider's verified in-flight interruption when supported. Otherwise Reader SHALL cancel and join the owned request before starting one replacement model request with both user messages. The replacement SHALL answer the newly submitted turn. Raw input, unrelated navigation and duplicate submissions SHALL create no turn. An unfinished question SHALL add no inferred assistant turn.
+
+#### Scenario: The provider cannot accept a new message during its current request
+
+- **WHEN** the same conversation accepts a second genuine Submit before the first request has produced an answer
+- **THEN** the first worker is canceled and joined, its late result cannot be saved or displayed, and one replacement request receives both committed questions in order with no inferred prior answer.
+
+### Requirement: Identify an explicit correction of a handwritten question
+
+For a completed handwritten exchange, Reader SHALL bind an explicit replacement of the displayed question to its original user turn and capture revisions. It SHALL distinguish that replacement from a new draft. The replacement SHALL NOT authorize clearing the field, relabel another turn, or change the original source.
+
+#### Scenario: The user submits a corrected question
+
+- **WHEN** the user submits changed question text in the verified span of the latest saved handwritten exchange
+- **THEN** the correction refers to that exact interpreted turn and original page image, excluding the source label, answer and surrounding history
+
+#### Scenario: A different action or source is observed
+
+- **WHEN** the user submits an ordinary draft, leaves the question unchanged, or the original turn, page binding or capture no longer matches
+- **THEN** no handwriting example is confirmed from that action

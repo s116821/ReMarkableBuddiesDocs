@@ -8,9 +8,15 @@ On submission, retain the source page identity and the capture from which the re
 
 Opening the page is a separate user-visible effect from publishing an answer. Check response formatting, text fit, and output destination when publishing the reply. If the person has left the conversation, keep its outcome for that conversation. An unrelated page must keep its contents. When a reply cannot be completed or displayed in full, use the existing fixed user-facing failure categories. Group equivalent failures where they lead to the same next step for the user. Keep provider payloads, request identifiers and diagnostics in the service log.
 
+For a newly created conversation, submit the existing permanent heading on the guarded destination as recognition starts. Recognition can start before the heading is saved. At publication, verify the heading submission against the current conversation before appending the question, answer or failure reply. If that check cannot establish a safe append, retain the result with the original conversation using the existing write safeguards. Reuse the page as it stands, including user edits, and never submit another heading when reopening it.
+
 The earlier text-fit change made a fully formatted answer a prerequisite for page creation. For ordinary handwritten submissions, this proposal supersedes that ordering and preserves the text-fit check at the actual write. A response that cannot fit still belongs to the conversation the user has already opened. [Earlier text-fit change](https://github.com/s116821/ReMarkableBuddies/pull/187)
 
 Use the page operation's completion and the current destination at the point of writing. Reuse observations that still establish the needed facts. An additional full-page capture or service query on the ordinary path needs an identifiable state change or new question to answer. This change introduces no workflow timer. Pending feedback, when supported, belongs on the Buddy page and may update when the request state changes.
+
+For the installed Reader save witness, compare the saved exchange against the original scene for the request. The retained baseline can prove the order of distinct exchanges when the new exchange precedes prior history and the earlier paragraphs, formatting and scene records match. A first exchange on a title-only page and incremental saves for the same exchange use the same original baseline. This readback cannot position a caret, establish the live input boundary or qualify placement on its own. Keep the stored reply when the native save cannot be confirmed.
+
+On the supported RM2 3.29 stock notebook path, the hold indicates the person has finished writing. Retain the saved selected source and use its available handwriting after opening the intended adjacent conversation. The post-opening check establishes the distinct destination and its association with the original source. This scope does not ask the service to classify the rest of the screen or time the pen save. Record the observed opening and reply directly. No screenshot artifact or new workflow timer is required.
 
 ## Verification
 

@@ -1,11 +1,44 @@
 ## Existing host boundary
 
-The completed [host design](../archive/2026-11-06-own-host-exchange-history/design.md) and canonical owned-exchange-history requirement define exact latest-exchange eligibility and truthful modeled outcomes. The current sole PageBackend implementation is modeled; it is not a native range API. Reuse that controller rather than introduce another history registry.
+The [host design](../archive/2026-11-06-own-host-exchange-history/design.md) defines which exchange can change. The installed app uses the same controller and a local presentation receipt. The ledger remains the only conversation store.
 
-## Unfinished native integration
+## Installed editor integration
 
-Obtain an actual platform-issued current page/session/visit/content and owned-region capability, compare the complete original state at the native effect boundary, and verify operation-correlated completion plus fresh readback. Do not synthesize current ownership from saved layout, screenshots, coordinates or restored data. New user editing, page departure, replacement or any ownership loss invalidates eligibility.
+Only a newly confirmed local answer can supply the reversible unit. Keep the
+receipt in memory and never reconstruct it from a saved draft, a backup or a
+reopened notebook. Use the same exchange controller for an ordinary four-finger
+Undo or two-finger Redo. Preserve the rest of the page and retain the ledger as
+the conversation record. Neither gesture routes a new request.
 
-Persist/reconcile interrupted native effects with conversation/presentation state without replaying an uncertain action or resurrecting stale responses. Unknown results stop effects and require explicit read-only reconciliation; do not compensate by broader deletion. Preserve older exchanges, draft/focus/status/header, source records and external exports. Native synchronization does not transfer an old live grant.
+The SDK checks the exact selected field against a complete prefix, owned span
+and suffix. Removal and insertion are inverse operations. Correlate the live
+reply to the journaled operation, then consume the notebook's save notification
+and verify the original page, remaining text, formatting and ink. A later edit
+or uncertain result consumes the live grant. Never retry a removal on reopen.
 
-Qualify actual first/latest/repeated actions, user-edit races, page/visit changes, cancellation, replacement/restore and restart uncertainty, including legacy coexistence and newline/persistence findings. Measure actual ownership/latency and use verified completion rather than a fixed stall. These requirements remain unimplemented/unqualified; modeled host success does not close them.
+## Interrupted saves
+
+Before sending an edit, keep the original file digest and a fingerprint of
+the page without the owned exchange in the same local journal entry. The
+fingerprint covers the binding, conversation revision, formatting and ink.
+Record the editor reply and the file observed on disk separately.
+
+On return, compare the exact page and all surrounding content. If the
+requested result is present, refresh the draft boundary and retire only that
+reservation. The unchanged original file is conclusive only once the editor
+process that could still save it has been replaced. A different file, binding
+or conversation revision leaves the edit unresolved. This check sends no
+editor command and cannot restore permission to Undo or Redo.
+
+## Remaining verification
+
+On an RM2, verify a first reply and a typed follow-up. Undo twice and confirm
+only the newest exchange disappears. Redo twice and confirm it returns once.
+Check the saved text, paragraph breaks, older ink, draft and focus. Repeat
+after editing text, leaving the page, restarting the service and restoring a
+backup. None of those actions grants authority over an earlier exchange.
+
+Check a disconnect during the edit and after acknowledgement but before save.
+The local journal must distinguish both cases and support read-only settlement
+without retrying the edit. Record actual time to save. No history action
+should invoke the model, change the source page or affect an exported note.

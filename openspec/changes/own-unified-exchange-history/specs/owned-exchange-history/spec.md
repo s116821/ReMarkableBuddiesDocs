@@ -12,6 +12,14 @@ Native exchange Undo/Redo SHALL consume an actual current platform-owned present
 - **WHEN** the native owner changes, a protected/unrelated region is edited or completion/readback is lost or contradictory
 - **THEN** eligibility is invalidated and durable reconciliation is required without broad deletion, automatic replay or fabricated success.
 
+#### Scenario: A saved edit outlives the editor connection
+- **WHEN** a conversation is reopened with an outstanding local history edit and the saved page matches its expected result, binding and unaffected content
+- **THEN** Buddy records that save against the original operation, preserves any editor receipt and permits new submissions without repeating the edit.
+
+#### Scenario: The original page is still on disk
+- **WHEN** the original editor could still save the pending edit
+- **THEN** the unchanged file alone cannot settle the operation. A replacement editor opening that exact original page with the same local binding may settle it as unchanged without resending the command.
+
 #### Scenario: Restart or restored replacement history
 - **WHEN** a process restarts or a newer/restored aggregate replaces the prior history
 - **THEN** old native grants cannot be recreated from stored bindings or modeled receipts, and interrupted effects cannot resurrect stale content or duplicate an external side effect.
