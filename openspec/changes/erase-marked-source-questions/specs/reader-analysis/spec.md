@@ -35,6 +35,11 @@ Reader SHALL use one checked question-only region in the exact acknowledged full
 - **WHEN** the region is unsafe, the persisted association conflicts, or the original interpretation acknowledgment is stale, historical or uncertain
 - **THEN** Reader attempts no erase and retains only the original operation's evidence for inspection
 
+#### Scenario: An installed capture retains viewport evidence
+
+- **WHEN** an installed admission path records a readable marked fragment and the checked question region
+- **THEN** the retained receipt SHALL identify the exact wording, original page and session, full overview and bounded region. The captured viewport is historical evidence and grants no current erase authority.
+
 #### Scenario: Old or incompatible receipt reader
 
 - **WHEN** a reader encounters the new ordinary interpretation receipt on a route that cannot validate its schema or exact references
@@ -50,6 +55,12 @@ Reader SHALL present the exact interpreted question and retained source associat
 - **WHEN** answering abstains and the normal continuation presents the original persisted user-only exchange
 - **THEN** the user can find that text with its original source for later correction, with no fabricated assistant turn or new correction record
 - **AND** any erase remains subject to the original source guard
+
+#### Scenario: An installed request abstains or the required provider is unavailable
+
+- **WHEN** an installed request retains a readable marked fragment without an answer and the confirmed Buddy conversation is current and safely writable
+- **THEN** the guarded owner SHALL retain and present only the original User turn, preserving source ink. Submitted output and durable tablet readback SHALL remain distinct.
+- **AND** the [modeled notebook checks](https://github.com/s116821/ReMarkableBuddies/blob/b400233ea49d465e9668fdb3746ba3b1579c2c04/src/workflow/resident_source/tests/installed_reader_memory.rs#L241-L249) do not qualify native or indexed-book routes.
 
 #### Scenario: Presentation unavailable or uncertain
 
