@@ -7,6 +7,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 - Bind the captured question and its reply to the original notebook, conversation page and exchange.
 - Let ordinary navigation proceed independently of a bound model request. Preserve the actual reply for its destination without writing into the newly viewed notebook.
 - Exercise switching notebooks while a reply is in flight and verify the destination on return.
+- When a new handwritten conversation has saved only its heading, show the original question and reply together on return.
 - Continue a bound conversation from a generated answer while the tablet save remains unconfirmed. Preserve the exact reply, its separate delivery state, and the priority of an explicit user correction.
 - Recognize an unsent follow-up when the user reopens the same conversation after a restart, even if the tablet saved it alongside the previous answer.
 - Let users start typing as soon as Buddy finishes a new conversation title, Writer draft or notice, even when the editor saves both changes together.

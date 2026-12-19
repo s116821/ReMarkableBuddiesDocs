@@ -46,6 +46,12 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **WHEN** the user returns to A after Reader saved its reply while B was open, and the adapter verifies the current visit and unchanged destination
 - **THEN** Reader delivers the saved reply once to the original exchange using the current visit, without another model call or user action. A duplicate notification has no effect. An unverified destination, incompatible edit or uncertain prior write leaves the reply pending or in reconciliation.
 
+#### Scenario: Leave after the first heading but before the question
+
+- **WHEN** a new local handwritten conversation has saved its permanent heading, the user leaves before question input starts, and the answer finishes while away
+- **THEN** on return to the same bound page with the unchanged verified heading, Reader SHALL insert the missing question and answer once below it, without a second heading, hold or model call
+- **AND** changed content, absent evidence or uncertain input SHALL NOT authorize insertion
+
 #### Scenario: Explicit cancellation
 
 - **WHEN** the request is explicitly canceled during recognition or answer generation
