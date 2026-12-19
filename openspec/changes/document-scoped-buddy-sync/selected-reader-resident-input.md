@@ -442,8 +442,14 @@ independent historical handling without legacy downgrade.
 
 - **WHEN** saved Reader is enabled and the admitted current shared declaration
   disables it
-- **THEN** selected startup and the released-request boundary refuse before
-  activation, capture, Prepared publication or model credentials.
+- **THEN** Reader startup and Reader releases refuse before Reader activation,
+  capture, Prepared publication or model credentials.
+
+#### Scenario: Existing shared conversation with only Writer enabled
+
+- **WHEN** current shared settings enable Writer and disable Reader on a qualified installed editor
+- **THEN** the editor MAY start for typed notes and revisions in an existing bound conversation under the same document, preference, health and ownership checks
+- **AND** reading questions retain their text and receive a disabled notice. Reader input, answering and research remain disabled. A draft alone grants no export.
 
 #### Scenario: Shared enable overrides the local Reader flag
 
