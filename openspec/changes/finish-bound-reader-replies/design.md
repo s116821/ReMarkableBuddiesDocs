@@ -16,6 +16,8 @@ A later accepted Submit may arrive while the earlier question is still generatin
 
 The installed Reader listens for a change of selected page and checks the current visit once at startup. The optional Submit shortcut controls sending new drafts only. A visit can finish a saved reply without sending a new question or calling the model.
 
+If the user leaves during recognition, the new page may have saved only its permanent heading. Keep the digest from the exact heading save with the original question and binding revisions only when question input has not started. On return to that same unchanged heading, insert the missing exchange in one edit, including the original source description when available. Use the existing reply claim, live text check and save confirmation. A blank page, a heading guessed from appearance or a missing save supplies no evidence.
+
 Match the local page binding, original question revision and [saved scene digest](https://github.com/s116821/ReMarkableBuddies/pull/380). Claim one unwritten reply. Ask the [selected editor](https://github.com/s116821/ReMarkableOpenSDK/pull/92) to insert the answer between that question and the prior conversation. The editor checks the page IDs and all live text, including unsaved edits. It leaves focus and navigation alone. Keep the exact request in the private local operation journal.
 
 A confirmed refusal leaves the reply available for a later visit. An uncertain edit stays claimed for reconciliation. Watch the original page for an exact save, even if the reader opens another notebook. Confirm delivery and update the starting point for the next draft only after that save.
