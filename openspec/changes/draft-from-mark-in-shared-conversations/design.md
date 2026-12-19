@@ -4,7 +4,7 @@ The [shared editor](https://github.com/s116821/ReMarkableBuddies/blob/1b03f4bd2c
 
 ## Decisions
 
-- Resolve the current interpreted selection against the source that belongs to that conversation. The routing response supplies intent only.
+- Pin the interpreted selection and original capture from the submitted message. Discard a stale request if another mark replaces that selection before publication. The routing response supplies intent only.
 - Reuse the existing regional mask, handwriting recognition and draft generation. Keep the same operation lifetime, selected revision checks and memory and handwriting settings. A stale request or missing outline cannot authorize another image.
 - Preserve the submitted user, the original capture and the question's page claim. Store the regional source with the draft preparation. Use the normal reply and refinement paths. Drafting never authorizes Save.
 

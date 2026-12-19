@@ -2,7 +2,7 @@
 
 ### Requirement: Draft from an earlier selection in the shared editor
 
-When a typed request in a shared conversation asks for a note limited to an earlier mark, Buddy SHALL use only the current interpreted selection on the original bound source as the requested material.
+When a typed request in a shared conversation explicitly asks for a new note limited to an earlier mark, Buddy SHALL use only the exact interpreted selection revision inherited at Submit on the original bound source. Refining an existing draft SHALL keep that draft's original selection even after a later change of target.
 
 #### Scenario: Draft from an existing circle
 
