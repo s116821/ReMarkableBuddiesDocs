@@ -133,3 +133,39 @@ Writer SHALL interpret a triangle inscribed in a circle with all three vertices 
 - **THEN** Writer applies the guidance to that draft and retains writing on other originals as source material.
 
 Source: [current-page, circled and notebook guidance fixtures](https://github.com/s116821/ReMarkableBuddies/blob/b400233ea49d465e9668fdb3746ba3b1579c2c04/src/workflow/resident_source/tests/shared_source_submission.rs#L1288) and [printed-source and lookalike controls](https://github.com/s116821/ReMarkableBuddies/blob/b400233ea49d465e9668fdb3746ba3b1579c2c04/src/workflow/resident_source/tests/shared_source_submission.rs#L1746-L1778).
+
+### Requirement: A typed request can draft from the earlier mark
+
+In a local Buddy conversation, when a typed follow-up explicitly requests a new note limited to the earlier marked material, Writer SHALL use the exact interpreted target inherited by that submission from the bound source page. It SHALL retain one copy of the request and produce a regional draft in the same conversation.
+
+#### Scenario: A note from the circled expression
+
+- **WHEN** the user asks for a note about just the circled expression from an earlier question
+- **THEN** Buddy SHALL mask the original capture to that target before handwriting recognition and use the resulting regional source for the draft and subsequent refinement
+- **AND** the request SHALL NOT initiate an export or require another source gesture
+
+#### Scenario: The selection is unavailable
+
+- **WHEN** an explicit marked note request lacks an available interpreted target on the bound source
+- **THEN** Buddy SHALL show a short explanation without generating a transcript, page or notebook draft
+
+#### Scenario: Draft from the conversation
+
+- **WHEN** the user asks to turn the conversation into a note without limiting it to a selection
+- **THEN** Writer SHALL retain the existing conversation draft behavior even when an earlier question had a mark
+
+### Requirement: Draft from an earlier selection in the shared editor
+
+When a typed request in a shared conversation explicitly asks for a new note limited to an earlier mark, Buddy SHALL use only the exact interpreted selection revision inherited at Submit on the original bound source. Refining an existing draft SHALL keep that draft's original selection even after a later change of target.
+
+#### Scenario: Draft from an existing circle
+
+- **WHEN** a user asks for a note about just the earlier circle and Writer is enabled
+- **THEN** Writer SHALL recognize the masked original, retain the selected source on the draft and preserve the typed question exactly once in the same conversation
+- **AND** the draft SHALL identify the subject and remain available for refinement without automatic export
+
+#### Scenario: An unavailable selection cannot broaden the request
+
+- **WHEN** the selection is missing, uncertain or belongs to a different page
+- **THEN** Buddy SHALL explain that a selection is needed without drafting from the whole page or transcript
+- **AND** a replaced submission or changed source SHALL NOT authorize a stale reply
