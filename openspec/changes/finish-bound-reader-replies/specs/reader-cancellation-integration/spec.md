@@ -46,6 +46,13 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **WHEN** the user returns to A after Reader saved its reply while B was open, and the adapter verifies the current visit and unchanged destination
 - **THEN** Reader delivers the saved reply once to the original exchange using the current visit, without another model call or user action. A duplicate notification has no effect. An unverified destination, incompatible edit or uncertain prior write leaves the reply pending or in reconciliation.
 
+#### Scenario: Return to a finished shared typed reply in the same service run
+
+- **WHEN** an accepted installed shared typed Reader reply finishes after its foreground visit is lost and before an answer claim, and the user returns to the original page in the same editor session
+- **THEN** Reader SHALL use only its running-service reference to the verified saved question scene revision, original binding and accepted generated reply. It SHALL freshly admit current effective Reader settings and the exact selected winner, and verify the original placement, unchanged saved scene and current live editor text before writing
+- **AND** Reader SHALL persist a pending claim before one native insertion below the original question, confirm completion only from exact saved readback and re-arm optional explicit Submit from that boundary
+- **AND** a changed or unverified destination, superseded selection, disabled Reader, duplicate notification or restart SHALL grant no new write. Reader SHALL preserve uncertain output for reconciliation without retry and SHALL NOT redirect the reply, rerun the model or treat stored history alone as approval.
+
 #### Scenario: Leave after the first heading but before the question
 
 - **WHEN** a new local handwritten conversation has saved its permanent heading, the user leaves before question input starts, and the answer finishes while away
