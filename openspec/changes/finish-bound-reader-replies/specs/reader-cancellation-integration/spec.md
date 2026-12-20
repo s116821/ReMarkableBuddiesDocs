@@ -156,14 +156,19 @@ When the installed input owner accepts a new user submission for the same bound 
 
 ### Requirement: Identify an explicit correction of a handwritten question
 
-For a completed handwritten exchange, Reader SHALL bind an explicit replacement of the displayed question to its original user turn and capture revisions. It SHALL distinguish that replacement from a new draft. The replacement SHALL NOT authorize clearing the field, relabel another turn, or change the original source.
+Reader SHALL accept a correction through ordinary Submit as a new user turn, preserve the original exchange and give the correction precedence when answering. It SHALL NOT interpret an edit to displayed history as a submission. Handwriting learning SHALL require a confirmed correction associated with one exact original handwritten user turn and its retained capture.
 
-#### Scenario: The user submits a corrected question
+#### Scenario: The user clarifies a misread word
 
-- **WHEN** the user submits changed question text in the verified span of the latest saved handwritten exchange
-- **THEN** the correction refers to that exact interpreted turn and original page image, excluding the source label, answer and surrounding history
+- **WHEN** the user submits “Actually, I meant blue, not glue” in the conversation
+- **THEN** Reader retains that exact message and presents the new exchange above the original question and answer without rewriting either
 
-#### Scenario: A different action or source is observed
+#### Scenario: A typed turn uses the same source image
 
-- **WHEN** the user submits an ordinary draft, leaves the question unchanged, or the original turn, page binding or capture no longer matches
-- **THEN** no handwriting example is confirmed from that action
+- **WHEN** a typed follow-up inherits the image of an earlier handwritten question
+- **THEN** only the interpreted user turn that owns the capture is eligible as the handwriting source
+
+#### Scenario: The clarification cannot teach handwriting
+
+- **WHEN** learning is disabled, the target is ambiguous or the original turn, page binding or capture no longer matches
+- **THEN** the message remains a normal conversational follow-up and no handwriting example is saved
