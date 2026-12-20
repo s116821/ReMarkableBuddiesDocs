@@ -78,6 +78,8 @@ Keep the result of answering separate from the saved text that the editor can us
 
 ## Correcting handwriting in a new message
 
+For another question from the source page, use the existing bounded history. Label only earlier turns tied to their own original capture. Where the answer uses a frozen evidence record, identify those turns by sequence in the model instructions so the record stays byte-for-byte intact. An explicit clarification takes precedence whether or not the previous answer has finished saving. Keep independent transcription limited to the current ink.
+
 Build the handwriting labels for follow-ups from the same conversation snapshot as the text. For Writer, match the original page capture to its owner. When an ordinary note uses a separate preparation turn, require the request’s own normalized source and the matching capture from that exchange and document. Carry only turn identifiers through text-only history. Reuse the existing model input label without changing stored turns, fetching an image or enrolling an example.
 
 Use ordinary Submit for a message such as “Actually, I meant blue, not glue.” Keep the submitted words in their own turn, answer them in context and show the exchange at the top. Leave the earlier interpretation and reply intact. Never subscribe to edits of displayed history to collect corrections.
