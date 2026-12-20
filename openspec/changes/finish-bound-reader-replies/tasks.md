@@ -39,7 +39,7 @@
 
 - [x] Use ordinary Submit for corrections. Identify the original handwritten turn independently of inherited images. [Replaced the edit receiver](https://github.com/s116821/ReMarkableBuddies/pull/649) · [Two handwritten questions in one conversation](https://github.com/s116821/ReMarkableBuddies/pull/656#issuecomment-7888275002)
 - [x] Verify an explicitly confirmed correction against the original image and corrected transcription, including refusal of ambiguous wording and changed evidence. [Local save and shared preparation](https://github.com/s116821/ReMarkableBuddies/actions/runs/50636281374/job/156246264228) covered the correction handlers. Ordinary Submit alone creates no sample.
-- [ ] Preserve Reader and Writer handwriting labels through typed follow-ups and note revisions. Verify direct capture ownership, the separate ordinary capture, and typed turns that reuse source material.
+- [x] Preserve Reader and Writer handwriting labels through typed follow-ups and note revisions. [Hosted history and note checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50670925832/job/156354647447) exercised direct capture ownership, the separate ordinary capture and typed turns that reuse source material. [Implementation](https://github.com/s116821/ReMarkableBuddies/pull/661)
 - [ ] On the tablet, correct a handwritten note request in a new message. Check the revision reflects the new words, the prior exchange stays intact and the clarification alone adds no handwriting example.
 - [ ] Submit a clarification on the tablet and verify one new exchange above the unchanged original, including when handwriting learning is disabled.
 
