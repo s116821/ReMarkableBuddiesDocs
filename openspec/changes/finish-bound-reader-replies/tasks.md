@@ -42,6 +42,7 @@
 - [x] Preserve Reader and Writer handwriting labels through typed follow-ups and note revisions. [Hosted history and note checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50670925832/job/156354647447) exercised direct capture ownership, the separate ordinary capture and typed turns that reuse source material. [Implementation](https://github.com/s116821/ReMarkableBuddies/pull/661)
 - [ ] On the tablet, correct a handwritten note request in a new message. Check the revision reflects the new words, the prior exchange stays intact and the clarification alone adds no handwriting example.
 - [ ] Submit a clarification on the tablet and verify one new exchange above the unchanged original, including when handwriting learning is disabled.
+- [x] Verify that the next handwritten question uses the earlier transcription labels and correction priority both before and after the previous answer saves. Check that a fresh conversation inherits neither the old text nor its labels. [Hosted Reader checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50679400159/job/156381397969) · [Implementation](https://github.com/s116821/ReMarkableBuddies/pull/664)
 
 ## 3. Verify delivery
 

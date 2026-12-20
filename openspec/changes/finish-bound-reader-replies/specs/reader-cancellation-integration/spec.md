@@ -193,3 +193,9 @@ Reader SHALL accept a correction through ordinary Submit as a new user turn, pre
 - **THEN** the follow-up history SHALL identify the original interpreted turns as transcriptions when their retained captures establish ownership
 - **AND** a typed revision, an assistant reply or a turn that merely reuses an image SHALL remain unmarked
 - **AND** the correction SHALL take precedence without changing earlier turns or authorizing learning
+
+#### Scenario: Return to the handwritten source after a clarification
+
+- **WHEN** the user asks another handwritten question and the bounded history includes an earlier transcription linked to its original capture and a later explicit correction
+- **THEN** Reader SHALL identify the earlier transcription in the answer context and give the correction priority over that reading and earlier replies, regardless of their delivery state
+- **AND** the original question, the correction and the current request SHALL remain distinct, with no new image read, model call or handwriting enrollment for this purpose

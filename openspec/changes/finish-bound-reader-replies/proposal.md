@@ -19,6 +19,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 - On a new Submit during generation, preserve both requests in order and discard any superseded response. The installed input owner must supply a genuine submission before this path can run.
 - Accept a correction as a new message. Keep the original question and answer intact and identify the handwritten turn from its retained capture.
 - Keep that distinction when a conversation moves between Reader and Writer, including when the user revises a note by typing.
+- Retain the same distinction when a new handwritten question continues the conversation after a correction.
 
 ## Capabilities
 
