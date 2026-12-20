@@ -46,6 +46,8 @@ If the editor confirms it preserved a retained draft without removing it, retire
 
 ### Submitting a draft in the local preview
 
+After the last key release, the opt-in listener can use the text Buddy just wrote on a new page. On a reused page the save watcher already holds the earlier transcript. Insert the new exchange in memory below the title and its blank input line, ahead of that history. Use the result only to listen. Keep the original insertion text separate for save verification. A queued Submit can proceed only when the saved page produces the same editor boundary. This requires no additional file read, device command or timer.
+
 On the ordinary local installed Reader route, the released three-contact Blank Start opens and binds an empty conversation using the existing page rules. Publish the title without creating a turn or calling the model. Once the saved title is verified against the new binding and empty conversation revision, use the title and its separator as the boundary for the existing opt-in editor subscription.
 
 If the title and an exact top edit are saved together, verify the title-only scene by excluding only that edit in memory. Keep the edit in the editor. After a restart, the same verified boundary can recover the unsent text while the local page binding and empty conversation revision still match. Only an explicit Submit from the current editor can commit the first user turn. The existing clear and answer flow then applies.

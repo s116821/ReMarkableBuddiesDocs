@@ -93,6 +93,13 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 - **AND** a partial save, navigation, mismatched text or replacement gesture SHALL NOT authorize a new turn
 - **AND** if the early listener refuses the edit, Buddy SHALL keep the verified page available for an ordinary post-save Submit without replaying the refused edit
 
+#### Scenario: Submit while a reused page is saving
+
+- **WHEN** the local Reader releases the final key of a new handwritten exchange on an existing conversation page with the shortcut enabled
+- **THEN** Buddy SHALL offer the same early listener with the new exchange directly below the input line and the complete earlier transcript below it
+- **AND** Buddy SHALL leave the draft untouched until the verified save matches that page and transcript, even when the editor saves the draft with the answer
+- **AND** an edit to the earlier transcript SHALL prevent the waiting submission from being dispatched
+
 #### Scenario: The user explicitly corrects an earlier answer
 
 - **WHEN** a user explicitly corrects the prior answer in the follow-up or there is a verified correction in its bound history
