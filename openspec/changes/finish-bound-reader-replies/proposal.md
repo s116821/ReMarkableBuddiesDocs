@@ -10,6 +10,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 - Finish an accepted shared typed Reader reply once on return to its unchanged conversation during the same installed service run.
 - When a new handwritten conversation has saved only its heading, show the original question and reply together on return.
 - Continue a bound conversation from a generated answer while the tablet save remains unconfirmed. Preserve the exact reply, its separate delivery state, and the priority of an explicit user correction.
+- Listen for a typed follow-up as soon as Reader finishes writing a handwritten exchange on an existing conversation page, just as on a new page.
 - Recognize an unsent follow-up when the user reopens the same conversation after a restart, even if the tablet saved it alongside the previous answer.
 - Keep the local composer available for a different submission when focus changes before the editor can clear a retained draft.
 - Let users start typing as soon as Buddy finishes a new conversation title, Writer draft or notice, even when the editor saves both changes together.
