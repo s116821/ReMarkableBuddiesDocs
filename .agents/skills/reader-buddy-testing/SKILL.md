@@ -78,7 +78,8 @@ start with insertion in the middle of a two-page notebook.
 1. Prepare a source page with saved handwriting and a question, followed by an
    ordinary non-conversation page with distinct saved ink. Open the source and
    record both original pages, their order and their ink.
-2. Hold one finger in the lower-right corner for three seconds and release once.
+2. Hold one finger in the configured corner (lower-right by default) for
+   **two seconds**, then lift. The release triggers Buddy.
    Verify that Buddy captures the source and visibly selects the new adjacent
    Buddy page **before the first provider request**. Compare the page transition
    and the request-start event from the same run. Confirm the answer is visible
@@ -89,10 +90,11 @@ start with insertion in the middle of a two-page notebook.
    the first provider request, keeps the first turn visible and leaves the
    notebook at three pages.
 
-Test last-page append separately from a disposable one-page notebook with saved
-handwriting. Use the same hold and verify `[source, new Buddy page]`, intact
-source ink, selection before the first provider request and the answer visible
-on the Buddy page.
+Test last-page append separately in a disposable one-page notebook. Circle
+`24 / 6` and write “What is the answer to this?” beside it. Use the same hold
+and verify `[source, new Buddy page]`, intact source ink, selection before the
+first provider request and a visible answer of **4** on the Buddy page.
+
 Test the standalone archive with its prepared blank successor when that
 distribution is in scope. [Installation modes](https://github.com/s116821/ReMarkableBuddies/blob/main/README.md#using-reader-on-the-tablet)
 
@@ -105,9 +107,10 @@ exponents; a correct API response does not prove correct keyboard output.
 Include representative connected cursive and shorthand, varying slant and spacing,
 plus ambiguous/illegible and absent-question cases. Preserve failures. An abstract
 summary after misreading a question is a failure, even if every source fact is true.
-The app independently rereads the page without the proposed answer before writing; uncertain
-or differing readings should decline the request. Agreement reduces risk but is
-not proof of correct recognition. Record conservative false rejections too.
+Compare the displayed question with the original handwriting. The combined
+preview can read the request once and use the next call to compose the answer.
+For builds that independently reread the question, check that uncertain or
+conflicting readings stop the answer. Record false rejections too.
 Retain the failing handwriting when diagnosing a miss. Record whether Buddy saw
 the actual gesture, received a provider response, saved the page, and displayed
 the answer. If a finger press produced no request, record the failed trigger.
