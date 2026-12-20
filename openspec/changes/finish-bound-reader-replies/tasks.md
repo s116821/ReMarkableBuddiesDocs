@@ -36,6 +36,8 @@
 
 - [ ] Use ordinary Submit for corrections. Identify the original handwritten turn and capture separately from typed turns that inherit its image. Retire the earlier [edit-based receiver](https://github.com/s116821/ReMarkableBuddies/pull/581).
 - [ ] Verify that a confirmed correction uses the original image and corrected transcription. Leave learning unchanged for ambiguous follow-ups, unconfirmed edits and changed evidence.
+- [ ] Preserve Reader and Writer handwriting labels through typed follow-ups and note revisions. Verify direct capture ownership, the separate ordinary capture, and typed turns that reuse source material.
+- [ ] On the tablet, correct a handwritten note request in a new message. Check the revision reflects the new words, the prior exchange stays intact and the clarification alone adds no handwriting example.
 - [ ] Submit a clarification on the tablet and verify one new exchange above the unchanged original, including when handwriting learning is disabled.
 
 ## 3. Verify delivery

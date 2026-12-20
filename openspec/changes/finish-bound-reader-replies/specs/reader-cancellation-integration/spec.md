@@ -179,3 +179,10 @@ Reader SHALL accept a correction through ordinary Submit as a new user turn, pre
 
 - **WHEN** learning is disabled, the target is ambiguous or the original turn, page binding or capture no longer matches
 - **THEN** the message remains a normal conversational follow-up and no handwriting example is saved
+
+#### Scenario: Correct a handwritten instruction when refining a note
+
+- **WHEN** a user types a correction to a handwritten Writer request or asks Writer to use a conversation containing a handwritten question
+- **THEN** the follow-up history SHALL identify the original interpreted turns as transcriptions when their retained captures establish ownership
+- **AND** a typed revision, an assistant reply or a turn that merely reuses an image SHALL remain unmarked
+- **AND** the correction SHALL take precedence without changing earlier turns or authorizing learning
