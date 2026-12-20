@@ -90,10 +90,11 @@ start with insertion in the middle of a two-page notebook.
    the first provider request, keeps the first turn visible and leaves the
    notebook at three pages.
 
-Test last-page append separately in a disposable one-page notebook. Circle
-`24 / 6` and write “What is the answer to this?” beside it. Use the same hold
-and verify `[source, new Buddy page]`, intact source ink, selection before the
-first provider request and a visible answer of **4** on the Buddy page.
+Test last-page append separately in a disposable one-page notebook with saved
+handwriting. For example, use a circled `24 / 6` with “What is the answer to
+this?” beside it. Use the same hold and verify `[source, new Buddy page]`,
+intact source ink, selection before the first provider request and a visible
+answer of **4** for that example.
 
 Test the standalone archive with its prepared blank successor when that
 distribution is in scope. [Installation modes](https://github.com/s116821/ReMarkableBuddies/blob/main/README.md#using-reader-on-the-tablet)
