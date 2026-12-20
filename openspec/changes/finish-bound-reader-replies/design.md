@@ -42,6 +42,8 @@ If a restart interrupts the clear, the cached transcript can belong to the immed
 
 An editor that still holds an uncertain edit may refuse the subscription until that editor restarts. Respect that refusal. Only superseding an unresolved clear upgrades the local effect journal to format 3. It preserves the original wire reply or missing reply. Older builds cannot read format 3. Keep a compatible build for recovery and never discard the journal to downgrade.
 
+If the editor confirms it preserved a retained draft without removing it, retire that listener and recheck the current local binding once. The owner verifies the transcript and retained turn before listening again. An unchanged Submit leaves the text in place. A different question needs its own Submit and durable receipt. An uncertain removal does not schedule this recheck.
+
 ### Submitting a draft in the local preview
 
 On the ordinary local installed Reader route, the released three-contact Blank Start opens and binds an empty conversation using the existing page rules. Publish the title without creating a turn or calling the model. Once the saved title is verified against the new binding and empty conversation revision, use the title and its separator as the boundary for the existing opt-in editor subscription.
