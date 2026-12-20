@@ -15,7 +15,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 - Keep the next explicit Submit available on the same conversation page after a verified failure reply.
 - Let the first typed question start an ordinary local Reader conversation opened with Blank Start. Reuse the opt-in Submit path after the title is confirmed on disk.
 - On a new Submit during generation, preserve both requests in order and discard any superseded response. The installed input owner must supply a genuine submission before this path can run.
-- Distinguish a submitted edit to a saved handwritten question from a new draft. Keep the original user turn and capture available for an explicit correction.
+- Accept a correction as a new message. Keep the original question and answer intact and identify the handwritten turn from its retained capture.
 
 ## Capabilities
 

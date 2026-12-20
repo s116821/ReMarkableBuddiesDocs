@@ -328,9 +328,12 @@ an unfinished integration task, not an inferred capability.
 
 ### Correcting a saved Reader question on its conversation page
 
-An explicit edit of the handwritten question may identify the full original
-page PNG retained by the installed Reader. The input owner must identify this
-sample explicitly. An image ordinal continues to name an individual ImageUse.
+The user corrects a misreading by submitting a new message. The original
+question and answer stay in history. A confirmed example pairs the corrected
+transcription with the original page PNG, excluding conversational framing
+such as “I meant”. The input owner must identify the exact handwritten turn.
+Neither the latest image nor a typed turn inheriting it establishes that link.
+An image ordinal continues to name an individual ImageUse.
 The receiver checks the current revisions of the original capture and its
 interpreted user turn, the page's position at capture time, and the binding
 between that source page and the open Buddy conversation. The only image
