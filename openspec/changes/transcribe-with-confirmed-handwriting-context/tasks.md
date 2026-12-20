@@ -153,3 +153,9 @@ model-qualification prerequisite, implicit selector activation or premature arch
   [Buddy CI on f7ecb3b](https://github.com/s116821/ReMarkableBuddies/actions/runs/42357465114),
   and [Docs CI on dfc2932](https://github.com/s116821/ReMarkableBuddiesDocs/actions/runs/42358076954).
 - [ ] Attach and qualify the real native image and explicit user-intent owner separately.
+
+## Confirming Writer instructions
+
+- [x] Resolve a handwritten Writer request to its original editor capture, including a separate capture owner. Preserve the interpreted request ID and reject mismatched evidence. [Implementation](https://github.com/s116821/ReMarkableBuddies/pull/665)
+- [x] Verify that a confirmed example uses the original request text and image. Check local storage and shared preparation, including rejection of a typed turn that carries the same image. [Hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50680994619/job/156386414961)
+- [ ] Verify the correction on the tablet after the confirmation interaction is chosen.

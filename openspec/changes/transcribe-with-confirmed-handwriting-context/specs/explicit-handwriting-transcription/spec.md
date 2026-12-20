@@ -205,6 +205,12 @@ of unknown publication SHALL follow.
 - **WHEN** the input owner explicitly confirms corrected handwriting text for an exact eligible retained original source
 - **THEN** the existing record contract stores the exact original sample/text and correction under stable identity, preserves expected-head conflict/status semantics, and exposes it to later admitted profile selection.
 
+#### Scenario: Confirm a misread handwritten instruction
+
+- **WHEN** the input owner confirms the corrected words of an earlier handwritten Writer request on the bound conversation page
+- **THEN** the receiver SHALL use the interpreted request's ID and text with its original editor image, including when a separate preparation turn captured that image
+- **AND** it SHALL refuse mismatched or changed evidence without editing either message or using the note body as the original instruction
+
 #### Scenario: Refinement is not confirmation
 - **WHEN** ordinary Refine, dissatisfaction, model agreement, cancellation or question-mark erasure occurs
 - **THEN** zero handwriting correction records are created unless a separate explicit confirmation intent was supplied.

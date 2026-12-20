@@ -341,3 +341,13 @@ needed is the original PNG, under the existing size and format limits. The
 store checks the conversation, binding, turn and capture revisions together
 when saving the correction. The saved sample names the original user turn
 and its source. Ordinary typed follow-ups continue as conversation turns.
+
+### Correcting a handwritten Writer instruction
+
+The same confirmation can refer to a specific earlier handwritten note request
+in this conversation. Use the original request's wording rather than a
+transcribed page of the notebook. Verify the original editor capture against
+the bound page and retain the request's turn ID, including when a separate
+preparation turn owns the image. Reject a stale or mismatched link. Saving
+the note, typing a refinement and submitting a correction are not consent
+to retain a handwriting example.
