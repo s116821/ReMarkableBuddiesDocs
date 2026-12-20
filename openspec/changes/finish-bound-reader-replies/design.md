@@ -78,6 +78,8 @@ Keep the result of answering separate from the saved text that the editor can us
 
 ## Correcting handwriting in a new message
 
+Build the handwriting labels for follow-ups from the same conversation snapshot as the text. For Writer, match the original page capture to its owner. When an ordinary note uses a separate preparation turn, require the request’s own normalized source and the matching capture from that exchange and document. Carry only turn identifiers through text-only history. Reuse the existing model input label without changing stored turns, fetching an image or enrolling an example.
+
 Use ordinary Submit for a message such as “Actually, I meant blue, not glue.” Keep the submitted words in their own turn, answer them in context and show the exchange at the top. Leave the earlier interpretation and reply intact. Never subscribe to edits of displayed history to collect corrections.
 
 Use the capture's original user turn, source record and conversation to identify handwriting. A typed message can inherit an image for context without becoming handwritten. Keep learning separate from answering. Pass only an explicit, unambiguous correction and the matching original to the [handwriting receiver](../transcribe-with-confirmed-handwriting-context/runtime-integration-contract.md#correcting-a-saved-reader-question-on-its-conversation-page). An unresolved reference or a disabled profile must leave the reply path available.
