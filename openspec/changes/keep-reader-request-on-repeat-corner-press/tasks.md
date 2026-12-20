@@ -1,7 +1,7 @@
 ## 1. Buddy behavior
 
-- [ ] 1.1 Keep qualified corner repeats out of interruption and request admission while one released Reader request is active. Preserve the existing guard for unrelated input and integrity loss.
-- [ ] 1.2 Keep a held repeat consumed through release across the return to idle, then admit a fresh hold through the existing trigger.
+- [x] 1.1 Keep qualified corner repeats out of interruption and request admission while one released Reader request is active. Preserve the existing guard for unrelated input and integrity loss.
+- [x] 1.2 Keep a held repeat consumed through release across the return to idle, then admit a fresh hold through the existing trigger.
 
 ## 2. Verification and delivery
 
