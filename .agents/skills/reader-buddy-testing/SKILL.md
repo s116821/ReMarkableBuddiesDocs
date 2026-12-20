@@ -75,7 +75,7 @@ For an installation with automatic answer-page creation, start with one disposab
 notebook page. An existing example with handwriting works. For example, circle a
 calculation and write “What is the answer to this?” next to it.
 With the page open, hold one finger in the configured corner (lower-right by
-default) for three seconds and release. Verify that Buddy captures the source and
+default) for two seconds and release. Verify that Buddy captures the source and
 visibly opens the new adjacent conversation page **before the first model request**.
 Use the observed page transition and the request-start event from the same run
 to establish their order. Confirm that the answer appears on that page and the
