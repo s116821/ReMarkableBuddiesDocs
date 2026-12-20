@@ -118,6 +118,13 @@ After restart, Buddy SHALL recognize the current unsent top edit on a locally bo
 - **THEN** Buddy SHALL accept the new question once and retain the earlier question in history without clearing or sending it again.
 - **AND** only the outstanding clear for that exact retained question may be superseded. A page visit, file save or new draft ID alone SHALL NOT release an editor operation.
 
+#### Scenario: The editor confirms preservation on the same visit
+
+- **WHEN** the local Reader has retained a question, the editor confirms it left the draft in place and the original page and transcript still match
+- **THEN** Buddy SHALL listen for a different explicit Submit without requiring a page turn or restart
+- **AND** submitting unchanged text SHALL leave the listener available without clearing the text or sending another request
+- **AND** an unknown removal outcome SHALL NOT authorize this recovery
+
 #### Scenario: Typing begins before the first save
 
 - **WHEN** the editor saves a completed blank conversation title, Writer result or terminal notice together with the user's first top edit

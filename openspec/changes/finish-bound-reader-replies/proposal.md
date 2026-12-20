@@ -11,6 +11,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 - When a new handwritten conversation has saved only its heading, show the original question and reply together on return.
 - Continue a bound conversation from a generated answer while the tablet save remains unconfirmed. Preserve the exact reply, its separate delivery state, and the priority of an explicit user correction.
 - Recognize an unsent follow-up when the user reopens the same conversation after a restart, even if the tablet saved it alongside the previous answer.
+- Keep the local composer available for a different submission when focus changes before the editor can clear a retained draft.
 - Let users start typing as soon as Buddy finishes a new conversation title, Writer draft or notice, even when the editor saves both changes together.
 - Keep the next explicit Submit available on the same conversation page after a verified failure reply.
 - Let the first typed question start an ordinary local Reader conversation opened with Blank Start. Reuse the opt-in Submit path after the title is confirmed on disk.
