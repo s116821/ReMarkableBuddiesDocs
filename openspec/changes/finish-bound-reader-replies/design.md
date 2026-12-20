@@ -72,11 +72,11 @@ For a terminal typed notice, compare the original target's saved content indepen
 
 Keep the result of answering separate from the saved text that the editor can use for the next draft. A provider error can leave a verified notice at the top of the original conversation. Reuse that boundary for the opt-in listener on the next idle pass, without waiting for navigation. The error remains a failure and grants no answer or Undo receipt. A missing or changed save, newer question or failed service cannot arm this path.
 
-## Correcting the question in a saved exchange
+## Correcting handwriting in a new message
 
-Use the same verified presentation as the latest exchange. Derive the editable range from the displayed question after its optional source label. The label, answer and surrounding history stay outside the range. Use the saved turn's own capture and its position when the page was captured. A newer capture of the same notebook page cannot substitute for that image.
+Use ordinary Submit for a message such as “Actually, I meant blue, not glue.” Keep the submitted words in their own turn, answer them in context and show the exchange at the top. Leave the earlier interpretation and reply intact. Never subscribe to edits of displayed history to collect corrections.
 
-A supporting editor can report either a draft or an explicit replacement on one subscription. Only drafts take the existing conditional clear path. Match a replacement to the pinned question and pass the exact replacement and original image reference to the [handwriting receiver](../transcribe-with-confirmed-handwriting-context/runtime-integration-contract.md#correcting-a-saved-reader-question-on-its-conversation-page). A correction does not authorize erasing text. The application still owns presentation and resubmission.
+Use the capture's original user turn, source record and conversation to identify handwriting. A typed message can inherit an image for context without becoming handwritten. Keep learning separate from answering. Pass only an explicit, unambiguous correction and the matching original to the [handwriting receiver](../transcribe-with-confirmed-handwriting-context/runtime-integration-contract.md#correcting-a-saved-reader-question-on-its-conversation-page). An unresolved reference or a disabled profile must leave the reply path available.
 
 ## Verification
 
