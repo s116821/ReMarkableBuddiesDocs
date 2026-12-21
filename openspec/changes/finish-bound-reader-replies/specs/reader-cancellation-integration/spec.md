@@ -228,6 +228,13 @@ Reader SHALL accept a correction through ordinary Submit as a new user turn, pre
 - **WHEN** the user submits “Actually, I meant blue, not glue” in the conversation
 - **THEN** Reader retains that exact message and presents the new exchange above the original question and answer without rewriting either
 
+#### Scenario: Buddy reads the question but misses its subject in a shared notebook
+
+- **WHEN** Buddy saves the handwritten question and a clarification on the new conversation page
+- **THEN** the user can submit a new message there, including after reopening the unchanged conversation
+- **AND** Reader uses the original image and handwritten question without treating the clarification as a model answer or enrolling a handwriting example
+- **AND** a changed notice or stale conversation cannot authorize that submission
+
 #### Scenario: A typed turn uses the same source image
 
 - **WHEN** a typed follow-up inherits the image of an earlier handwritten question
