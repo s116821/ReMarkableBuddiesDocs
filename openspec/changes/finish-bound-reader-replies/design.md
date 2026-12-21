@@ -100,6 +100,8 @@ Keep the result of answering separate from the saved text that the editor can us
 
 ## Correcting handwriting in a new message
 
+If Buddy can read a marked question but needs clarification, ask the user to rephrase it. Avoid directing them to edit the original or promising a shortcut on devices where it is off. In a shared notebook with Submit enabled, reuse the saved notice and its input line. Match the original question, the clarification immediately after it and the failure record for that reply. Reopening requires the same saved text and current conversation revision. Include the handwritten question and original image in the next request. Leave the canned reply out of model history. A missed selection with no readable question still supplies only the image.
+
 For an explicitly confirmed message, save the first shared example through the running Reader's storage session. Use the message's original operation and time on retry. Release the catalog lock before checking Drive, then verify the document and settings again before saving. The existing worker registers the example for other images. This storage path adds no gesture and does not interpret Submit as consent.
 
 For another question from the source page, use the existing bounded history. Label only earlier turns tied to their own original capture. Where the answer uses a frozen evidence record, identify those turns by sequence in the model instructions so the record stays byte-for-byte intact. An explicit clarification takes precedence whether or not the previous answer has finished saving. Keep independent transcription limited to the current ink.
