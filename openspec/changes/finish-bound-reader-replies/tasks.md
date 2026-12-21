@@ -1,5 +1,7 @@
 ## 1. Bind generation and delivery to the original page
 
+- [x] Check plain typed answers through both local and shared composers. [Buddy #693](https://github.com/s116821/ReMarkableBuddies/pull/693) · [Hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50915453405/job/157170774533) used modeled replies. The local conversation took one call for an ordinary answer, and the shared editor saved `4` without a JSON wrapper. Writer routing and invalid controls passed their checks. Physical Submit remains open.
+
 - [x] Check the installed editor identity, empty-page retry, structured handwriting metadata and ordinary plain-text answer on the routed Reader path. [Buddy #691](https://github.com/s116821/ReMarkableBuddies/pull/691) · [Hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50882770888/job/157058584444). A modeled hold opened the conversation before recognition. The supplied reading had no presentation markup. The plain answer and supervised editor checks passed. A second hold reused the same blank page with one insertion and one heading. The physical retry remains open.
 - [ ] On RM2, reuse the inserted conversation after a recognition failure. Verify a visible answer or clarification, with the original page intact.
 
