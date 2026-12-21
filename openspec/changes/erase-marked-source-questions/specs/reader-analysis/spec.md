@@ -24,6 +24,12 @@ The ordinary source Reader SHALL use its existing capture and analysis to observ
 
 Reader SHALL use one checked question-only region in the exact acknowledged full-page overview. It SHALL reject missing, duplicate, malformed, overflowed or out-of-frame erase geometry. Before an erase effect it SHALL freshly acknowledge the exact interpreted question, observed original document/page, retained capture and region together through the same ordinary interpretation operation. The region SHALL describe the question separately from the selected topic and answer. Historical readback SHALL remain inspectable without effect authority. Source: `Attempt::prepare`, ordinary interpretation and receipt publication, and the checked Reader geometry in `conversation/reader_plan.rs`.
 
+#### Scenario: Inspect source ink after saving a shared answer
+
+- **WHEN** the editor verifies a shared answer in the same visit and the original interpretation includes a bounded handwritten question mark and its associated words
+- **THEN** a supported editor with an available connection and time remaining MAY inspect the preceding source page once using that question rectangle
+- **AND** Reader SHALL skip this read for an unmarked question or a live Submit listener, preserve the original ink and keep the saved answer independent of the inspection result
+
 #### Scenario: Capture and interpretation precede effect
 
 - **WHEN** the existing Reader admits a marked, bounded fragment and the source binding is current
