@@ -1,6 +1,6 @@
 ## 1. Bind generation and delivery to the original page
 
-- [ ] Verify two handwritten submissions to one shared page with the installed Reader route. Check the saved second question and answer above the first exchange, one heading, distinct delivery records and the retained conversation after reopening.
+- [x] Verify two handwritten submissions to one shared page with the installed Reader route. The [hosted scenario](https://github.com/s116821/ReMarkableBuddies/pull/674#issuecomment-7900119302) reopened with 8 above 4, one heading and distinct delivery records. It then inserted before an ordinary neighbor.
 - [ ] Repeat on the RM2 with the same source and adjacent conversation page. Confirm no extra page and no replacement of the first exchange.
 
 - [x] Keep the original notebook, page and exchange through model completion after foreground navigation.
@@ -12,13 +12,14 @@
 
 ## 2. Continue a bound Reader conversation
 
-- [ ] Open or reuse a shared conversation from the installed three-finger gesture without interpreting ink, creating a turn or consuming a queued Writer request.
-- [ ] Verify a newly saved heading and accept the first explicit typed question once. Exercise draft recovery, changed content or ownership, reuse and an answer without an inherited source.
+- [x] Open or reuse a shared conversation from the installed Blank Start route. The [hosted scenario](https://github.com/s116821/ReMarkableBuddies/pull/669#issuecomment-7898693783) saved one heading, created no capture or turn and recovered the first typed question exactly once. Changed headings and page IDs were refused.
+- [ ] Follow that first Submit through the Reader model handoff and a confirmed answer on the same page. Verify that no source image or earlier exchange enters the request.
+- [ ] Verify that Blank Start leaves a queued Writer request available for its own gesture.
 - [ ] On a connected tablet with shared notebooks enabled, start a blank conversation, reopen it with an unsent draft, submit once and verify the answer on that page. Confirm that an ordinary neighbor survives.
 
 - [x] Use the save watcher's prior text to offer Submit on a reused local conversation after the final Reader key release. The [hosted Reader scenario](https://github.com/s116821/ReMarkableBuddies/actions/runs/50668464314/job/156346928774) verified the new exchange above older replies, excluded the unsent draft and rejected changed history. [Submit change](https://github.com/s116821/ReMarkableBuddies/pull/659) · [Save order in the test](https://github.com/s116821/ReMarkableBuddies/pull/660)
 - [ ] On the tablet, submit a typed follow-up as a second handwritten answer finishes on the same page. Verify one new exchange above both earlier exchanges.
-- [ ] In the shared Reader scenario, offer Submit after the first answer's final key. Check a combined answer and draft save, unchanged context, and rejection of partial or mismatched text.
+- [x] In the [shared Reader scenario](https://github.com/s116821/ReMarkableBuddies/pull/671#issuecomment-7898693761), offer Submit after the first answer's final key. Check a combined answer and draft save, unchanged context, and rejection of partial or mismatched text.
 - [ ] On a shared notebook on the tablet, submit “double that” as the first answer appears. Verify that 8 appears once above 4.
 
 - [x] Offer the existing Submit listener at idle while a new handwritten answer is saving. Match the projected page and text against the verified draft boundary before consuming an offer. Exercise the first edit saved alongside the answer in the existing Reader scenario. [Hosted Reader and save checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50350061094/job/155325050892)
@@ -26,7 +27,7 @@
 
 - [x] Preserve the next draft boundary through a failed typed delivery with verified feedback. Check recovery on the same visit, preservation of the error and refusal without verified text. [Hosted cases](https://github.com/s116821/ReMarkableBuddies/actions/runs/50343072806/job/155300628370)
 - [ ] On the tablet, verify that a fresh explicit Submit works above a saved failure message without reopening the notebook.
-- [ ] Restore the shared input line on return after a typed Reader provider failure. Check an unsent draft, changed notice, subsequent Submit and exclusion of the failed exchange from context.
+- [x] Restore the shared input line on return after a typed Reader provider failure. The [hosted scenario](https://github.com/s116821/ReMarkableBuddies/pull/670#issuecomment-7898693790) recovered the draft, rejected a changed notice and excluded the failed exchange from the next submission's context.
 - [ ] On the tablet, leave and return to that saved notice. Confirm that only a new explicit Submit starts a request.
 
 - [x] Arm the opt-in editor after the ordinary local Blank Start title save. The application scenario verifies an empty ledger before Submit, recovery of a top edit saved with the title and after restart, refusal of a changed title or binding, and one first question on Submit. [Preview implementation](https://github.com/s116821/ReMarkableBuddies/pull/582) · [Hosted check](https://github.com/s116821/ReMarkableBuddies/actions/runs/50279166295/job/155080866153)
