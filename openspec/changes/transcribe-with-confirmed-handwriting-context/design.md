@@ -125,4 +125,6 @@ Store reopen is installed into runtime. Native input attachments remain open.
 
 ## Handwritten instructions in Writer
 
+Writer reads the instruction before it extracts content for the note. Include eligible examples in that first recognition request even when Reader is disabled. Keep the existing limit of three examples and exclude the target image. For a current-page draft or export, reuse the same selection during extraction because both steps read the original image. A cropped region or a whole notebook has its own target images and requires separate selection. The examples describe handwriting only. They cannot select an action, authorize an export or supply content for the note.
+
 Use the same evidence that labels the request in conversation history. A handwritten instruction can own the original capture directly. For a page or notebook draft the capture can instead belong to a preparation turn in the same exchange. Verify the interpreted request, its normalized source, the preparation turn and the original capture together. Keep the request's identity for the example. An unrelated picture, a typed refinement or a later answer cannot supply the original words.

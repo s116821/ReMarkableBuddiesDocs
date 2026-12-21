@@ -85,3 +85,5 @@ Native intent attachment remains separate from source/API qualification.
 ## Correcting a handwritten Writer request
 
 When a later message explicitly corrects the words of a Writer request, use the request and the image on which it was written. Keep the note body and the correction message separate. Continue to require an explicit confirmation before saving a handwriting example.
+
+When Writer runs on its own, let it use confirmed handwriting examples as it reads the instruction that determines what to do with the page.

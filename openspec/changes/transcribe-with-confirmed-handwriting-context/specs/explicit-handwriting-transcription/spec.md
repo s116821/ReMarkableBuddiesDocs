@@ -184,6 +184,14 @@ bounds and intended source/test changes are in runtime-integration-contract.md.
 - **WHEN** a captured Reader operation sends its existing analysis and verification calls
 - **THEN** both receive the same frozen example IDs/PNGs and original target images, verification receives no proposed question/answer, and original response formats/agreement/two-recognition-call budget remain.
 
+#### Scenario: Writer reads a handwritten instruction with Reader disabled
+
+- **WHEN** Writer runs with Reader disabled and the active handwriting profile has eligible confirmed examples
+- **THEN** the existing instruction recognition request SHALL include those examples as handwriting references, excluding the current target image
+- **AND** for the same unmodified page, extraction SHALL reuse the selection made during instruction recognition
+- **AND** Writer SHALL keep the handwritten instruction distinct from example text and note content
+- **AND** this SHALL neither add a model request nor enable Reader
+
 #### Scenario: Writer recognizes before generating a note
 - **WHEN** an admitted retained source-image operation enters Writer receiving
 - **THEN** examples affect the existing normalization call before validated normalized-source/archive admission, only a whole Page result proceeds, and examples never become source units or note-generation instructions.
