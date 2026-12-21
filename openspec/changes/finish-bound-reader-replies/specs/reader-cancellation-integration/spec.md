@@ -9,6 +9,20 @@
 
 Reader SHALL keep an accepted question bound to its captured source, original notebook, conversation page and exchange. Changing the foreground notebook or returning to My files SHALL allow the bound model request to finish. The answer SHALL be delivered only to that destination. A foreground-only backend SHALL keep the exact answer available for delivery when it cannot address the original page, without reopening the notebook, typing into another page, or claiming a successful page write. An explicitly canceled request or invalidated source capture SHALL use the existing cooperative cancellation path.
 
+#### Scenario: The installed editor saves the routed Reader response
+
+- **WHEN** the routed recognition result supplies the handwritten question and selection as structured data
+- **THEN** Buddy SHALL format the question itself without requiring a model-written header, divider or placeholder answer
+- **AND** it SHALL use a plain-text answer for ordinary handwritten conversation without research or citation requirements
+- **AND** it SHALL preserve explicit abstention and refuse ambiguous or incomplete input
+- **AND** delivery of an answer or clarification SHALL recognize the already admitted editor copy using its session path, supervisor parent, PID and start ticks, with the existing page and visit checks intact
+
+#### Scenario: Retry after a failed first display
+
+- **WHEN** a new hold reaches the same bound page after an earlier failure before the first write
+- **THEN** Buddy SHALL reuse the page for its first display if the original binding is unclaimed and the page is still verifiably blank
+- **AND** it SHALL preserve intervening edits, avoid duplicate insertion and never replay a claimed write
+
 #### Scenario: Open notebook B while the answer for A is pending
 
 - **WHEN** a question started in notebook A has a bound conversation page and the user opens B before the provider responds
