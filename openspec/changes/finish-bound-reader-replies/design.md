@@ -54,6 +54,12 @@ An editor that still holds an uncertain edit may refuse the subscription until t
 
 If the editor confirms it preserved a retained draft without removing it, retire that listener and recheck the current local binding once. The owner verifies the transcript and retained turn before listening again. An unchanged Submit leaves the text in place. A different question needs its own Submit and durable receipt. An uncertain removal does not schedule this recheck.
 
+### First answer in a shared notebook
+
+After the last answer key is released, offer the same provisional listener used by the local editor. Keep the offer on its original connection. Compare the complete saved title, question and answer after removing just the new input from a copy of the scene. Retain the digest of the actual file including the draft. The draft remains user input and never becomes part of the answer.
+
+Only the first write to the newly inserted shared page can use this combined save. Verify the original selection, page, binding, conversation revision and pending answer before consuming the offer. A generic local save cannot settle a shared write. A reused page still needs its own visit and page-order checks.
+
 ### Submitting a draft in the local preview
 
 After the last key release, the opt-in listener can use the text Buddy just wrote on a new page. On a reused page the save watcher already holds the earlier transcript. Insert the new exchange in memory below the title and its blank input line, ahead of that history. Use the result only to listen. Keep the original insertion text separate for save verification. A queued Submit can proceed only when the saved page produces the same editor boundary. This requires no additional file read, device command or timer.

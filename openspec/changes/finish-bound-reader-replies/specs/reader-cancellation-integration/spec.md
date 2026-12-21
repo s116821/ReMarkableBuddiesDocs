@@ -109,6 +109,14 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 - **AND** a partial save, navigation, mismatched text or replacement gesture SHALL NOT authorize a new turn
 - **AND** if the early listener refuses the edit, Buddy SHALL keep the verified page available for an ordinary post-save Submit without replaying the refused edit
 
+#### Scenario: Submit while the first shared answer is saving
+
+- **WHEN** the shortcut is enabled and the first handwritten answer on a new shared conversation page finishes typing
+- **THEN** Buddy SHALL listen for the next explicit Submit after the last key release, without waiting for the file save
+- **AND** Buddy SHALL accept a save containing the complete expected exchange plus a draft only on the input line, retaining the actual file revision and excluding the draft from the answer
+- **AND** a partial exchange, different page or changed selected transaction SHALL NOT authorize a clear or a new request
+- **AND** the matching saved exchange SHALL allow one explicit Submit on its original connection
+
 #### Scenario: Submit while a reused page is saving
 
 - **WHEN** the local Reader releases the final key of a new handwritten exchange on an existing conversation page with the shortcut enabled
