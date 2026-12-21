@@ -12,7 +12,7 @@
 
 ## 2. Continue a bound Reader conversation
 
-- [ ] Keep Submit available across a typed reply save on local and shared pages. Verify that a fast draft above a confirmed typed question preserves the listener and a changed transcript does not.
+- [x] Keep Submit available across a typed reply save on local and shared pages. [Hosted checks](https://github.com/s116821/ReMarkableBuddies/pull/678#issuecomment-7904364691) verified draft recovery and refusal of changed text. Physical keyboard timing remains open.
 - [ ] On the tablet, submit a third turn as the second answer appears. Check each keyboard, one new exchange and no extra request from an unsent edit.
 
 - [x] Open or reuse a shared conversation from the installed Blank Start route. The [hosted scenario](https://github.com/s116821/ReMarkableBuddies/pull/669#issuecomment-7898693783) saved one heading, created no capture or turn and recovered the first typed question exactly once. Changed headings and page IDs were refused.
@@ -54,6 +54,7 @@
 
 - [x] Use ordinary Submit for corrections. Identify the original handwritten turn independently of inherited images. [Replaced the edit receiver](https://github.com/s116821/ReMarkableBuddies/pull/649) · [Two handwritten questions in one conversation](https://github.com/s116821/ReMarkableBuddies/pull/656#issuecomment-7888275002)
 - [x] Verify an explicitly confirmed correction against the original image and corrected transcription, including refusal of ambiguous wording and changed evidence. [Local save and shared preparation](https://github.com/s116821/ReMarkableBuddies/actions/runs/50636281374/job/156246264228) covered the correction handlers. Ordinary Submit alone creates no sample.
+- [x] Save the first confirmed example through the open shared store. [Buddy #682](https://github.com/s116821/ReMarkableBuddies/pull/682) and the [hosted scenario](https://github.com/s116821/ReMarkableBuddies/actions/runs/50776679018/job/156692615943) verified the same revision on replay, unchanged history and selection only for other images after registration. The editor and Drive were modeled. Live confirmation and sync remain open.
 - [x] Preserve Reader and Writer handwriting labels through typed follow-ups and note revisions. [Hosted history and note checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50670925832/job/156354647447) exercised direct capture ownership, the separate ordinary capture and typed turns that reuse source material. [Implementation](https://github.com/s116821/ReMarkableBuddies/pull/661)
 - [ ] On the tablet, correct a handwritten note request in a new message. Check the revision reflects the new words, the prior exchange stays intact and the clarification alone adds no handwriting example.
 - [ ] Submit a clarification on the tablet and verify one new exchange above the unchanged original, including when handwriting learning is disabled.
