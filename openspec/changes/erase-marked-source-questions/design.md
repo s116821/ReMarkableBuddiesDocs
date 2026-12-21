@@ -6,7 +6,7 @@ Allow the existing analysis response to carry the marked fragment and region eve
 
 Reuse the complete region check behind `conversation/reader_plan.rs::checked_region`. Require one rectangle with positive width and height, nonnegative origin and overflow-checked right and bottom inside the original overview. Never substitute the selected content center, a topic mask, another capture or the current Buddy response page.
 
-On a shared notebook, take the question rectangle from the committed interpretation. Use the captured source and the answer page from this same delivery. After the editor verifies the answer, the existing portrait transform and previous-page query can report how many lines intersect or cross the rectangle. Reuse the original request deadline and give queued Submit input priority. Skip the query on departure or when the editor lacks the capability. This read neither erases ink nor confirms a handwriting example.
+On a shared notebook, take the question rectangle from the committed interpretation. Use the captured source and the answer page from this same delivery. After the editor verifies the answer, the existing portrait transform and previous-page query can report how many lines intersect or cross the rectangle. Local and shared answers use the same editor connection for inspection and Submit. When the save arrives, keep a matching early listener and retire a mismatched one. If the shortcut is enabled and the saved composer is ready, skip the optional query even if the first listener has yet to start. Otherwise keep the original deadline and skip the query on departure or when the editor lacks the capability. This read neither erases ink nor confirms a handwriting example.
 
 ## Fresh association
 
