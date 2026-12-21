@@ -12,6 +12,9 @@
 
 ## 2. Continue a bound Reader conversation
 
+- [x] Reopen a shared Writer draft with unsent text. Recover the revision request separately, keep the displayed draft linked to its original turn and leave submission to the user. [Buddy #689](https://github.com/s116821/ReMarkableBuddies/pull/689) · [Hosted scenario](https://github.com/s116821/ReMarkableBuddies/actions/runs/50857245199/job/156969513835). The modeled editor saved the note and “Make the note shorter.” together. A fresh visit restored the exact draft revision and unsent message with no change to the shared conversation.
+- [ ] Repeat on a connected tablet with shared storage. Reopen a handwritten note with an unsent revision, submit once, then revisit the revised note and verify that no export occurred.
+
 - [x] Verify that the installed local Writer route recovers a new typed message saved with a handwritten note draft. Keep the original draft and wait for explicit Submit. [Buddy #688](https://github.com/s116821/ReMarkableBuddies/pull/688) · [Hosted scenario](https://github.com/s116821/ReMarkableBuddies/actions/runs/50845787930/job/156930854779). With a modeled editor and model, the recovered message became a separate turn and an explicit confirmation referenced the original handwriting.
 - [ ] On the tablet, ask Writer for a note by hand, type a revision above the draft, leave and return. Submit once and verify that the revision appears on the same page without exporting.
 

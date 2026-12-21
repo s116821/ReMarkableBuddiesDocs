@@ -165,6 +165,13 @@ After restart, Buddy SHALL recognize the current unsent top edit on a locally bo
 - **THEN** Buddy SHALL recover the revision request separately from the displayed note only if the saved text, binding and Writer result revision still match
 - **AND** returning SHALL leave the original draft unchanged and make no new submission or export
 
+#### Scenario: Return to a shared Writer draft
+
+- **WHEN** the same tablet reopens a shared conversation after saving a full Writer draft with unsent typing above it
+- **THEN** Buddy SHALL restore the input separately from the note only while the displayed draft revision, conversation, page binding and note text still match
+- **AND** reopening SHALL NOT submit, refine or export anything
+- **AND** a shortened receipt without the full draft SHALL NOT authorize a reviewed Save
+
 #### Scenario: The editor did not confirm clearing
 
 - **WHEN** Buddy restarts after committing a submitted question and the same text remains visible
