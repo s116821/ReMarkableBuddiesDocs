@@ -2,6 +2,12 @@
 
 Buddy captures a marked source page and opens or reuses an adjacent conversation page before asking the model. Its foreground writer sends input to the page on screen, which can change while the model is answering.
 
+## Starting a shared conversation by typing
+
+Handle the existing three-finger gesture before the shared Reader interprets the source or checks a queued Writer request. Use the selected notebook's current binding, adjacent binding or native insertion path in that order. Only a new page needs the empty heading. Never rewrite an existing page to recover a missing heading.
+
+Keep the heading receipt local to the tablet that wrote it. Reuse the editor's saved input boundary and check the shared root, binding, page and displayed content when accepting a draft. An empty root alone cannot authorize Submit. A new question has its own text and no inherited image. Keep ordinary answer and notice recovery unchanged.
+
 ## Decisions
 
 Capture the source and destination identities once. Carry the same conversation and exchange through recognition, generation and placement. Normal navigation may revoke permission for foreground input. It cannot cancel already accepted model work. Keep explicit cancellation, service failure and source or destination conflicts distinct.

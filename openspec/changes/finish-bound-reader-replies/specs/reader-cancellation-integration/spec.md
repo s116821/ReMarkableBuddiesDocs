@@ -76,6 +76,22 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 
 ## ADDED Requirements
 
+### Requirement: Start a shared conversation without a handwritten question
+
+The installed shared notebook editor SHALL handle the released three-finger Blank Start independently of handwritten requests. It SHALL reuse the current or adjacent matching conversation or insert a new conversation directly after the source. Opening or saving the page SHALL NOT submit a turn, call a model or consume a queued Writer request.
+
+#### Scenario: Open an empty conversation before another notebook page
+
+- **WHEN** the user requests Blank Start on an eligible shared notebook page with an ordinary neighbor
+- **THEN** Buddy inserts a conversation page between them, displays only its heading and empty input, and preserves the neighbor.
+- **AND** repeating the gesture on the source or the conversation reuses the same page without rewriting it.
+
+#### Scenario: Send the first typed question
+
+- **WHEN** the user explicitly submits the first draft on that verified empty conversation with the editor shortcut enabled
+- **THEN** Buddy retains the exact text once and answers it on that page without assuming the neighboring handwriting is the question.
+- **AND** a saved draft can be reopened without sending it. A changed heading, binding or conversation revision invalidates the original input boundary.
+
 ### Requirement: A bound Reader follow-up can use a generated answer before delivery is confirmed
 
 The ordinary Reader follow-up SHALL include a prior complete generated Reader answer for the same bound conversation in its bounded model history even when delivery is pending or unconfirmed. It SHALL include the exact text once in ledger order and identify its current delivery outcome. An explicit user correction SHALL take precedence over the earlier answer. Reading this context SHALL leave the delivery state, saved page, and any independently edited content untouched. A question without a complete generated answer SHALL NOT acquire an inferred assistant turn.
