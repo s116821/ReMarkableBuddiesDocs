@@ -66,6 +66,10 @@ Only the first write to the newly inserted shared page can use this combined sav
 
 After the last key release, the opt-in listener can use the text Buddy just wrote on a new page. On a reused page the save watcher already holds the earlier transcript. Insert the new exchange in memory below the title and its blank input line, ahead of that history. Use the result only to listen. Keep the original insertion text separate for save verification. A queued Submit can proceed only when the saved page produces the same editor boundary. This requires no additional file read, device command or timer.
 
+Typed replies use the same listener between the last key and the saved reply. Build its boundary from the cleared page and the full exchange just written. Only the verified reply can supply the conversation revision for the next Submit. Keep the same connection if the page and its text match. A missing or mismatched confirmation retires the listener without consuming an edit.
+
+While the model is answering a saved typed question, the next draft can change the file revision before the first progress update. Reuse the scene already read for that update. Accept a change confined to the input line for listening only. Keep the original write checks on the answer.
+
 On the ordinary local installed Reader route, the released three-contact Blank Start opens and binds an empty conversation using the existing page rules. Publish the title without creating a turn or calling the model. Once the saved title is verified against the new binding and empty conversation revision, use the title and its separator as the boundary for the existing opt-in editor subscription.
 
 If the title and an exact top edit are saved together, verify the title-only scene by excluding only that edit in memory. Keep the edit in the editor. After a restart, the same verified boundary can recover the unsent text while the local page binding and empty conversation revision still match. Only an explicit Submit from the current editor can commit the first user turn. The existing clear and answer flow then applies.

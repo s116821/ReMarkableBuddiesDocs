@@ -12,6 +12,9 @@
 
 ## 2. Continue a bound Reader conversation
 
+- [ ] Keep Submit available across a typed reply save on local and shared pages. Verify that a fast draft above a confirmed typed question preserves the listener and a changed transcript does not.
+- [ ] On the tablet, submit a third turn as the second answer appears. Check each keyboard, one new exchange and no extra request from an unsent edit.
+
 - [x] Open or reuse a shared conversation from the installed Blank Start route. The [hosted scenario](https://github.com/s116821/ReMarkableBuddies/pull/669#issuecomment-7898693783) saved one heading, created no capture or turn and recovered the first typed question exactly once. Changed headings and page IDs were refused.
 - [x] Follow that first Submit through the Reader model handoff and a confirmed answer on the same page. The [hosted scenario](https://github.com/s116821/ReMarkableBuddies/pull/676#issuecomment-7901667403) sent the first question once without an image or earlier exchange and verified one saved reply on the original page.
 - [ ] Verify that Blank Start leaves a queued Writer request available for its own gesture.
