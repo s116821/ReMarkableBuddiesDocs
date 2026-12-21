@@ -18,6 +18,12 @@ For the installed Reader save witness, compare the saved exchange against the or
 
 On the supported RM2 3.29 stock notebook path, the hold indicates the person has finished writing. Retain the saved selected source and use its available handwriting after opening the intended adjacent conversation. The post-opening check establishes the distinct destination and its association with the original source. This scope does not ask the service to classify the rest of the screen or time the pen save. Record the observed opening and reply directly. No screenshot artifact or new workflow timer is required.
 
+### Page reads during opening
+
+An ordinary page observation or source capture used to read system service state twice before querying the companion broker, twice immediately after the query and twice after the device replied. The broker lookup only reads ownership. Start it after checking the live process, input, lease and deadline. Keep the complete pair of service samples immediately before the SDK call and another pair before returning the result. The same group, policy, invocation and job comparisons apply to each pair. A failed check ends the request. No service state is cached between operations.
+
+This applies to ordinary page reads wherever they occur, including selection checks and output readback. Reconnect, development capture with its own time budget, insertion, recovery and final provider delivery keep their separate checks. The SDK timing includes transport progress and ownership polling. It excludes the surrounding service checks and cannot establish when the e-ink display changed.
+
 ## Verification
 
 Observe the ordinary service at the point where it sends the first provider request. The intended conversation page must already be current. Exercise both a one-page notebook and an existing adjacent conversation. Refuse one opening and check that the provider receives zero requests. For a successful opening, delay the provider response and then release a success or a failure. Check the outcome in that same conversation. On the installed tablet, record gesture release, visible page opening, first provider dispatch and visible reply separately. A page saved on disk alone cannot establish when it became visible.

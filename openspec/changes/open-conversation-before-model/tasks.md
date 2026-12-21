@@ -1,5 +1,6 @@
 ## Implementation and acceptance
 
+- [x] Verify ordinary page reads use one fresh service check on each side of the SDK call and reject changed policy at either point. Keep checks on mutations and delivery unchanged. [Buddy #692](https://github.com/s116821/ReMarkableBuddies/pull/692) · [Hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50900144237/job/157118432354). The peer tests verified the checks and refusal behavior. Physical page-opening time remains unmeasured for this change.
 - [x] Open or reuse the conversation from the retained source through the ordinary lower-right submission, independently of model completion.
 - [x] On a selection, handwriting or provider failure after opening, save one short reply with any verified question. Display it on the original conversation while it is still writable. [Stable service regression](https://github.com/s116821/ReMarkableBuddies/pull/366)
 - [ ] Display the saved reply once when the user returns to the conversation after the request has finished. Preserve the original ink, existing turns and unrelated pages.
