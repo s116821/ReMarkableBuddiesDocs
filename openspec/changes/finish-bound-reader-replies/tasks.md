@@ -12,6 +12,9 @@
 
 ## 2. Continue a bound Reader conversation
 
+- [x] Verify that the installed local Writer route recovers a new typed message saved with a handwritten note draft. Keep the original draft and wait for explicit Submit. [Buddy #688](https://github.com/s116821/ReMarkableBuddies/pull/688) · [Hosted scenario](https://github.com/s116821/ReMarkableBuddies/actions/runs/50845787930/job/156930854779). With a modeled editor and model, the recovered message became a separate turn and an explicit confirmation referenced the original handwriting.
+- [ ] On the tablet, ask Writer for a note by hand, type a revision above the draft, leave and return. Submit once and verify that the revision appears on the same page without exporting.
+
 - [x] Keep Submit available across a typed reply save on local and shared pages. [Hosted checks](https://github.com/s116821/ReMarkableBuddies/pull/678#issuecomment-7904364691) verified draft recovery and refusal of changed text. Physical keyboard timing remains open.
 - [ ] On the tablet, submit a third turn as the second answer appears. Check each keyboard, one new exchange and no extra request from an unsent edit.
 

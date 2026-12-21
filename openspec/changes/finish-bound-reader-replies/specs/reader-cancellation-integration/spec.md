@@ -159,6 +159,12 @@ After restart, Buddy SHALL recognize the current unsent top edit on a locally bo
 - **WHEN** the user reopens the conversation after Buddy restarts and continues typing above the saved answer
 - **THEN** Buddy recognizes the whole draft, excluding the answer and prior exchanges, and waits for Submit.
 
+#### Scenario: Return to a note requested by hand
+
+- **WHEN** the local resident editor saves a Writer draft and an unsent revision request together, then the user returns to that conversation
+- **THEN** Buddy SHALL recover the revision request separately from the displayed note only if the saved text, binding and Writer result revision still match
+- **AND** returning SHALL leave the original draft unchanged and make no new submission or export
+
 #### Scenario: The editor did not confirm clearing
 
 - **WHEN** Buddy restarts after committing a submitted question and the same text remains visible
