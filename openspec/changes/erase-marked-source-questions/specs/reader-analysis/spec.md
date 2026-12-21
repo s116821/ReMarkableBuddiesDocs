@@ -30,6 +30,12 @@ Reader SHALL use one checked question-only region in the exact acknowledged full
 - **THEN** a supported editor with an available connection and time remaining MAY inspect the preceding source page once using that question rectangle
 - **AND** Reader SHALL skip this read for an unmarked question or a live Submit listener, preserve the original ink and keep the saved answer independent of the inspection result
 
+#### Scenario: The marked answer saves before the first Submit listener starts
+
+- **WHEN** a local or shared answer saves on the current page and the enabled shortcut has a verified composer
+- **THEN** Reader SHALL leave that composer available for the next message without first querying the previous page for ink
+- **AND** a correction SHALL be a new submission that keeps the original interpretation and its source capture
+
 #### Scenario: Capture and interpretation precede effect
 
 - **WHEN** the existing Reader admits a marked, bounded fragment and the source binding is current

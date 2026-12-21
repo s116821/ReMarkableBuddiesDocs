@@ -76,6 +76,8 @@ failure remains separate from the successful successor run.
 
 ## Shared marked question and clarification acceptance
 
+- [x] Verify that a marked answer saved before the first Submit listener leaves the composer ready without an ink query. Check the same question with the shortcut off. [Buddy #690](https://github.com/s116821/ReMarkableBuddies/pull/690) · [Hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50871418062/job/157019160672). The modeled shared editor saved the marked answer before listening. The shortcut case kept a verified composer without a query. With the shortcut off the editor received one query. Physical Submit timing remains open.
+
 - [x] Carry the saved question region into shared answer verification. Reuse the local read-only ink query after the save without interrupting the next Submit.
 - [x] Exercise a marked answer followed by an unmarked question on the same page. Check the original page, selected page, rectangle and number of reads.
 
