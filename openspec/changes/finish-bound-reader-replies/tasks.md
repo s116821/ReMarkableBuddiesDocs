@@ -1,5 +1,8 @@
 ## 1. Bind generation and delivery to the original page
 
+- [ ] Verify two handwritten submissions to one shared page with the installed Reader route. Check the saved second question and answer above the first exchange, one heading, distinct delivery records and the retained conversation after reopening.
+- [ ] Repeat on the RM2 with the same source and adjacent conversation page. Confirm no extra page and no replacement of the first exchange.
+
 - [x] Keep the original notebook, page and exchange through model completion after foreground navigation.
 - [x] Preserve the actual answer for its original destination, without a cancellation message or input to the other notebook.
 - [x] Exercise switching notebooks during recognition and answer generation. Verify that a reply stays with its original page and an independent edit survives. [Application regression](https://github.com/s116821/ReMarkableBuddies/actions/runs/47616781018/job/145978643755)

@@ -76,6 +76,14 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 
 ## ADDED Requirements
 
+#### Scenario: Ask another handwritten question from the same shared source page
+
+- **GIVEN** the source has an adjacent bound conversation page with a verified earlier exchange
+- **WHEN** the user asks another handwritten question from the source
+- **THEN** Reader SHALL open that conversation before recognition and insert the new exchange below its heading and above the earlier exchange
+- **AND** Reader SHALL preserve the earlier exchange and use the same conversation and page without adding a heading or another page
+- **AND** Reader SHALL confirm delivery only from the saved insertion at the original destination, independently of storing the answer in history
+
 ### Requirement: Start a shared conversation without a handwritten question
 
 The installed shared notebook editor SHALL handle the released three-finger Blank Start independently of handwritten requests. It SHALL reuse the current or adjacent matching conversation or insert a new conversation directly after the source. Opening or saving the page SHALL NOT submit a turn, call a model or consume a queued Writer request.

@@ -5,6 +5,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 ## What Changes
 
 - Bind the captured question and its reply to the original notebook, conversation page and exchange.
+- Show a new handwritten question and its answer above the earlier exchanges when the shared notebook already has a bound conversation page.
 - Let ordinary navigation proceed independently of a bound model request. Preserve the actual reply for its destination without writing into the newly viewed notebook.
 - Exercise switching notebooks while a reply is in flight and verify the destination on return.
 - Finish an accepted shared typed Reader reply once on return to its unchanged conversation during the same installed service run.

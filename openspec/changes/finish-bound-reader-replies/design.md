@@ -102,6 +102,12 @@ Use ordinary Submit for a message such as â€œActually, I meant blue, not glue.â€
 
 Use the capture's original user turn, source record and conversation to identify handwriting. A typed message can inherit an image for context without becoming handwritten. Keep learning separate from answering. Pass only an explicit, unambiguous correction and the matching original to the [handwriting receiver](../transcribe-with-confirmed-handwriting-context/runtime-integration-contract.md#correcting-a-saved-reader-question-on-its-conversation-page). An unresolved reference or a disabled profile must leave the reply path available.
 
+## Handwritten questions on an existing shared page
+
+Open the bound neighbor before recognition. For a new Reader question, use the verified heading and current saved page as the insertion point and baseline. Keep the composer and older exchanges intact. Claim the new question before writing it, then claim the answer against the save containing that question. Confirm the combined insertion on the same visit before recording delivery. A generated answer in history alone cannot confirm what the user sees.
+
+A return to uncertain prior output remains context only. Reuse neither a fresh-page claim nor the first heading. Blank Start and Writer keep their separate behavior.
+
 ## Verification
 
 Start a question in A and open B while the model is working. Verify B stays visible and unchanged, then return to A and read the answer once in the original exchange. Check that reopening A used the saved reply. A writer that supports updates by page ID can also demonstrate delivery while B is still open.
