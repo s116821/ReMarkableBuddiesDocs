@@ -92,6 +92,8 @@ For the [same-conversation supersession requirement](specs/reader-cancellation-i
 
 For handwritten requests in the local resident service, pass the Writer result's conversation revision to the editor save watcher. The page binding can predate generation, so its earlier revision cannot identify the saved note. Reuse the same check for a draft, clarification or export receipt. Saving these results only makes the input available again. It cannot authorize another export or an Undo.
 
+For a shared note, the device that verified the full draft saves the displayed turn revision in its existing local input cache. Reopening checks the current shared history and the unchanged note on the original page before restoring the input line. A short notice that the full draft is available elsewhere cannot stand in for a reviewed note. The cache contains no note text and never syncs.
+
 Once Buddy releases the last key for a new title or Writer result, use the same read-only save watcher as a finished answer. Carry the exact conversation revision that created the title or authorized the Writer result. A later save may establish an editable starting point only while that revision and page binding still match. A title, draft or notice cannot settle a Reader answer.
 
 For a terminal typed notice, compare the original target's saved content independently of keyboard activity. Keep foreground checks on the intermediate question because Buddy still has keys to send. In both paths, exclude only a separable top edit from the comparison and retain the real file digest.
