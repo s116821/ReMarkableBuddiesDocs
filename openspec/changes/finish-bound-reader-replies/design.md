@@ -2,6 +2,16 @@
 
 Buddy captures a marked source page and opens or reuses an adjacent conversation page before asking the model. Its foreground writer sends input to the page on screen, which can change while the model is answering.
 
+## Receiving the first handwritten reply on installed firmware
+
+The editor runs as a private copy named `reader` under the supervisor's session directory. A save check that requires the stock name `xochitl` rejects that same editor after a successful insertion. Accept the copy only as a direct child of this Buddy process under the installed session path, with the original PID and start ticks. Keep existing boot, runtime, notebook, page and visit checks. Stock process discovery stays separate.
+
+The first routed request returns a transcription and machine-readable evidence about the handwriting, selection and intent. Buddy validates the data and owns every displayed label and divider. No model-written header, delimiter or placeholder answer is required. Preserve abstentions and do not retry recognition to repair presentation.
+
+For an ordinary handwritten question that needs no research or citations, the answer step takes conversational text. Research results, routing between Reader and Writer, and explicit actions retain their own validation. A transcription cannot double as an answer.
+
+If an attempt fails before writing, the next explicit hold can use the same bound conversation. Only an unclaimed first display may resume on a verified empty page. A saved blank revision must still match. A previously absent scene may have materialized empty. Recheck the destination before writing and leave changed ink untouched.
+
 ## Returning after a provider error
 
 When a typed Reader request fails, keep the verified notice's input boundary in the existing tablet-local cache. On return, match the notebook, editor, binding, latest failed exchange and saved text. Only the input line may contain new text. Reopening cannot resend the request or promote a failed exchange to completed history.
