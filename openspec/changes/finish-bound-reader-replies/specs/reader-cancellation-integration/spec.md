@@ -17,6 +17,13 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **AND** it SHALL preserve explicit abstention and refuse ambiguous or incomplete input
 - **AND** delivery of an answer or clarification SHALL recognize the already admitted editor copy using its session path, supervisor parent, PID and start ticks, with the existing page and visit checks intact
 
+#### Scenario: Follow up by typing with Writer available
+
+- **WHEN** a user submits an ordinary question from a local or shared Buddy conversation
+- **THEN** Reader SHALL accept the model’s plain answer or clarification in the same call without requiring a heading or JSON wrapper
+- **AND** Buddy SHALL format the exchange and keep the submitted text and answer on the original conversation
+- **AND** only a valid routing control may select a Writer operation. An invalid control SHALL NOT be displayed as an answer or initiate a draft, revision or export.
+
 #### Scenario: Retry after a failed first display
 
 - **WHEN** a new hold reaches the same bound page after an earlier failure before the first write

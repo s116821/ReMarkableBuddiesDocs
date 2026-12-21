@@ -6,6 +6,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 
 - Recognize the installed editor and reuse an unchanged, empty conversation page when a first attempt fails before writing.
 - Have Buddy format the question and answer. Keep handwriting data separate from ordinary conversational replies.
+- Accept plain text for typed Reader answers in local and shared conversations, including when Writer is available.
 
 - Bind the captured question and its reply to the original notebook, conversation page and exchange.
 - Restore an unsent revision above a shared Writer draft on return to the same conversation.

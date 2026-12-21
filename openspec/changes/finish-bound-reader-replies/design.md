@@ -10,6 +10,8 @@ The first routed request returns a transcription and machine-readable evidence a
 
 For an ordinary handwritten question that needs no research or citations, the answer step takes conversational text. Research results, routing between Reader and Writer, and explicit actions retain their own validation. A transcription cannot double as an answer.
 
+The typed composer makes one request for an ordinary answer. Previously it expected even a number like `8` inside a JSON object, and the simulator wrapped plain replies on the model’s behalf. Pass replies through unchanged. Reserve a standalone object with a `kind` field for routing a draft, a revision, a marked note or a disabled Reader request. Validate that control before acting. A malformed control cannot become note content or an answer. Keep the existing payload, page binding and explicit Save action.
+
 If an attempt fails before writing, the next explicit hold can use the same bound conversation. Only an unclaimed first display may resume on a verified empty page. A saved blank revision must still match. A previously absent scene may have materialized empty. Recheck the destination before writing and leave changed ink untouched.
 
 ## Returning after a provider error
