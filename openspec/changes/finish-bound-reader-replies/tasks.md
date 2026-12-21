@@ -15,6 +15,8 @@
 
 - [x] Use the save watcher's prior text to offer Submit on a reused local conversation after the final Reader key release. The [hosted Reader scenario](https://github.com/s116821/ReMarkableBuddies/actions/runs/50668464314/job/156346928774) verified the new exchange above older replies, excluded the unsent draft and rejected changed history. [Submit change](https://github.com/s116821/ReMarkableBuddies/pull/659) · [Save order in the test](https://github.com/s116821/ReMarkableBuddies/pull/660)
 - [ ] On the tablet, submit a typed follow-up as a second handwritten answer finishes on the same page. Verify one new exchange above both earlier exchanges.
+- [ ] In the shared Reader scenario, offer Submit after the first answer's final key. Check a combined answer and draft save, unchanged context, and rejection of partial or mismatched text.
+- [ ] On a shared notebook on the tablet, submit “double that” as the first answer appears. Verify that 8 appears once above 4.
 
 - [x] Offer the existing Submit listener at idle while a new handwritten answer is saving. Match the projected page and text against the verified draft boundary before consuming an offer. Exercise the first edit saved alongside the answer in the existing Reader scenario. [Hosted Reader and save checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50350061094/job/155325050892)
 - [ ] On the tablet, Submit “double that” as soon as the first answer appears. Confirm the draft is accepted once, with 8 above 4. Check that typing without Submit sends nothing.
