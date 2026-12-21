@@ -20,6 +20,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 - Accept a correction as a new message. Keep the original question and answer intact and identify the handwritten turn from its retained capture.
 - Keep that distinction when a conversation moves between Reader and Writer, including when the user revises a note by typing.
 - Retain the same distinction when a new handwritten question continues the conversation after a correction.
+- Let a shared notebook user open an empty conversation in the installed editor and explicitly submit its first typed question.
 
 ## Capabilities
 

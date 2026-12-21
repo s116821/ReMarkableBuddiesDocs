@@ -9,6 +9,10 @@
 
 ## 2. Continue a bound Reader conversation
 
+- [ ] Open or reuse a shared conversation from the installed three-finger gesture without interpreting ink, creating a turn or consuming a queued Writer request.
+- [ ] Verify a newly saved heading and accept the first explicit typed question once. Exercise draft recovery, changed content or ownership, reuse and an answer without an inherited source.
+- [ ] On a connected tablet with shared notebooks enabled, start a blank conversation, reopen it with an unsent draft, submit once and verify the answer on that page. Confirm that an ordinary neighbor survives.
+
 - [x] Use the save watcher's prior text to offer Submit on a reused local conversation after the final Reader key release. The [hosted Reader scenario](https://github.com/s116821/ReMarkableBuddies/actions/runs/50668464314/job/156346928774) verified the new exchange above older replies, excluded the unsent draft and rejected changed history. [Submit change](https://github.com/s116821/ReMarkableBuddies/pull/659) · [Save order in the test](https://github.com/s116821/ReMarkableBuddies/pull/660)
 - [ ] On the tablet, submit a typed follow-up as a second handwritten answer finishes on the same page. Verify one new exchange above both earlier exchanges.
 
