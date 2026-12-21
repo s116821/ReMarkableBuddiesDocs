@@ -9,6 +9,7 @@ Reader already captures handwritten source questions and displays their interpre
 - Present the retained question in the Buddy conversation even when answering abstains. Use its original user turn and source evidence for any later explicit correction.
 - Use the existing ordinary page and viewport guard at the erase handoff. Preserve the printed page, surrounding notes, circles and highlights. A missing mark, unsafe region or stale input leaves the source intact. An uncertain erase stops the original attempt without a retry.
 - Keep typed requests, Writer input and explicit handwriting correction on their existing paths. Explain the handwritten-mark convention in the existing Reader usage guidance.
+- Reuse the local Reader’s read-only ink inspection for a shared answer after the editor verifies the save. Leave the source unchanged.
 
 ## Capabilities
 

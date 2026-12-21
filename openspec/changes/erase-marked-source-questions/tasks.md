@@ -76,6 +76,11 @@ failure remains separate from the successful successor run.
 
 ## Shared marked question and clarification acceptance
 
+- [x] Carry the saved question region into shared answer verification. Reuse the local read-only ink query after the save without interrupting the next Submit.
+- [x] Exercise a marked answer followed by an unmarked question on the same page. Check the original page, selected page, rectangle and number of reads.
+
+[Buddy #681](https://github.com/s116821/ReMarkableBuddies/pull/681) merged at [34e84d28](https://github.com/s116821/ReMarkableBuddies/commit/34e84d28256031afcc656991c2be2a653ff2ab48). The [hosted check](https://github.com/s116821/ReMarkableBuddies/actions/runs/50765609967/job/156655582165) ran `installed_selected_reader_opens_and_reuses_its_first_page`. The modeled editor received one ink query for the original page with rectangle `(18, 18, 110, 56)` after the marked answer saved. The unmarked follow-up reused the page without a second query. Physical line coverage and erasure remain open.
+
 - [x] Exercise a fresh shared source gesture with a readable marked question and no usable target. Verify the exact bound-page question and local clarification, original interpreted User turn and capture link, no About or generated answer, and no answer-stage request.
 - [x] Reopen the Store and submit a distinct marked question on the original source. Check the earlier User turn occurs once in the model transcript, the local clarification is excluded from that transcript, the same bound page is reused, and the prior display is not replayed.
 - [ ] Verify fresh marked-question handling when the original confirmed view becomes unsafe for writing, including no write to another page. Verify source ink preservation on supported RM2 hardware.

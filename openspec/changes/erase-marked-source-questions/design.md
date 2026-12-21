@@ -6,6 +6,8 @@ Allow the existing analysis response to carry the marked fragment and region eve
 
 Reuse the complete region check behind `conversation/reader_plan.rs::checked_region`. Require one rectangle with positive width and height, nonnegative origin and overflow-checked right and bottom inside the original overview. Never substitute the selected content center, a topic mask, another capture or the current Buddy response page.
 
+On a shared notebook, take the question rectangle from the committed interpretation. Use the captured source and the answer page from this same delivery. After the editor verifies the answer, the existing portrait transform and previous-page query can report how many lines intersect or cross the rectangle. Reuse the original request deadline and give queued Submit input priority. Skip the query on departure or when the editor lacks the capability. This read neither erases ink nor confirms a handwriting example.
+
 ## Fresh association
 
 Keep `Turn.text`, `Turn.sources` and the original capture as the historical evidence. The new association must name the original operation, conversation and exact interpreted user revision. It must bind the exact retained capture reference and overview digest/frame, the observed source document and page, and the checked question region. Obtain source and viewport facts from the same current capture owner. Historical resident facts may corroborate document/page identity. Legacy capture has explicit unavailable identity and cannot supply missing source facts.
