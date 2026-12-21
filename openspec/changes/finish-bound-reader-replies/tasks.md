@@ -13,7 +13,7 @@
 ## 2. Continue a bound Reader conversation
 
 - [x] Open or reuse a shared conversation from the installed Blank Start route. The [hosted scenario](https://github.com/s116821/ReMarkableBuddies/pull/669#issuecomment-7898693783) saved one heading, created no capture or turn and recovered the first typed question exactly once. Changed headings and page IDs were refused.
-- [ ] Follow that first Submit through the Reader model handoff and a confirmed answer on the same page. Verify that no source image or earlier exchange enters the request.
+- [x] Follow that first Submit through the Reader model handoff and a confirmed answer on the same page. The [hosted scenario](https://github.com/s116821/ReMarkableBuddies/pull/676#issuecomment-7901667403) sent the first question once without an image or earlier exchange and verified one saved reply on the original page.
 - [ ] Verify that Blank Start leaves a queued Writer request available for its own gesture.
 - [ ] On a connected tablet with shared notebooks enabled, start a blank conversation, reopen it with an unsent draft, submit once and verify the answer on that page. Confirm that an ordinary neighbor survives.
 
@@ -60,6 +60,7 @@
 
 - [x] After reopening the store, check that A's next typed prompt includes its saved answer exactly once, B's prompt excludes it, and the original delivery state is preserved. [Application change](https://github.com/s116821/ReMarkableBuddies/pull/342) · [Combined application tests](https://github.com/s116821/ReMarkableBuddies/actions/runs/47632909924/job/146029360055)
 - [x] Persist the verified question scene digest and original question and binding revisions with the deferred reply. Verify they survive a Store reopen and that stale evidence cannot block saving the reply. [Installed-service and Ledger results](https://github.com/s116821/ReMarkableBuddies/pull/380#issuecomment-7524911454)
+- [ ] In the installed Reader scenario, leave after the final key and save the answer with a draft. Verify one completed exchange, no listener or history action carried to the next page, and an intact draft when the original page reopens.
 - [ ] Verify the stock 3.29 app saving A after Buddy finished typing and the user opened B. Confirm exact delivery once by reading A's original page, with no further keyboard input, focus change, or model call. Check that partial or conflicting saves stay unconfirmed.
 - [x] Insert text after the verified question without taking focus. The [hosted editor](https://github.com/s116821/ReMarkableOpenSDK/actions/runs/50221437329/job/154889777446) refused another page and a changed boundary, accepted the exact edit and refused a duplicate.
 - [x] For a verified first heading, prepare one edit containing the missing handwritten exchange. [Buddy #608](https://github.com/s116821/ReMarkableBuddies/pull/608#issuecomment-7861024015) at [101cf6d8](https://github.com/s116821/ReMarkableBuddies/commit/101cf6d8fd122351105b6a5b982ab583c4031094) retained the question and reply when switching notebooks, rejected a changed scene and kept an uncertain insertion claimed. The [hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50444898251/job/155649675037) used a modeled save and a separate page with ink. A page with no confirmed heading stays pending.
