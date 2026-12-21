@@ -2,6 +2,10 @@
 
 Buddy captures a marked source page and opens or reuses an adjacent conversation page before asking the model. Its foreground writer sends input to the page on screen, which can change while the model is answering.
 
+## Returning after a provider error
+
+When a typed Reader request fails, keep the verified notice's input boundary in the existing tablet-local cache. On return, match the notebook, editor, binding, latest failed exchange and saved text. Only the input line may contain new text. Reopening cannot resend the request or promote a failed exchange to completed history.
+
 ## Starting a shared conversation by typing
 
 Handle the existing three-finger gesture before the shared Reader interprets the source or checks a queued Writer request. Use the selected notebook's current binding, adjacent binding or native insertion path in that order. Only a new page needs the empty heading. Never rewrite an existing page to recover a missing heading.

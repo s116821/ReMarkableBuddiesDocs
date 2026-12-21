@@ -21,6 +21,8 @@
 
 - [x] Preserve the next draft boundary through a failed typed delivery with verified feedback. Check recovery on the same visit, preservation of the error and refusal without verified text. [Hosted cases](https://github.com/s116821/ReMarkableBuddies/actions/runs/50343072806/job/155300628370)
 - [ ] On the tablet, verify that a fresh explicit Submit works above a saved failure message without reopening the notebook.
+- [ ] Restore the shared input line on return after a typed Reader provider failure. Check an unsent draft, changed notice, subsequent Submit and exclusion of the failed exchange from context.
+- [ ] On the tablet, leave and return to that saved notice. Confirm that only a new explicit Submit starts a request.
 
 - [x] Arm the opt-in editor after the ordinary local Blank Start title save. The application scenario verifies an empty ledger before Submit, recovery of a top edit saved with the title and after restart, refusal of a changed title or binding, and one first question on Submit. [Preview implementation](https://github.com/s116821/ReMarkableBuddies/pull/582) · [Hosted check](https://github.com/s116821/ReMarkableBuddies/actions/runs/50279166295/job/155080866153)
 - [ ] On the tablet, open a new conversation with the three-contact Blank Start and verify that opening and saving send no question. With the editor shortcut enabled, verify that the first typed draft survives reopening and that explicit Submit answers exactly once on the same page.

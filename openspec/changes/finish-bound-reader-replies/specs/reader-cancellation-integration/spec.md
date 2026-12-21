@@ -160,6 +160,12 @@ After restart, Buddy SHALL recognize the current unsent top edit on a locally bo
 - **THEN** the enabled editor SHALL accept a fresh explicit Submit on that visit without requiring navigation or automatically resending the failed question
 - **AND** the failure SHALL remain recorded as such. An unverified notice SHALL NOT supply a draft boundary.
 
+#### Scenario: Reopen a verified shared Reader error
+
+- **WHEN** a typed Reader request in a shared notebook fails at the provider and the user returns to the saved error in the same tablet editor
+- **THEN** the enabled input line SHALL accept a new explicit Submit and preserve an unsent draft without replaying the failed request
+- **AND** the failed exchange SHALL stay out of the new question's model history. A changed notice, page binding or intervening turn SHALL invalidate that input boundary.
+
 ### Requirement: Submit the first typed question on a new local Reader conversation
 
 On the ordinary local installed Reader route, Buddy SHALL prepare an empty bound conversation after the released three-contact Blank Start without committing a turn or starting a model request. After verifying its saved title and empty conversation revision, Buddy SHALL use the existing opt-in editor subscription for the first typed question.
