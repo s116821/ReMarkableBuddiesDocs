@@ -238,6 +238,13 @@ Reader SHALL accept a correction through ordinary Submit as a new user turn, pre
 - **WHEN** learning is disabled, the target is ambiguous or the original turn, page binding or capture no longer matches
 - **THEN** the message remains a normal conversational follow-up and no handwriting example is saved
 
+#### Scenario: Save a confirmed example in a shared notebook
+
+- **WHEN** a correction message has been explicitly confirmed for the original handwriting in the current shared conversation
+- **THEN** the running Reader SHALL save one example with the original image and corrected transcription without modifying conversation history
+- **AND** replaying that confirmation SHALL return the original revision without another catalog request
+- **AND** after registration the example SHALL be eligible for different handwriting images and excluded for its own source image
+
 #### Scenario: Correct a handwritten instruction when refining a note
 
 - **WHEN** a user types a correction to a handwritten Writer request or asks Writer to use a conversation containing a handwritten question
