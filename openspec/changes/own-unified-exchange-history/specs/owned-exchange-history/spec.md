@@ -8,6 +8,11 @@ Native exchange Undo/Redo SHALL consume an actual current platform-owned present
 - **WHEN** actual native input and exact page/session/visit/content/turn ownership authorize a conditional history action
 - **THEN** only the eligible newest complete exchange may change after verified completion/readback, preserving composer/focus/header/status, older content, source records and external exports.
 
+#### Scenario: The answer and next draft save together
+- **WHEN** the original confirmed save includes a new draft above the newest complete exchange
+- **THEN** Undo and Redo SHALL preserve that draft, its line breaks and the earlier exchanges. The draft SHALL remain available for Submit without being copied into the history journal or treated as transcript text.
+- **AND** a later change to the saved page SHALL invalidate the original gesture permission.
+
 #### Scenario: User edit or uncertain native completion
 - **WHEN** the native owner changes, a protected/unrelated region is edited or completion/readback is lost or contradictory
 - **THEN** eligibility is invalidated and durable reconciliation is required without broad deletion, automatic replay or fabricated success.
