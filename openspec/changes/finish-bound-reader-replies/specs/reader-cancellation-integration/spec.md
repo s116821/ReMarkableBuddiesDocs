@@ -132,6 +132,19 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 - **AND** Buddy SHALL leave the draft untouched until the verified save matches that page and transcript, even when the editor saves the draft with the answer
 - **AND** an edit to the earlier transcript SHALL prevent the waiting submission from being dispatched
 
+#### Scenario: Submit immediately after a typed reply
+
+- **WHEN** the shortcut is enabled and Buddy finishes typing a reply to a typed question in a local or shared conversation
+- **THEN** Buddy SHALL listen for the next Submit as soon as the final key is released, including while the reply is saving
+- **AND** a waiting Submit SHALL be consumed only after the saved page and conversation confirm the same input boundary, with any new draft excluded from the reply
+- **AND** a failed confirmation SHALL leave the input untouched and SHALL NOT start another request
+
+#### Scenario: A draft saves before the first progress update
+
+- **WHEN** a local typed question is already confirmed and a new draft saves before the first model progress update
+- **THEN** the same page and unchanged transcript SHALL remain eligible for an explicit Submit
+- **AND** a draft save alone SHALL NOT dispatch a request or authorize writing over the draft
+
 #### Scenario: The user explicitly corrects an earlier answer
 
 - **WHEN** a user explicitly corrects the prior answer in the follow-up or there is a verified correction in its bound history

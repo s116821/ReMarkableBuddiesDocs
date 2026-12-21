@@ -13,6 +13,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 - Continue a bound conversation from a generated answer while the tablet save remains unconfirmed. Preserve the exact reply, its separate delivery state, and the priority of an explicit user correction.
 - Listen for a typed follow-up as soon as Reader finishes writing a handwritten exchange on an existing conversation page, just as on a new page.
 - Accept an immediate follow-up on a new shared conversation even if the editor saves its first answer and the next draft together.
+- Keep Submit available as each typed reply finishes on a local or shared page, including when the next draft saves before the first model progress update.
 - Recognize an unsent follow-up when the user reopens the same conversation after a restart, even if the tablet saved it alongside the previous answer.
 - Keep the local composer available for a different submission when focus changes before the editor can clear a retained draft.
 - Let users start typing as soon as Buddy finishes a new conversation title, Writer draft or notice, even when the editor saves both changes together.
