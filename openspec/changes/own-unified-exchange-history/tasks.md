@@ -4,6 +4,8 @@
 - [x] Forward quiet four-finger Undo and two-finger Redo to the existing history controller in the ordinary installed app. Preserve all other gesture routes.
 - [x] Bind the exchange to a fresh local reply and verify the exact page, visit, ledger revisions, live text and saved result. Retire the grant on uncertainty.
 - [x] Keep a local comparison baseline with each history edit. Reconcile the saved page on return without replaying the command or claiming a missing editor receipt.
+- [x] Preserve a draft saved with the answer in the installed history adapter. Match the complete editor prefix without copying the draft into the journal. Verify replies against the original request digest.
+- [ ] On the tablet, save a multiline draft with the answer, Undo and Redo, then reopen and submit the draft. Check that a later edit prevents another history action.
 - [ ] On the tablet, interrupt before the editor reply and between reply and save. Reopen after a restart and verify the next typed question works without duplicating the exchange.
 - [ ] Verify first and repeated actions on the physical tablet, including timing, paragraph breaks, drafts, older ink, cancellation, leaving the page and restoring a backup. Confirm source records and external notes stay unchanged.
 - [ ] Review the device evidence and required checks before synchronizing and archiving this change.

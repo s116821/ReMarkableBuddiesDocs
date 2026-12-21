@@ -16,12 +16,30 @@ reply to the journaled operation, then consume the notebook's save notification
 and verify the original page, remaining text, formatting and ink. A later edit
 or uncertain result consumes the live grant. Never retry a removal on reopen.
 
+When the answer and the next draft share one save, the saved file includes
+both, while the transcript excludes the draft. Verify the original file
+digest and the entire transcript before treating the intervening text as
+the composer. Match the full prefix in the editor. Keep the unsent draft on
+the page through both gestures and outside the transcript used for Submit.
+
 ## Interrupted saves
 
 Before sending an edit, keep the original file digest and a fingerprint of
 the page without the owned exchange in the same local journal entry. The
 fingerprint covers the binding, conversation revision, formatting and ink.
 Record the editor reply and the file observed on disk separately.
+
+Include the composer in that fingerprint. For a nonempty draft, retain
+the original request digest for reply matching and mark the stored span
+as omitting the draft. Only the live command needs the full prefix.
+On return, verify the whole shorter page including the draft before
+refreshing the transcript boundary. Never persist a copy of unsent text
+in the history journal.
+
+Existing records keep their exact wire bytes. Only the first edit with a
+nonempty composer requires journal format 4. Builds limited to formats 1–3
+cannot read that journal. Preserve it across rollback and use a compatible
+build to settle pending edits.
 
 On return, compare the exact page and all surrounding content. If the
 requested result is present, refresh the draft boundary and retire only that
