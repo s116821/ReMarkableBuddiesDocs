@@ -4,9 +4,9 @@ Buddy captures a marked source page and opens or reuses an adjacent conversation
 
 ## Reading another question
 
-On a return visit, page selection alone can leave the previous answer on screen throughout handwriting recognition. Keep the verified editor connection from opening the local conversation just long enough to offer the existing Working… label when recognition starts. Dispatch the provider first. Skip the label if the editor cannot show it. Close the connection when recognition finishes, including on failure, before checking the destination for any new text. The editor also hides the label when the user leaves or edits the page.
+On a return visit, page selection alone can leave the previous answer on screen throughout handwriting recognition. Keep the verified editor connection from opening the conversation just long enough to offer the existing Working… label when recognition starts. Dispatch the provider first. Skip the label if the editor cannot show it. Close the connection when recognition finishes, including on failure, before checking the destination for any new text. The editor also hides the label when the user leaves or edits the page.
 
-New pages retain their existing title behavior. Empty conversations, Writer-only operation, typed Submit and shared storage keep their current paths. No extra model request, page edit, connection, timer or acknowledgement is needed for the label.
+New pages retain their existing title behavior. Writer-only operation and typed Submit keep their current paths. On shared storage, offer the label only for a conversation this device can reuse for output. Release the storage locks after sending the request and before offering feedback. The label ends the connection, so use a fresh connection for the required destination check after recognition. Never open a connection just to show progress or wait for the editor to acknowledge it.
 
 ## Receiving the first handwritten reply on installed firmware
 
