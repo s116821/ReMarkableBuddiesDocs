@@ -1,5 +1,8 @@
 ## 1. Bind generation and delivery to the original page
 
+- [x] Offer progress after recognition dispatch on the verified, reused local page. Extend the installed workflow cases to cover refusal and normal delivery.
+- [ ] On RM2, confirm that the label appears beside the previous conversation heading while reading the new question, disappears without a saved edit and never follows a page change.
+
 - [x] Retain a marked question without a routing label for clarification. Cover the reused conversation page in the existing local and shared notebook scenarios.
 
 - [x] Support a complete Reader-only transcription in stock notebook routing. [Buddy #702](https://github.com/s116821/ReMarkableBuddies/pull/702) compares the same question with and without the Reader label and checks rejection of mixed controls, missing web preferences and duplicate keys in the existing question display scenario.
