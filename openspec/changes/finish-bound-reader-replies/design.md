@@ -2,6 +2,12 @@
 
 Buddy captures a marked source page and opens or reuses an adjacent conversation page before asking the model. Its foreground writer sends input to the page on screen, which can change while the model is answering.
 
+## Reading another question
+
+On a return visit, page selection alone can leave the previous answer on screen throughout handwriting recognition. Keep the verified editor connection from opening the local conversation just long enough to offer the existing Working… label when recognition starts. Dispatch the provider first. Skip the label if the editor cannot show it. Close the connection when recognition finishes, including on failure, before checking the destination for any new text. The editor also hides the label when the user leaves or edits the page.
+
+New pages retain their existing title behavior. Empty conversations, Writer-only operation, typed Submit and shared storage keep their current paths. No extra model request, page edit, connection, timer or acknowledgement is needed for the label.
+
 ## Receiving the first handwritten reply on installed firmware
 
 The editor runs as a private copy named `reader` under the supervisor's session directory. A save check that requires the stock name `xochitl` rejects that same editor after a successful insertion. Accept the copy only as a direct child of this Buddy process under the installed session path, with the original PID and start ticks. Keep existing boot, runtime, notebook, page and visit checks. Stock process discovery stays separate.
