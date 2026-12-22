@@ -1,5 +1,8 @@
 ## 1. Bind generation and delivery to the original page
 
+- [x] Show the complete Reader example when Writer is enabled. A live model read the question and circled expression correctly but returned only the inner reading. [Buddy #700](https://github.com/s116821/ReMarkableBuddies/pull/700) now shows the Reader intent and nests the handwriting fields under `reading`. The shared notebook scenario takes its response structure from the actual prompt. Reader-only examples keep the handwriting fields at the top level.
+- [ ] Check the revised routing prompt with a live model. Verify that a circled expression and its question produce one Reader request followed by a plain answer. Check the visible result separately on the tablet.
+
 - [x] Check the shared notebook with Reader and Writer enabled. [Buddy #695](https://github.com/s116821/ReMarkableBuddies/pull/695) · [Hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50942910506/job/157263433908). A modeled provider returned one routed reading for `24 / 6` and a plain `4`. The next typed question retained the original image and answer. Reader-only, invalid response and research checks passed. Physical verification remains open.
 
 - [x] Check plain typed answers through both local and shared composers. [Buddy #693](https://github.com/s116821/ReMarkableBuddies/pull/693) · [Hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50915453405/job/157170774533) used modeled replies. The local conversation took one call for an ordinary answer, and the shared editor saved `4` without a JSON wrapper. Writer routing and invalid controls passed their checks. Physical Submit remains open.
