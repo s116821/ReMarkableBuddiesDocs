@@ -24,6 +24,12 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **AND** a standalone reading mixed with a routing label, Writer instruction, guidance or answer SHALL NOT be accepted as a complete transcription or cause a Writer action
 - **AND** the same Reader enablement, research and destination checks SHALL apply
 
+#### Scenario: A marked question arrives without the outer Reader label or a clear selection
+
+- **WHEN** Reader is enabled and the local or shared notebook receives a valid standalone `marked-only` reading
+- **THEN** Buddy SHALL keep the exact question and its current image for the follow-up and ask for clarification without another recognition request or an answer call
+- **AND** it SHALL apply the same checks as for a labeled reading and reject mixed Writer controls
+
 #### Scenario: Follow up by typing with Writer available
 
 - **WHEN** a user submits an ordinary question from a local or shared Buddy conversation

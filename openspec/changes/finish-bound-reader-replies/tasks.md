@@ -1,5 +1,7 @@
 ## 1. Bind generation and delivery to the original page
 
+- [x] Retain a marked question without a routing label for clarification. Cover the reused conversation page in the existing local and shared notebook scenarios.
+
 - [x] Support a complete Reader-only transcription in stock notebook routing. [Buddy #702](https://github.com/s116821/ReMarkableBuddies/pull/702) compares the same question with and without the Reader label and checks rejection of mixed controls, missing web preferences and duplicate keys in the existing question display scenario.
 - [x] Apply the same rule to the resident Qt editor after opening the adjacent conversation. [Buddy #703](https://github.com/s116821/ReMarkableBuddies/pull/703) uses the shared decoder for local and shared notebook recognition. Repeat holds in the existing editor scenarios return the reading alone. Classification-only requests still require a label.
 
