@@ -1,5 +1,8 @@
 ## Implementation and acceptance
 
+- [x] Verify grouped editor checks. [Buddy #694](https://github.com/s116821/ReMarkableBuddies/pull/694) · [Hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50930196552/job/157220466806). Four-service samples, changed policy, broker checks and cancellation during a slow read passed. With injected service checks, the runtime refused a counted action before dispatch or withheld the result after one action. The test modeled the edit and service reads.
+- [ ] On the RM2, measure the first answer and typed follow-up with grouped editor checks. Verify the correct text on the original conversation page and a single submission.
+
 - [x] Verify ordinary page reads use one fresh service check on each side of the SDK call and reject changed policy at either point. Keep checks on mutations and delivery unchanged. [Buddy #692](https://github.com/s116821/ReMarkableBuddies/pull/692) · [Hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50900144237/job/157118432354). The peer tests verified the checks and refusal behavior. Physical page-opening time remains unmeasured for this change.
 - [x] Open or reuse the conversation from the retained source through the ordinary lower-right submission, independently of model completion.
 - [x] On a selection, handwriting or provider failure after opening, save one short reply with any verified question. Display it on the original conversation while it is still writable. [Stable service regression](https://github.com/s116821/ReMarkableBuddies/pull/366)
