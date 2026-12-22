@@ -4,6 +4,7 @@ During an RM2 trial, repeated presses in the configured corner interrupted an ac
 
 ## What Changes
 
+- Widen the selected corner from 68 to 88 virtual units per side. A finger settling near the previous boundary could cancel a deliberate hold on the RM2.
 - Keep processing the accepted Reader request through short or held single-finger presses that start and stay in its configured trigger corner.
 - Consume those presses as part of the active request. A contact held across completion cannot become the next hold. A separate hold after full release can start another request.
 - Retain the existing two-second Reader hold and full release, along with interruption, owned input, and input integrity checks.
