@@ -30,6 +30,9 @@
 
 ## 2. Continue a bound Reader conversation
 
+- [x] Request a temporary Return hint on an idle keyboard trial with [OpenSDK #104](https://github.com/s116821/ReMarkableOpenSDK/pull/104). Preserve progress during a reply and stock Return outside the trial.
+- [ ] Confirm the hint on the RM2 with the shortcut enabled, then submit from the top line with each keyboard and check that the instruction never appears in saved text.
+
 - [x] Reopen a shared Writer draft with unsent text. Recover the revision request separately, keep the displayed draft linked to its original turn and leave submission to the user. [Buddy #689](https://github.com/s116821/ReMarkableBuddies/pull/689) · [Hosted scenario](https://github.com/s116821/ReMarkableBuddies/actions/runs/50857245199/job/156969513835). The modeled editor saved the note and “Make the note shorter.” together. A fresh visit restored the exact draft revision and unsent message with no change to the shared conversation.
 - [ ] Repeat on a connected tablet with shared storage. Reopen a handwritten note with an unsent revision, submit once, then revisit the revised note and verify that no export occurred.
 

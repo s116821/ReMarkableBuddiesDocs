@@ -102,6 +102,8 @@ At startup and after a saved selection changes, the idle service can recover the
 
 For an opt-in keyboard trial, `REMARKABLE_BUDDIES_PREVIEW_SUBMIT=return` maps Return or an input method's newline at the end of the draft to Submit. Leaving it unset keeps the stock Return behavior. The permanent shortcut is undecided.
 
+When the trial is enabled and the editor waits for a question, request the SDK’s temporary **Type below · Return to send** hint beside the title. This uses the existing draft subscription, including a subscription started while the page saves. The pending-answer subscription still requests **Working…**. The editor offers the hint only on an unchanged, writable page with an empty input. A narrow field or existing draft can hide the hint without preventing submission. No instruction enters the notebook, conversation history, model context or undo stack.
+
 On Submit, Buddy checks the original visit under a fresh input guard and saves the exact text with its draft ID. Only then can the editor clear that same draft. If the clear is uncertain, preserve the saved turn and do not submit it again. Buddy reads the saved page and uses file notifications if the edit has yet to reach disk. It needs the unchanged transcript without the draft before it continues.
 
 Once the editor confirms the clear and the saved page matches the original conversation on the same visit, Buddy attempts to type the new exchange immediately below the heading. Keep the input guard acquired on Submit through the last key. Check the editor process before each write and save the session and page identity with the readback. A page change, conflicting edit or failed save can leave a retained turn without confirmed delivery. This reply requires no insertion or navigation.

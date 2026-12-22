@@ -38,7 +38,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 ### Modified Capabilities
 
 - `reader-cancellation-integration`: distinguish leaving a page from canceling a bound Reader request.
-- `reader-progress`: use the existing heading label during handwriting recognition on a reused conversation.
+- `reader-progress`: show recognition progress on a reused conversation and make the optional Return shortcut visible while waiting for a question.
 
 ## Impact
 
