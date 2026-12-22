@@ -16,6 +16,21 @@ When a handwritten request opens a previously written conversation to the right 
 - **THEN** Buddy continues processing the captured question without retrying the label
 - **AND** writing the question, an answer or a clarification still requires a fresh check of the original destination
 
+### Requirement: Feedback on a reused shared conversation
+
+When the adjacent shared conversation belongs to this device and is eligible for a new exchange, Buddy SHALL offer the same temporary feedback after dispatching recognition and releasing the storage locks. It SHALL NOT wait for a label acknowledgement or store progress in the conversation.
+
+#### Scenario: The shared page can receive the next exchange
+
+- **WHEN** recognition finishes or fails after Buddy offers progress
+- **THEN** Buddy retires the display connection before handling the result
+- **AND** any subsequent destination check uses a fresh connection, even when the reading needs clarification
+
+#### Scenario: The shared page cannot receive a new exchange
+
+- **WHEN** the binding belongs to a different device or provides context only
+- **THEN** Buddy skips the recognition label
+
 ### Requirement: Show how to submit a typed question
 
 When a Return trial is enabled, Buddy SHALL request a temporary “Type below · Return to send” hint on the idle subscription for the selected conversation. Buddy SHALL keep the shortcut off by default and SHALL NOT save the hint as part of the page or exchange.
