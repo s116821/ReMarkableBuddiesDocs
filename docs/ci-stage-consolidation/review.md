@@ -32,6 +32,6 @@ Manager24 preserves useful draft2 maintenance: generated release fixtures' node_
 
 The initial local sandbox blocked localhost/Git-config Action controls and Windows Bash execution; those attempts are not passing evidence. Final hosted PR/main pipelines executed the required controls successfully. Actionlint1.7.12 reported the two preexisting concurrency.queue:max compatibility warnings, not a clean result. An early removed YAML helper was restored before the accepted exact source revisions. No denied run cancellation was rerouted; queues advanced normally. No repository settings or tablet state was changed.
 
-Only ci-stage-consolidation's completed core is archived. ci-existing-pr-reconciliation remains active until current branch checks, refreshed inventory and its own acceptance/lifecycle finish. Broader REM-46 and feature work remain separate.
+The [December reconciliation](open-pr-reconciliation.md) traces each original PR to its main build or replacement. It closes the CI rollout. The preview branches retain their own feature and hardware checks.
 
 Source basis: direct human instructions, exact GitHub commits/reviews/Actions/release records, local source-tree comparisons and scoped actual checks. Historical tablet evidence supplies no CI or native acceptance here.
