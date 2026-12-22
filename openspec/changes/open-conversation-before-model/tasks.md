@@ -1,5 +1,8 @@
 ## Implementation and acceptance
 
+- [x] Verify one source observation between capture and a swipe to an existing conversation. [Buddy #696](https://github.com/s116821/ReMarkableBuddies/pull/696) · [Hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50944843813/job/157269814889). The modeled editor reported the source again after the swipe, then the expected Buddy page. The saved binding survived without another image capture or insertion.
+- [ ] On RM2, measure the time from release to reopening the existing conversation. Confirm that its page ID and the original ink are unchanged and no page was added.
+
 - [x] Verify grouped editor checks. [Buddy #694](https://github.com/s116821/ReMarkableBuddies/pull/694) · [Hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50930196552/job/157220466806). Four-service samples, changed policy, broker checks and cancellation during a slow read passed. With injected service checks, the runtime refused a counted action before dispatch or withheld the result after one action. The test modeled the edit and service reads.
 - [ ] On the RM2, measure the first answer and typed follow-up with grouped editor checks. Verify the correct text on the original conversation page and a single submission.
 
