@@ -1,3 +1,13 @@
+## RM2 firmware-specific inspection
+
+- [x] Match both firmware families in the private Stop sampler and record comparison. Reject mixed profiles and group mounts.
+- [x] Carry the installed layout through package ownership, replacement and removal, including the matching vendor recovery check.
+- [x] Check both layouts and mismatches in existing CI. Keep production admission disabled until independent qualification.
+
+[Manager #130](https://github.com/s116821/ReMarkableBuddiesManager/pull/130)
+passed the [host checks](https://github.com/s116821/ReMarkableBuddiesManager/actions/runs/50977719807/job/157378270357).
+Live Stop, replacement and removal still require device verification.
+
 ## 1. Source and contract
 - [x] Refresh current REM-41/42/52 ownership and shipped Manager capabilities; avoid duplicated delivered work and selected-outbox status.
 - [x] Verify current unit/runtime/package source and distinguish it from actual native shutdown qualification.

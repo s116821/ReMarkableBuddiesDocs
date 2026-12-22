@@ -1,5 +1,19 @@
 ## ADDED Requirements
 
+### Requirement: Preserve the installed RM2 layout through recovery
+The host SHALL verify the protected file set and package ownership for the
+installed firmware. Replacement SHALL stay on that firmware. Recovery SHALL
+check the corresponding vendor processes even after the package is gone.
+
+#### Scenario: Verify a Qt package
+- **WHEN** a qualified replacement is inspected for an RM2 on 3.29.2.1
+- **THEN** inspection uses the Qt plugin path and its matching recovery data without requiring the older adapter
+- **AND** a mixed firmware or vendor identity cannot prove completion
+
+#### Scenario: Preserve the original package
+- **WHEN** the device runs firmware 3.28.0.172
+- **THEN** its original adapter, ownership and recovery checks still apply
+
 ### Requirement: Resident package operations use one closed capability across both hosts
 The Manager SHALL expose a distinct bounded residentPackage capability through the
 shared browser/Electron host and UI, delegating only disable/remove/replace to the

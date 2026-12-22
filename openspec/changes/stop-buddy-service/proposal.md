@@ -2,6 +2,11 @@
 
 ## Why
 
+The RM2 editor changed on firmware 3.29.2.1. Manager must recognize the
+reviewed Qt package during private inspection without interpreting old
+adapter paths or process groups as evidence for the new version. Keep each
+production admission decision separate from these source checks.
+
 Both companions inspect the fixed Buddy service, while saved-setting and owned-data
 maintenance requires users to manage service state separately. A deliberate stop
 can make that workflow clearer. OS inactivity alone cannot establish native stock

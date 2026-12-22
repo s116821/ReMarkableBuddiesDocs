@@ -1,5 +1,20 @@
 ## ADDED Requirements
 
+### Requirement: Match the resident editor and vendor pair to the RM2 firmware
+The host SHALL select the reviewed 3.28.0.172 or 3.29.2.1 layout from a
+consistent firmware and kernel observation. It SHALL bind the editor, companion,
+group mounts and protected records to that layout and retain the separate
+requirement for a qualified production binding.
+
+#### Scenario: Qt editor on firmware 3.29.2.1
+- **WHEN** the observed platform uses the Qt editor
+- **THEN** Manager checks the Qt plugin and its profile, the matching vendor executables and both groups under the unified root mount
+- **AND** no candidate match alone permits Stop
+
+#### Scenario: Mixed firmware observations
+- **WHEN** any required artifact, profile or group belongs to a different layout
+- **THEN** the observation is refused without switching to the other version or submitting a command
+
 ### Requirement: Windows inventory optimization preserves fresh identity custody
 Windows snapshot inventory SHALL query the same local MSFT_NetAdapter provider and nine identity/state fields through a fresh fixed query in a bounded isolated subprocess. It SHALL require exactly one selected GUID, preserve boolean/null values and lossless UInt64 identity, and retain the existing three-second subprocess timeout, output bound, notification checks, native ancestry/routes and all Stop deadlines. It SHALL NOT cache observations, fall back to another provider, elevate privileges or qualify Stop from local timing alone.
 

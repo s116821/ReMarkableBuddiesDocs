@@ -8,7 +8,7 @@ No target observation, execution or qualification follows from this document.
 
 ## Source and scope
 
-The source baseline is Buddy merge
+The original 3.28.0.172 source baseline is Buddy merge
 `91dcc601154507790254946f8f0f811204a0fd43`, tree-equivalent to tablet-tested
 `75f8017fe491da99353cac7b308ad6e96c620c7e`. Relevant files are
 `src/workflow/resident_supervisor.rs`, `recovery.rs`,
@@ -16,6 +16,11 @@ The source baseline is Buddy merge
 `service/vendor.rs`, plus `cicd/deploy/rm2-resident/`. SDK merge
 `a0c6480be6785480c2e0da76a3c06697a18efae4` retains the distinction between
 logical request cancellation and physical native owner retirement.
+
+For firmware 3.29.2.1, use the [combined Buddy source](https://github.com/s116821/ReMarkableBuddies/tree/e273a9cd13fb186edf4069ee174614daffa578e5/src/workflow/resident_supervisor)
+and its [OpenSDK v0.21.3 companion](https://github.com/s116821/ReMarkableOpenSDK/tree/v0.21.3/native/qt_editor).
+Both firmware versions use the same record schemas. They have distinct
+editor and vendor identities.
 
 There remain two Stop candidate profiles: ordinary-manual and resident-installed.
 The latter now proposes only the delivered PACKAGE/Profile6/Lease3 combination.
@@ -38,7 +43,8 @@ tarball interchangeable with the installed-output development binary.
 | buddy_executable | /home/root/.local/lib/remarkable-buddies/reader-buddy |
 | recovery_profile | /home/root/.local/lib/remarkable-buddies/resident-recovery.json |
 | native_profile | /home/root/.local/lib/remarkable-buddies/resident-profile.json |
-| adapter | /home/root/.local/lib/remarkable-buddies/libremarkable-resident.so |
+| adapter on 3.28.0.172 | /home/root/.local/lib/remarkable-buddies/libremarkable-resident.so |
+| adapter on 3.29.2.1 | /home/root/.local/lib/remarkable-buddies/qt-plugins/generic/libbuddyeditor.so |
 | buddy_unit | /usr/lib/systemd/system/reader-buddy.service |
 | helper_unit | /usr/lib/systemd/system/reader-buddy-stock-recovery.service |
 | stock_executable | /usr/bin/xochitl |
@@ -74,15 +80,27 @@ Profile6 is exactly the existing eight digest arrays
 `native_profile_sha256,adapter_sha256,app_sha256,buddy_unit_sha256,
 helper_unit_sha256,stock_executable_sha256,stock_unit_sha256,stock_dropin_sha256`,
 plus `version,companion,source_mode,firmware,kernel,buddy_policy,helper_policy,
-stock_policy`. Version is integer6; companion is `rm2-3.28.0.172-v1`;
-source_mode is `resident-installed-output-v1`; firmware/kernel remain exactly
-`3.28.0.172`/`5.4.70-v1.6.3-rm11x`. development_output is absent, not null.
+stock_policy`. Version is the integer 6 and source_mode is
+`resident-installed-output-v1`. The development_output field is absent.
+Select one complete row from the host's reviewed source values.
+
+| Firmware | Kernel | Companion | Process group mount |
+| --- | --- | --- | --- |
+| 3.28.0.172 | 5.4.70-v1.6.3-rm11x | `rm2-3.28.0.172-v1` | `/sys/fs/cgroup/unified` |
+| 3.29.2.1 | 5.4.70-v1.6.4-rm11x | `rm2-3.29.2.1-qt-editor-v1` | `/sys/fs/cgroup` |
+
 Each digest is exactly32 unsigned8bit integers and nonzero; each policy has
 exactly the existing20POLICY keys with bounded ASCII values. Each digest and
 policy matches protected artifacts and the independently accepted immutable
-tuple. The pinned native pair is profile
+tuple. On 3.28.0.172 the pinned native pair is profile
 `f49f297717cc09cf21fad47e52d47a4faad0c84f4fed4f98ca69ddb41b96b146`
 and adapter `8fc60498eb404f5a833d4b4ec4c99b76080f146012c76eb1ea7cb55d44b2b62c`.
+On 3.29.2.1 verify the [editor profile](https://github.com/s116821/ReMarkableBuddies/blob/e273a9cd13fb186edf4069ee174614daffa578e5/cicd/deploy/rm2-resident/qt-editor-profile.sha256),
+[plugin](https://github.com/s116821/ReMarkableBuddies/blob/e273a9cd13fb186edf4069ee174614daffa578e5/cicd/deploy/rm2-resident/qt-editor-plugin.sha256)
+and [stock editor](https://github.com/s116821/ReMarkableBuddies/blob/e273a9cd13fb186edf4069ee174614daffa578e5/cicd/deploy/rm2-resident/qt-editor-policy.json)
+against the reviewed Buddy release. Ownership checks use only the selected
+adapter. After removal, the original stock executable digest identifies the
+vendor checks and removed paths, including the Dobby license on 3.28.0.172.
 These source constants do not qualify any observed binary or production release.
 
 Lease3 is exactly the previous Lease2 fields plus required `companion`:
@@ -111,7 +129,7 @@ nonnil InvocationID, with ControlGroup=/system.slice/rm-sync.service. Its group
 has exactly `mount_path,unit,context,group,parent`, using the existing closed
 GroupBaseline/Identity/ProcessIdentity schemas. The original companion's parent
 matches its historical MainPID/start ticks. Its unit is rm-sync.service, mount
-path is `/sys/fs/cgroup/unified`, context equals the Buddy lease context and group
+path matches the same row as Buddy's, context equals the Buddy lease context and group
 identity differs from Buddy's. Preserve all existing device/inode/type/mode,
 namespace/mount-record/slice/group and canonical integer restrictions. Do not
 require the historical rm-sync PID to be live after takeover.
@@ -121,7 +139,8 @@ require the historical rm-sync PID to be live after takeover.
 The companion baseline contains no new artifact hashes. Independently pin the
 fixed vendor source hashes, also included in the accepted tuple:
 
-- executable `1caf6493cce2132af89a9377679c19005bef1c5b0e658f704f95b4fdbd07138c`
+- 3.28.0.172 executable `1caf6493cce2132af89a9377679c19005bef1c5b0e658f704f95b4fdbd07138c`
+- 3.29.2.1 executable `9a21998b536a979ca0a9a8060bfc6e63c4999a7a61889f462bb9f1449bc27d3d`
 - unit `076675399604b9fdbee7f267900bd4490de88d32ab1cc49a32d8d45a75bcac8f`
 - drop-in `4d4345a6299448ade99878ddeeb894dd9a1a90de230bc3371a5e44237da7a795`
 
