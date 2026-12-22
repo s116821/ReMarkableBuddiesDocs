@@ -276,6 +276,14 @@ Reader SHALL accept a correction through ordinary Submit as a new user turn, pre
 - **AND** Reader uses the original image and handwritten question without treating the clarification as a model answer or enrolling a handwriting example
 - **AND** a changed notice or stale conversation cannot authorize that submission
 
+#### Scenario: A handwritten follow-up on a shared page needs clarification
+
+- **GIVEN** the current device owns the bound conversation page and its saved history still matches
+- **WHEN** Reader can read the new question on the source page but cannot identify its subject
+- **THEN** Buddy inserts the question and a request to rephrase together above the earlier exchanges without calling the answer model
+- **AND** Buddy preserves the page heading, input line and earlier exchanges
+- **AND** with Submit enabled, the user can send a new message after the exact save without leaving the page
+
 #### Scenario: A typed turn uses the same source image
 
 - **WHEN** a typed follow-up inherits the image of an earlier handwritten question
