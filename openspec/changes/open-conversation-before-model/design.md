@@ -24,6 +24,25 @@ An ordinary page observation or source capture used to read system service state
 
 This applies to ordinary page reads wherever they occur, including selection checks and output readback. Reconnect, development capture with its own time budget, insertion, recovery and final provider delivery keep their separate checks. The SDK timing includes transport progress and ownership polling. It excludes the surrounding service checks and cannot establish when the e-ink display changed.
 
+### Conversation editor
+
+The editor checks the session before and after talking to the broker and the tablet. Previously each full check read the services one at a time, including repeated queries for the same service. Use the page reader’s grouped service lookup at each of those same points. Read Buddy, its recovery helper, the stock editor and the optional companion together on both sides of the process group check. Verify the selected installation throughout. Keep the existing broker, draft and edit checks, operation deadlines and recovery logic. A failed check cannot authorize a retry.
+
+### RM2 3.29.2.1 baseline
+
+After a physical lower-right hold, the service on the [December 21 build](https://github.com/s116821/ReMarkableBuddies/actions/runs/50740084464) opened a new conversation before the first model request. The times below come from the service journal for [`38f91b01`](https://github.com/s116821/ReMarkableBuddies/blob/38f91b011d2ce652596e7b1bbe6cb5a289a411a5/src/workflow/mod.rs#L387), measured from release. Durations overlap where one operation includes another.
+
+| Event | Time since release | Duration |
+| --- | ---: | ---: |
+| [Source image received](https://github.com/s116821/ReMarkableBuddies/blob/38f91b011d2ce652596e7b1bbe6cb5a289a411a5/src/workflow/resident_source.rs#L1764) | 3.31 s | 1.84 s |
+| Insertion returned | 5.16 s | 1.38 s, including 0.64 s in transport |
+| Conversation opening finished | 7.31 s | 3.99 s |
+| [Handwriting request returned](https://github.com/s116821/ReMarkableBuddies/blob/38f91b011d2ce652596e7b1bbe6cb5a289a411a5/src/llm/openai.rs#L196) | 12.07 s | 4.76 s |
+
+The [old parser](https://github.com/s116821/ReMarkableBuddies/blob/38f91b011d2ce652596e7b1bbe6cb5a289a411a5/src/workflow/orchestrator.rs#L271-L272) rejected the recognition response because it lacked the expected heading separator. The answer request never ran. [The modeled retry](https://github.com/s116821/ReMarkableBuddies/pull/691#issuecomment-7926266909) covers local formatting and reuse of the empty page. It cannot establish display time or a successful physical reply. Keep these observations separate from the [simulator’s virtual navigation time](https://github.com/s116821/ReMarkableBuddies/blob/38f91b011d2ce652596e7b1bbe6cb5a289a411a5/docs/simulator.md#fidelity-and-hardware-boundary). Do not add waits based on this sample.
+
+Compare the same events on the next build. Use `resident.editor_exchange` for the editor work and record the first visible change separately. A retry on an existing page measures reuse, so compare insertion only with another new page.
+
 ## Verification
 
 Observe the ordinary service at the point where it sends the first provider request. The intended conversation page must already be current. Exercise both a one-page notebook and an existing adjacent conversation. Refuse one opening and check that the provider receives zero requests. For a successful opening, delay the provider response and then release a success or a failure. Check the outcome in that same conversation. On the installed tablet, record gesture release, visible page opening, first provider dispatch and visible reply separately. A page saved on disk alone cannot establish when it became visible.

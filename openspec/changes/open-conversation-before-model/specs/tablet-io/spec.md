@@ -5,6 +5,14 @@ Read-only resident source and visual routes SHALL follow resident-admission-prog
 
 For ordinary Observe and CaptureSource requests, including destination checks and output readback, Buddy SHALL check input and live ownership before querying the companion broker. It SHALL verify the broker and perform one complete, fresh service check immediately before dispatch and again after receiving a reply, before returning it. Each service check SHALL sample both sides of the process group check. No other full service check is needed before querying the broker on this read-only path. Development capture with a separate request budget, reconnect, mutation, recovery and final provider admission retain their existing checks.
 
+At each full session check in the conversation editor, Buddy SHALL read the services as a group before and after checking process group ownership. It SHALL verify that the selected installation remains current, preserve all broker and edit checks and refuse a changed service, policy or owner. It SHALL NOT reuse results across checks.
+
+#### Scenario: The editor checks a live conversation
+
+- **WHEN** Buddy checks the session while listening for a draft or writing a reply
+- **THEN** each full check uses a fresh pair of grouped service reads, including the recovery helper and any configured companion
+- **AND** a failed check prevents the next action or withholds the result without repeating an edit
+
 #### Scenario: Service policy changes while the page is read
 
 - **WHEN** the installed service reads page identity or captures the selected source
