@@ -124,6 +124,8 @@ If Buddy can read a marked question but needs clarification, ask the user to rep
 
 For an explicitly confirmed message, save the first shared example through the running Reader's storage session. Use the message's original operation and time on retry. Release the catalog lock before checking Drive, then verify the document and settings again before saving. The existing worker registers the example for other images. This storage path adds no gesture and does not interpret Submit as consent.
 
+For a readable follow-up with a missing selection, use the same verified local binding and saved history as an ordinary handwritten follow-up. Insert the question and clarification together above the old exchanges. After the editor confirms the exact save, use the same input line for Submit during this visit and on return.
+
 For another question from the source page, use the existing bounded history. Label only earlier turns tied to their own original capture. Where the answer uses a frozen evidence record, identify those turns by sequence in the model instructions so the record stays byte-for-byte intact. An explicit clarification takes precedence whether or not the previous answer has finished saving. Keep independent transcription limited to the current ink.
 
 Build the handwriting labels for follow-ups from the same conversation snapshot as the text. For Writer, match the original page capture to its owner. When an ordinary note uses a separate preparation turn, require the request’s own normalized source and the matching capture from that exchange and document. Carry only turn identifiers through text-only history. Reuse the existing model input label without changing stored turns, fetching an image or enrolling an example.
