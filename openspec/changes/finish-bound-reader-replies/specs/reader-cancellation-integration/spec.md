@@ -17,6 +17,13 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **AND** it SHALL preserve explicit abstention and refuse ambiguous or incomplete input
 - **AND** delivery of an answer or clarification SHALL recognize the already admitted editor copy using its session path, supervisor parent, PID and start ticks, with the existing page and visit checks intact
 
+#### Scenario: A complete handwritten reading arrives without the outer Reader label
+
+- **WHEN** the installed local or shared notebook receives a complete Reader-only transcription while Writer is available
+- **THEN** Buddy SHALL validate the question, selection and web preference as it would for a labeled reading and use it only for Reader, without a second recognition request
+- **AND** a standalone reading mixed with a routing label, Writer instruction, guidance or answer SHALL NOT be accepted as a complete transcription or cause a Writer action
+- **AND** the same Reader enablement, research and destination checks SHALL apply
+
 #### Scenario: Follow up by typing with Writer available
 
 - **WHEN** a user submits an ordinary question from a local or shared Buddy conversation
