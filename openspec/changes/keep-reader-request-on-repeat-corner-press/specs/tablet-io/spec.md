@@ -1,5 +1,24 @@
 ## MODIFIED Requirements
 
+### Requirement: Corner hold trigger
+The shared history-capable input path SHALL recognize one continuous contact that stays inside the configured corner of the virtual 768 by 1024 screen after a continuous two-second hold and full release. A point is inside the corner when its distance from each of the two selected edges is less than 88 virtual units. The same boundary SHALL apply to the initial hold, repeats during an active request and the legacy fallback. The legacy fallback SHALL retain its slot-zero two-second trigger. Both paths SHALL evaluate complete input frames and support stationary holds without new position events. Reader admission SHALL use guarded conditional overlay dismissal instead of an unconditional tap. Source: src/device/interaction.rs; src/device/native_history.rs; src/device/touch.rs; src/device/trigger_dismiss.rs.
+
+#### Scenario: Stationary hold
+- **WHEN** a valid single contact stays in the selected corner for two seconds and releases
+- **THEN** the shared path recognizes Reader once without requiring movement; a positively absent overlay receives no tap, a qualified known panel receives one guarded outside-panel tap, and unknown or failed dismissal stops admission.
+
+#### Scenario: A finger settles near the edge of the target
+- **WHEN** a single lower-right contact starts at (738, 990), settles at (690, 946) without leaving the corner, and releases after two seconds
+- **THEN** the shared path recognizes Reader once on release. The same movement during a request leaves that request running without queuing another.
+
+#### Scenario: Contact ends or exits
+- **WHEN** contact ends before two seconds or its complete frame leaves the trigger region
+- **THEN** the hold is canceled and a later valid hold starts fresh.
+
+#### Scenario: Legacy fallback
+- **WHEN** the shared native history observer is unavailable
+- **THEN** the existing slot-zero polling trigger remains available at its two-second threshold, without native history ownership; this does not bypass conditional dismissal checks.
+
 ### Requirement: Resident request interruption reports one fixed category
 
 The active resident input guard SHALL record only the first interruption category as observed action, nonquiet contact or input loss. The diagnostic SHALL omit raw events and user content. A later observer failure SHALL still take the existing integrity-loss path.
