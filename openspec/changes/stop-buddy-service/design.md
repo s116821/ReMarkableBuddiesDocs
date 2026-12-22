@@ -1,9 +1,23 @@
 # Fixed service stop and independent lifecycle evidence
 
+## RM2 editor selection
+
+Use one host-owned firmware table for both the sampler and the independent
+record checks. Select a complete row using the observed firmware and kernel.
+Use the same row for the adapter, editor profile, vendor executables and
+both process groups. Never use tablet-provided strings as file paths.
+During package recovery, the protected profile and original stock executable
+identify the same row even after removal. Replacement stays on that firmware.
+Only the original adapter package includes the Dobby license.
+
+The [Buddy package builder](https://github.com/s116821/ReMarkableBuddies/pull/698)
+and its pinned editor inputs define these two layouts. This adds no production
+binding, command, public input, device operation or change to the Stop deadline.
+
 ## Verified source and scope
 
-Current reconciliation contract: package-record-contract.md binds delivered
-Buddy91dcc601 PACKAGE/Profile6/Lease3, including its original rm-sync baseline,
+The [package record contract](package-record-contract.md) binds both supported
+PACKAGE/Profile6/Lease3 layouts, including each original rm-sync baseline,
 fixed vendor artifacts, zero original/current companion watchdog and loaded
 policy checks. The paired successor replaces Manager c013eb2's earlier
 LEGACY/Profile1/Lease2 candidate. The following original source packet
