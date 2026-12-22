@@ -5,10 +5,10 @@ Buddy-owned data and cache files. It does not start the Reader, initialize or
 repair a Store, clean temporary files, read provider credentials or native
 documents, contact a provider, or change a service.
 
-The backend is available in the source increment paired with the active
-[verified inspection change](../openspec/changes/archive/2026-10-13-inspect-owned-data). Browser and
-Electron integration remain future REM-42 work; this does not provide a Buddy
-admin listener or establish working tablet transport.
+For notebooks, use the separate `reader-buddy --inspect-owned-data-v3`
+command on a supported tablet. The [Manager guide](manager-owned-data-inspection.md)
+explains which action to use and how to interpret the totals. The manual
+examples below cover the [original command](../openspec/changes/archive/2026-10-13-inspect-owned-data).
 
 ## Manual invocation
 
@@ -38,8 +38,8 @@ parser values or an attempted ordinary startup. No directory or lock is created.
 
 ## Read the report
 
-`report_version: 1` identifies the schema. Exit zero means a report was emitted;
-inspect `status` to understand the result:
+The original command emits report version 1 or 2. Exit zero means the command
+produced a report. Read `status` to see whether the inventory is complete.
 
 | Status | Meaning |
 | --- | --- |
@@ -82,8 +82,9 @@ states without saved text, unexpected filenames, raw parser errors or credential
 The scan shares existing global entry/reference and parsed-JSON limits, plus
 per-file record limits; reaching a bound yields incomplete status instead of
 truncating into an exact total. Symlink/reparse and configured-root alias checks
-preserve known-path boundaries. Current supported Store generation formats are 1 and 2,
-with the existing actor/generation feature marker. Conversation schema 2 uses the
+preserve known-path boundaries. The original command supports generation formats
+1 through 3. It selects report 2 when it encounters feedback metadata.
+Conversation schema 2 uses the
 current typed validator rather than the older embedded schema's constant 1.
 
 The read-only existing-file lock coordinates normal Store writers. Unix identity
