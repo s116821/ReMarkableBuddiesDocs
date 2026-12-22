@@ -84,6 +84,7 @@ tools and clearly identify hardware cases that a maintainer still needs to run.
 Documentation-only changes use source/link review and Docs CI; they do not require
 a tablet run. Follow the [tablet checklist](.agents/skills/reader-buddy-testing/SKILL.md)
 or the applicable [simulator checklist](.agents/skills/reader-simulator-testing/SKILL.md).
+For firmware changes, compare [RM2 Reader observations and modeled checks](docs/rm2-reader-firmware-checks.md).
 Preserve existing authorization, device ownership, recovery and secret-handling
 requirements; this testing order does not expand any held execution scope.
 
