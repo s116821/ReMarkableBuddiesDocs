@@ -1,5 +1,7 @@
 ## 1. Bind generation and delivery to the original page
 
+- [x] Support the complete Reader-only transcription on the installed combined path. [Buddy #702](https://github.com/s116821/ReMarkableBuddies/pull/702) compares the same question with and without the Reader label and checks rejection of mixed controls, missing web preferences and duplicate keys in the existing question display scenario.
+
 - [x] Show the complete Reader example when Writer is enabled. A live model read the question and circled expression correctly but returned only the inner reading. [Buddy #700](https://github.com/s116821/ReMarkableBuddies/pull/700) now shows the Reader intent and nests the handwriting fields under `reading`. The shared notebook scenario takes its response structure from the actual prompt. Reader-only examples keep the handwriting fields at the top level.
 - [ ] Check the revised routing prompt with a live model. Verify that a circled expression and its question produce one Reader request followed by a plain answer. Check the visible result separately on the tablet.
 

@@ -8,6 +8,8 @@ The editor runs as a private copy named `reader` under the supervisor's session 
 
 The first routed request returns a transcription and machine-readable evidence about the handwriting, selection and intent. Buddy validates the data and owns every displayed label and divider. No model-written header, delimiter or placeholder answer is required. Preserve abstentions and do not retry recognition to repair presentation.
 
+A model returned the full question, circled expression and web preference for a division problem in the Reader-only format while Writer was enabled. The installed notebook can use this exact format directly. Decode a top-level `status: complete` with the same strict Reader decoder before taking out any Writer fields. A mixed reply, extra field, duplicate key or malformed reading cannot select either action. Keep the ordinary interpretation, research policy, enabled-module and page checks. A standalone transcription can only go to Reader.
+
 When Writer is enabled on a shared stock notebook, the router has already decoded the handwriting metadata. Pass that reading directly to Reader. When Writer is disabled, Reader decodes the raw metadata itself. Both paths apply the same question, selection and web-intent checks before requesting an answer.
 
 For an ordinary handwritten question that needs no research or citations, the answer step takes conversational text. The stock notebook and shared editor both accept a bare number such as `4`. Buddy supplies the visible answer label. An empty reply or explicit abstention cannot become an answer. Research results, routing between Reader and Writer, and explicit actions retain their own validation. A transcription cannot double as an answer.
