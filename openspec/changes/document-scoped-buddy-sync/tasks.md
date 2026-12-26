@@ -549,6 +549,8 @@ This fixture does not qualify physical RM2 presentation, an instrumented export 
 
 ## Registered stock notebook paper
 
+The [hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/52007897416/job/160803266495) verified mixed text and ink in one image, registered paper behind saved ink, and refusal of a missing template during rendering. Separate local and shared checks observed the page opening before the model request. The combined cases below still need to verify what reaches the model, what stays on the page and what gets saved.
+
 - [ ] Exercise a handwritten question about typed words through the ordinary
   and shared Reader. Confirm the destination opens before the request, both
   layers reach the model in one page image, and a bound conversation page
