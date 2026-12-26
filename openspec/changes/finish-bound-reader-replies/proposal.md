@@ -14,7 +14,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 - Show a saved failure below the original handwritten or typed question when the user returns to that unchanged local page during the same Buddy session.
 - Restore an unsent revision above a shared Writer draft on return to the same conversation.
 - Show a new handwritten question and its answer or request for clarification above the earlier exchanges on a shared conversation page.
-- On return to a shared page, show the saved provider error under its handwritten question if this tablet still owns the same conversation.
+- On return to a shared page, show the saved provider error under its handwritten or typed question if this tablet still owns the same conversation.
 - Show recognition errors above prior exchanges on a shared page, then let the user ask again after a failed handwriting or answer request.
 - Let ordinary navigation proceed independently of a bound model request. Preserve the actual reply for its destination without writing into the newly viewed notebook.
 - Exercise switching notebooks while a reply is in flight and verify the destination on return.
