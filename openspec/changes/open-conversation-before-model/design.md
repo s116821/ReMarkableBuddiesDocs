@@ -24,6 +24,10 @@ An ordinary page observation or source capture used to read system service state
 
 This applies to ordinary page reads wherever they occur, including selection checks and output readback. Reconnect, development capture with its own time budget, insertion, recovery and final provider delivery keep their separate checks. The SDK timing includes transport progress and ownership polling. It excludes the surrounding service checks and cannot establish when the e-ink display changed.
 
+### Checking a page for a saved conversation
+
+The ordinary source, its neighbor and a newly inserted page can each have no saved conversation. Check the root and the exact page binding in the Store index under one lock. If either is absent, read only those keys and the unavailable commit count. Resolve root errors first. With both keys present, inspect the full conversation under that lock, including foreign claims, conflicts, tombstones and linked evidence. Keep live page identification and selection independent of this lookup.
+
 ### Reopening an adjacent conversation
 
 On an RM2 with native insertion and stock notebook swipes, the captured page order can guide a return to an existing Buddy page immediately to the right. Use it only on the same editor connection. Check the saved binding, then check the live document, source and full order just before the swipe. A change stops the swipe. A repeat press still requires another live check after release. Wait for the expected adjacent page to be selected and confirm its binding before using it. Reconnecting still requires a fresh observation.
