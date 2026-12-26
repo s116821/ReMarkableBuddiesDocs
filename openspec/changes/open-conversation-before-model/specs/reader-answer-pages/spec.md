@@ -16,6 +16,13 @@ On the supported installed handwritten path, Buddy SHALL submit the existing per
 - **THEN** the adjacent Buddy conversation becomes visible with the source page intact before the service sends its first provider request
 - **AND** a later Reader or Writer reply appears in that conversation using the original source capture.
 
+#### Scenario: A question is handwritten on registered notebook paper
+
+- **WHEN** the installed native editor captures a handwritten submission on supported registered portrait paper
+- **THEN** Buddy SHALL use the original editor capture including the paper and open the conversation before inference
+- **AND** a newly inserted page with matching inherited paper SHALL be eligible for its first reply only after confirming its identity, position and empty scene
+- **AND** an unknown template, a mismatched patterned target or existing writing on the new page SHALL NOT authorize a first write.
+
 #### Scenario: An ordinary lined page follows the source
 
 - **WHEN** the installed editor supports native insertion and the saved order and scene identify an unbound ordinary notebook page immediately to the right
