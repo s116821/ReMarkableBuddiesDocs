@@ -1,5 +1,8 @@
 ## Implementation and acceptance
 
+- [x] Wait on input and watched visit events between requests. Extend the existing handoff and notebook checks to cover idle callback order, immediate release and waking on a saved visit.
+- [ ] On the RM2, compare idle service CPU time and read calls over a quiet interval with the previous build. Verify that one two-second hold still opens the expected page, then check return to a saved conversation and explicit Submit.
+
 - [x] Check the root and page binding together before selecting history. Extend the Store contention scenario to catch an unnecessary history search and verify coupled records under the same lock.
 
 - [x] Verify one source observation between capture and a swipe to an existing conversation. [Buddy #696](https://github.com/s116821/ReMarkableBuddies/pull/696) · [Hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50944843813/job/157269814889). The modeled editor reported the source again after the swipe, then the expected Buddy page. The saved binding survived without another image capture or insertion.

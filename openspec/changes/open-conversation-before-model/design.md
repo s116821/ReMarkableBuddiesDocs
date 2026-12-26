@@ -18,6 +18,12 @@ For the installed Reader save witness, compare the saved exchange against the or
 
 On the supported RM2 3.29 stock notebook path, the hold indicates the person has finished writing. Retain the saved selected source and use its available handwriting after opening the intended adjacent conversation. The post-opening check establishes the distinct destination and its association with the original source. This scope does not ask the service to classify the rest of the screen or time the pen save. Record the observed opening and reply directly. No screenshot artifact or new workflow timer is required.
 
+### Waiting for input
+
+The installed service used to check ownership twice per idle pass and sleep for 10 ms. A quiet RM2 spent about half of one core in the service over eight minutes. The counters measure the whole service. Measure again on the same hardware after installation.
+
+Let the kernel wake the service on input or an active notebook visit watch. Cap a silent wait at 250 ms so owner loss and changes to the input device list are still detected without user input. This cap applies only between requests. Held contacts, unsettled page saves and the editor's draft listener keep their 10 ms check interval. Leave a submitted draft on its connection until its page save matches. Each wake leads to fresh checks. No timeout proves a gesture or grants permission to write.
+
 ### Page reads during opening
 
 An ordinary page observation or source capture used to read system service state twice before querying the companion broker, twice immediately after the query and twice after the device replied. The broker lookup only reads ownership. Start it after checking the live process, input, lease and deadline. Keep the complete pair of service samples immediately before the SDK call and another pair before returning the result. The same group, policy, invocation and job comparisons apply to each pair. A failed check ends the request. No service state is cached between operations.

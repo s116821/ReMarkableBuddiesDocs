@@ -7,6 +7,13 @@ For ordinary Observe and CaptureSource requests, including destination checks an
 
 At each full session check in the conversation editor, Buddy SHALL read the services as a group before and after checking process group ownership. It SHALL verify that the selected installation remains current, preserve all broker and edit checks and refuse a changed service, policy or owner. It SHALL NOT reuse results across checks.
 
+#### Scenario: The idle Reader waits for input or a notebook visit
+
+- **WHEN** the installed Reader is between requests with no active contact, save or composer work
+- **THEN** input and watched visit events SHALL wake the wait without a fixed sleep, and each quiet poll SHALL run one fresh service and ownership check
+- **AND** in silence the wait SHALL end within 250 ms for the next ownership and input inventory check
+- **AND** a held gesture, pending save or active composer SHALL retain its short check interval. A release and its handoff SHALL proceed without an idle wait.
+
 #### Scenario: The editor checks a live conversation
 
 - **WHEN** Buddy checks the session while listening for a draft or writing a reply
