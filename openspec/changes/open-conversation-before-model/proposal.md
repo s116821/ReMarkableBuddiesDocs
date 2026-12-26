@@ -13,6 +13,7 @@ A person submitting a handwritten question stays on the source page while Buddy 
 
 ### Modified Capabilities
 
+- `historical-conversation-ledger` covers finding a page without searching saved conversations when either required record is absent.
 - `tablet-io` covers ownership and service checks around ordinary page reads and in the conversation editor.
 - `reader-answer-pages` covers when an ordinary handwritten submission opens a shared Reader/Writer conversation.
 - `sanitized-conversation-feedback` covers what the user sees if a request fails after the page opens.
