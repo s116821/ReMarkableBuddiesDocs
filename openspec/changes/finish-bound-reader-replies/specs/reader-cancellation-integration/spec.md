@@ -309,6 +309,13 @@ When the installed input owner accepts a new user submission for the same bound 
 - **WHEN** the same conversation accepts a second genuine Submit before the first request has produced an answer
 - **THEN** the first worker is canceled and joined, its late result cannot be saved or displayed, and one replacement request receives both committed questions in order with no inferred prior answer.
 
+#### Scenario: Submit a typed clarification while Reader answers a handwritten question
+
+- **GIVEN** the local Reader has displayed a handwritten question, the answer is pending and the user has enabled the Submit shortcut
+- **WHEN** the saved question matches the original conversation and the user submits a new message on that visit
+- **THEN** Buddy SHALL retain both questions, stop the earlier generation and pass the accepted draft to the typed receiver once on the original editor connection
+- **AND** Buddy SHALL NOT delay the first answer request for a save, publish a superseded answer or treat an unsent edit as Submit
+
 ### Requirement: Identify an explicit correction of a handwritten question
 
 Reader SHALL accept a correction through ordinary Submit as a new user turn, preserve the original exchange and give the correction precedence when answering. It SHALL NOT interpret an edit to displayed history as a submission. Handwriting learning SHALL require a confirmed correction associated with one exact original handwritten user turn and its retained capture.

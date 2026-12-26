@@ -64,7 +64,7 @@
 
 - [x] Preserve the next draft boundary through a failed typed delivery with verified feedback. Check recovery on the same visit, preservation of the error and refusal without verified text. [Hosted cases](https://github.com/s116821/ReMarkableBuddies/actions/runs/50343072806/job/155300628370)
 - [x] [Local and shared preparation failures](https://github.com/s116821/ReMarkableBuddies/pull/724#issuecomment-8092864330) save an error without a model call. The modeled shared page accepted a new submission after reopening.
-- [ ] Show the shared typed question before loading its context. Verify that the matching page write authorizes that read, an old selection does not, and a failed read keeps the question and allows another Submit after verified feedback.
+- [x] [Show the shared typed question before loading its context](https://github.com/s116821/ReMarkableBuddies/pull/725#issuecomment-8094175125). The [hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/51954414178) verified the matching page write, stale selection refusal and a fresh Submit after a failed read.
 - [ ] On the tablet, verify that a fresh explicit Submit works above a saved failure message without reopening the notebook.
 - [x] Restore the shared input line on return after a typed Reader provider failure. The [hosted scenario](https://github.com/s116821/ReMarkableBuddies/pull/670#issuecomment-7898693790) recovered the draft, rejected a changed notice and excluded the failed exchange from the next submission's context.
 - [x] Handle a failed second handwriting request above a previous shared answer. Verify one notice, no new page and a fresh question using the latest image.
@@ -87,6 +87,8 @@
 - [x] In the [hosted editor](https://github.com/s116821/ReMarkableOpenSDK/pull/101#issuecomment-7889692129), keep the listener available after confirmed preservation. Suppress the repeat, accept a different question and refuse the earlier receipt.
 - [ ] On the tablet, change focus before the local draft clears. Submit a different question on the same page and verify that only the new question reaches the model. [Buddy #657](https://github.com/s116821/ReMarkableBuddies/pull/657)
 
+- [ ] Connect the local answer wait to the existing Submit listener after the handwritten question saves. Verify that a real draft offer retains the second message, suppresses the first answer and preserves the editor connection for the clear.
+- [ ] On the tablet, use each keyboard to submit a correction while the handwritten answer is pending. Verify a single reply to both messages, newest first, and no cancellation from an unsent edit.
 - [x] Exercise the ordinary typed receiver with a complete prior answer before a tablet save, an explicit correction, and an earlier accepted question with no answer. Verify exactly one prior answer when eligible and an unchanged delivery outcome. [Linux application and installed-workflow checks](https://github.com/s116821/ReMarkableBuddies/pull/409). These cover prompt construction and stale result refusal after a modeled Submit. The installed handoff and live provider behavior during generation remain open.
 - [ ] On the tablet, submit a second message from the same page after the first typed question is confirmed on disk and while its answer is generating. Verify that Buddy cancels and joins the first worker, the outer loop starts one replacement with both exact user turns in order, and no superseded answer is published. Verify that a save or duplicate Submit creates no turn and an unrelated edit is preserved.
 
