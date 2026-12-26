@@ -242,6 +242,12 @@ After restart, Buddy SHALL recognize the current unsent top edit on a locally bo
 - **THEN** the enabled input line SHALL accept a new explicit Submit and preserve an unsent draft without replaying the failed request
 - **AND** the failed exchange SHALL stay out of the new question's model history. A changed notice, page binding or intervening turn SHALL invalidate that input boundary.
 
+#### Scenario: Recognition fails on a reused shared page
+
+- **WHEN** a new handwritten request reaches recognition on a shared conversation owned by this tablet, and the provider fails or reports no selection
+- **THEN** Buddy SHALL place one brief notice above the earlier exchanges on that page without calling the answer model or inserting another page
+- **AND** Buddy SHALL require the same saved conversation, empty input and current destination as for a recognized question, and preserve unsent text
+
 #### Scenario: Continue after a shared handwritten request fails
 
 - **WHEN** the editor confirms the saved error for a handwritten request that failed during recognition or answer generation
