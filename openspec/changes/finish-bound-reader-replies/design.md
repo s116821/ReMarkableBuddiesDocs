@@ -134,6 +134,10 @@ Once Buddy releases the last key for a new title or Writer result, use the same 
 
 For a terminal typed notice, compare the original target's saved content independently of keyboard activity. Keep foreground checks on the intermediate question because Buddy still has keys to send. In both paths, exclude only a separable top edit from the comparison and retain the real file digest.
 
+## Failure before sending a typed question
+
+After Buddy saves a typed question, a request that cannot fit or load required memory gets a short failure message. Use the existing saved notice and return path. Keep preparation failures distinct from model errors and skip the model when preparation fails. A changed submission, lost ownership or cancellation cannot authorize a new message. Only verified page text can restore Submit.
+
 ## Continue after a failed typed request
 
 Keep the result of answering separate from the saved text that the editor can use for the next draft. A provider error can leave a verified notice at the top of the original conversation. Reuse that boundary for the opt-in listener on the next idle pass, without waiting for navigation. The error remains a failure and grants no answer or Undo receipt. A missing or changed save, newer question or failed service cannot arm this path.
