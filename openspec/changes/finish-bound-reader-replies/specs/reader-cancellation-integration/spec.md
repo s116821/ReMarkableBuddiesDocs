@@ -88,9 +88,9 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **AND** missing save evidence, changed text, cancellation, a superseding exchange or an uncertain write SHALL NOT cause another insertion
 - **AND** a confirmed save SHALL allow a fresh explicit submission while the original exchange remains failed
 
-#### Scenario: Return to a shared handwritten question after a provider failure
+#### Scenario: Return to a shared handwritten or typed question after a provider failure
 
-- **WHEN** this tablet confirmed the shared handwritten question was saved, the user left before the provider failed and returns to that page in the same service run
+- **WHEN** this tablet confirmed the shared handwritten or typed question was saved, the user left before the provider failed and returns to that page in the same service run
 - **THEN** Reader SHALL offer the saved error once beneath the unchanged question while this tablet owns the binding and the failed exchange remains current
 - **AND** Reader SHALL preserve other pages, avoid repeating the model call and allow another submission after the message saves
 - **AND** a changed selection, changed page, canceled request or uncertain insertion SHALL NOT authorize a write or retry

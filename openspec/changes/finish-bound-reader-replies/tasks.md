@@ -2,6 +2,7 @@
 
 - [x] Implement one-time error delivery on return to an unchanged local page. Extend the installed Reader scenario to save the question, leave, receive a provider refusal and reopen twice. Check the input boundary and the original failed exchange.
 - [x] Extend local delivery to a typed follow-up. Cover the departure in the existing notebook-switch scenario. Verify the saved error, original question, earlier history and destination revisions before handing off to the existing return path.
+- [x] Connect a failed shared typed follow-up to the existing return path. Extend the refusal scenario to authorize only the initial handoff and prepare the returned message under the saved typed question.
 - [x] Extend the shared Reader provider refusal scenario to leave after a verified handwritten question save. Check message placement, history and the next input boundary.
 - [ ] On the RM2, leave after the handwritten or typed question appears and before a provider refusal. Check the original page on return, open it again and submit a new question. Confirm one message and no change in the other notebook.
 
