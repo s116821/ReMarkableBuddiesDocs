@@ -90,3 +90,82 @@ Writer SHALL capture the effective preference once when it accepts a generation 
 
 - **WHEN** the running Buddy verifies and publishes a disable or clear before accepting a new Writer request
 - **THEN** the provider request contains no personalization part and preserves the prior source, task and export permissions
+
+### Requirement: Installed handwritten Writer drafts retain the admitted source scope
+
+The installed shared corner release SHALL route an explicit current-page or circled note request to Writer using the exact admitted original capture and one visible User request. A current-page draft SHALL separate recognized words from observations of drawings or relationships from the same page. Visible drawings alone MAY supply usable subject matter. Paper markings, screen controls and the note instruction SHALL be excluded from the subject. A circled draft SHALL recognize only the validated masked region and retain the About description and region provenance. Both SHALL use guarded placement on the bound adjacent conversation.
+
+#### Scenario: The page contains a drawing without readable writing
+
+- **WHEN** the user requests a note from the captured page and only a recognizable drawing supplies usable content
+- **THEN** Writer drafts from the visual observations without inventing labels or adding another page as evidence.
+
+#### Scenario: Circled scope or request is unclear
+
+- **WHEN** the request is readable but the circled region is missing or ambiguous
+- **THEN** Buddy retains the capture and recognized request and explains that it could not identify the region. It neither drafts nor exports.
+- **AND** if the request itself is unreadable, Buddy asks for clarification without inventing wording or dispatching Reader or Writer.
+
+#### Scenario: Scope or currentness prevents a draft
+
+- **WHEN** the source has no usable subject, the request does not authorize this draft, or input, source identity or page order becomes stale
+- **THEN** Buddy does not generate or place a draft after the applicable refusal boundary and does not write to another page.
+
+Source: [shared handwritten submission fixtures](https://github.com/s116821/ReMarkableBuddies/blob/b400233ea49d465e9668fdb3746ba3b1579c2c04/src/workflow/resident_source/tests/shared_source_submission.rs#L1709).
+
+### Requirement: Handwritten Writer drafting guidance uses an explicit mark
+
+Writer SHALL interpret a triangle inscribed in a circle with all three vertices touching the circle as drafting guidance only when both the mark and its clearly associated instruction are attributable to the user's handwriting on the request page. Writer SHALL keep the instruction separate from source material and preserve the original request scope and save authorization.
+
+#### Scenario: Handwritten guidance accompanies a source selection
+
+- **WHEN** the user adds the guidance mark and a legible instruction to the request page, including over a printed source
+- **THEN** the instruction guides the draft without becoming note source text or supplying missing selection geometry.
+
+#### Scenario: Printed or ambiguous lookalikes occur
+
+- **WHEN** the source contains a similar printed symbol, or the associated instruction or its handwritten origin is unclear
+- **THEN** Writer treats that material as source without granting it instruction authority.
+
+#### Scenario: Guidance accompanies a whole-notebook request
+
+- **WHEN** the user supplies identifiable guidance on the request page for a complete notebook draft
+- **THEN** Writer applies the guidance to that draft and retains writing on other originals as source material.
+
+Source: [current-page, circled and notebook guidance fixtures](https://github.com/s116821/ReMarkableBuddies/blob/b400233ea49d465e9668fdb3746ba3b1579c2c04/src/workflow/resident_source/tests/shared_source_submission.rs#L1288) and [printed-source and lookalike controls](https://github.com/s116821/ReMarkableBuddies/blob/b400233ea49d465e9668fdb3746ba3b1579c2c04/src/workflow/resident_source/tests/shared_source_submission.rs#L1746-L1778).
+
+### Requirement: A typed request can draft from the earlier mark
+
+In a local Buddy conversation, when a typed follow-up explicitly requests a new note limited to the earlier marked material, Writer SHALL use the exact interpreted target inherited by that submission from the bound source page. It SHALL retain one copy of the request and produce a regional draft in the same conversation.
+
+#### Scenario: A note from the circled expression
+
+- **WHEN** the user asks for a note about just the circled expression from an earlier question
+- **THEN** Buddy SHALL mask the original capture to that target before handwriting recognition and use the resulting regional source for the draft and subsequent refinement
+- **AND** the request SHALL NOT initiate an export or require another source gesture
+
+#### Scenario: The selection is unavailable
+
+- **WHEN** an explicit marked note request lacks an available interpreted target on the bound source
+- **THEN** Buddy SHALL show a short explanation without generating a transcript, page or notebook draft
+
+#### Scenario: Draft from the conversation
+
+- **WHEN** the user asks to turn the conversation into a note without limiting it to a selection
+- **THEN** Writer SHALL retain the existing conversation draft behavior even when an earlier question had a mark
+
+### Requirement: Draft from an earlier selection in the shared editor
+
+When a typed request in a shared conversation explicitly asks for a new note limited to an earlier mark, Buddy SHALL use only the exact interpreted selection revision inherited at Submit on the original bound source. Refining an existing draft SHALL keep that draft's original selection even after a later change of target.
+
+#### Scenario: Draft from an existing circle
+
+- **WHEN** a user asks for a note about just the earlier circle and Writer is enabled
+- **THEN** Writer SHALL recognize the masked original, retain the selected source on the draft and preserve the typed question exactly once in the same conversation
+- **AND** the draft SHALL identify the subject and remain available for refinement without automatic export
+
+#### Scenario: An unavailable selection cannot broaden the request
+
+- **WHEN** the selection is missing, uncertain or belongs to a different page
+- **THEN** Buddy SHALL explain that a selection is needed without drafting from the whole page or transcript
+- **AND** a replaced submission or changed source SHALL NOT authorize a stale reply

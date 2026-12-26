@@ -8,9 +8,54 @@ On submission, retain the source page identity and the capture from which the re
 
 Opening the page is a separate user-visible effect from publishing an answer. Check response formatting, text fit, and output destination when publishing the reply. If the person has left the conversation, keep its outcome for that conversation. An unrelated page must keep its contents. When a reply cannot be completed or displayed in full, use the existing fixed user-facing failure categories. Group equivalent failures where they lead to the same next step for the user. Keep provider payloads, request identifiers and diagnostics in the service log.
 
+For a newly created conversation, submit the existing permanent heading on the guarded destination as recognition starts. Recognition can start before the heading is saved. At publication, verify the heading submission against the current conversation before appending the question, answer or failure reply. If that check cannot establish a safe append, retain the result with the original conversation using the existing write safeguards. Reuse the page as it stands, including user edits, and never submit another heading when reopening it.
+
 The earlier text-fit change made a fully formatted answer a prerequisite for page creation. For ordinary handwritten submissions, this proposal supersedes that ordering and preserves the text-fit check at the actual write. A response that cannot fit still belongs to the conversation the user has already opened. [Earlier text-fit change](https://github.com/s116821/ReMarkableBuddies/pull/187)
 
 Use the page operation's completion and the current destination at the point of writing. Reuse observations that still establish the needed facts. An additional full-page capture or service query on the ordinary path needs an identifiable state change or new question to answer. This change introduces no workflow timer. Pending feedback, when supported, belongs on the Buddy page and may update when the request state changes.
+
+For the installed Reader save witness, compare the saved exchange against the original scene for the request. The retained baseline can prove the order of distinct exchanges when the new exchange precedes prior history and the earlier paragraphs, formatting and scene records match. A first exchange on a title-only page and incremental saves for the same exchange use the same original baseline. This readback cannot position a caret, establish the live input boundary or qualify placement on its own. Keep the stored reply when the native save cannot be confirmed.
+
+On the supported RM2 3.29 stock notebook path, the hold indicates the person has finished writing. Retain the saved selected source and use its available handwriting after opening the intended adjacent conversation. The post-opening check establishes the distinct destination and its association with the original source. This scope does not ask the service to classify the rest of the screen or time the pen save. Record the observed opening and reply directly. No screenshot artifact or new workflow timer is required.
+
+### Waiting for input
+
+The installed service used to check ownership twice per idle pass and sleep for 10 ms. A quiet RM2 spent about half of one core in the service over eight minutes. The counters measure the whole service. Measure again on the same hardware after installation.
+
+Let the kernel wake the service on input or an active notebook visit watch. Cap a silent wait at 250 ms so owner loss and changes to the input device list are still detected without user input. This cap applies only between requests. Held contacts, unsettled page saves and the editor's draft listener keep their 10 ms check interval. Leave a submitted draft on its connection until its page save matches. Each wake leads to fresh checks. No timeout proves a gesture or grants permission to write.
+
+### Page reads during opening
+
+An ordinary page observation or source capture used to read system service state twice before querying the companion broker, twice immediately after the query and twice after the device replied. The broker lookup only reads ownership. Start it after checking the live process, input, lease and deadline. Keep the complete pair of service samples immediately before the SDK call and another pair before returning the result. The same group, policy, invocation and job comparisons apply to each pair. A failed check ends the request. No service state is cached between operations.
+
+This applies to ordinary page reads wherever they occur, including selection checks and output readback. Reconnect, development capture with its own time budget, insertion, recovery and final provider delivery keep their separate checks. The SDK timing includes transport progress and ownership polling. It excludes the surrounding service checks and cannot establish when the e-ink display changed.
+
+### Checking a page for a saved conversation
+
+The ordinary source, its neighbor and a newly inserted page can each have no saved conversation. Check the root and the exact page binding in the Store index under one lock. If either is absent, read only those keys and the unavailable commit count. Resolve root errors first. With both keys present, inspect the full conversation under that lock, including foreign claims, conflicts, tombstones and linked evidence. Keep live page identification and selection independent of this lookup.
+
+### Reopening an adjacent conversation
+
+On an RM2 with native insertion and stock notebook swipes, the captured page order can guide a return to an existing Buddy page immediately to the right. Use it only on the same editor connection. Check the saved binding, then check the live document, source and full order just before the swipe. A change stops the swipe. A repeat press still requires another live check after release. Wait for the expected adjacent page to be selected and confirm its binding before using it. Reconnecting still requires a fresh observation.
+
+### Conversation editor
+
+The editor checks the session before and after talking to the broker and the tablet. Previously each full check read the services one at a time, including repeated queries for the same service. Use the page reader’s grouped service lookup at each of those same points. Read Buddy, its recovery helper, the stock editor and the optional companion together on both sides of the process group check. Verify the selected installation throughout. Keep the existing broker, draft and edit checks, operation deadlines and recovery logic. A failed check cannot authorize a retry.
+
+### RM2 3.29.2.1 baseline
+
+After a physical lower-right hold, the service on the [December 21 build](https://github.com/s116821/ReMarkableBuddies/actions/runs/50740084464) opened a new conversation before the first model request. The times below come from the service journal for [`38f91b01`](https://github.com/s116821/ReMarkableBuddies/blob/38f91b011d2ce652596e7b1bbe6cb5a289a411a5/src/workflow/mod.rs#L387), measured from release. Durations overlap where one operation includes another.
+
+| Event | Time since release | Duration |
+| --- | ---: | ---: |
+| [Source image received](https://github.com/s116821/ReMarkableBuddies/blob/38f91b011d2ce652596e7b1bbe6cb5a289a411a5/src/workflow/resident_source.rs#L1764) | 3.31 s | 1.84 s |
+| Insertion returned | 5.16 s | 1.38 s, including 0.64 s in transport |
+| Conversation opening finished | 7.31 s | 3.99 s |
+| [Handwriting request returned](https://github.com/s116821/ReMarkableBuddies/blob/38f91b011d2ce652596e7b1bbe6cb5a289a411a5/src/llm/openai.rs#L196) | 12.07 s | 4.76 s |
+
+The [old parser](https://github.com/s116821/ReMarkableBuddies/blob/38f91b011d2ce652596e7b1bbe6cb5a289a411a5/src/workflow/orchestrator.rs#L271-L272) rejected the recognition response because it lacked the expected heading separator. The answer request never ran. [The modeled retry](https://github.com/s116821/ReMarkableBuddies/pull/691#issuecomment-7926266909) covers local formatting and reuse of the empty page. It cannot establish display time or a successful physical reply. Keep these observations separate from the [simulator’s virtual navigation time](https://github.com/s116821/ReMarkableBuddies/blob/38f91b011d2ce652596e7b1bbe6cb5a289a411a5/docs/simulator.md#fidelity-and-hardware-boundary). Do not add waits based on this sample.
+
+Compare the same events on the next build. Use `resident.editor_exchange` for the editor work and record the first visible change separately. A retry on an existing page measures reuse, so compare insertion only with another new page.
 
 ## Verification
 

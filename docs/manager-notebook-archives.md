@@ -1,6 +1,6 @@
 # Notebook archive companion controls
 
-Both companions provide explicit ordinary notebook export and detached format-4 inspection. Use the [Manager guide](https://github.com/s116821/ReMarkableBuddiesManager/blob/main/docs/notebook-archives.md) for manual commands, exact private paths, optional saved-configuration inclusion, on-tablet location and bounded history/uncertainty.
+Both companions can export and check complete format 4 and format 6 notebook archives on the connected tablet. If Manager loses confirmation, check the original folder before trying again. That check tells you whether the folder contains a valid archive now. The original export stays unconfirmed. The [Manager guide](https://github.com/s116821/ReMarkableBuddiesManager/blob/10584e3198f898598c4a34123e98dac04f80daf3/docs/notebook-archives.md) covers folder selection, saved settings and privacy.
 
 The [consumer capability](../openspec/specs/notebook-archive-companion/spec.md) and [archived contract](../openspec/changes/archive/2026-11-04-manage-notebook-archives/contract.md) fix the closed protocol and original custody. The [producer contract](../openspec/changes/archive/2026-11-04-expose-notebook-archive-maintenance/contract.md) remains backend-owned. [Verification](../openspec/changes/archive/2026-11-04-manage-notebook-archives/verification.md) and [results](../openspec/changes/archive/2026-11-04-manage-notebook-archives/results.md) distinguish local source/package controls, actual Windows producer-frame replay and remaining hosted delivery/native gates.
 

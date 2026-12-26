@@ -1,0 +1,43 @@
+## MODIFIED Requirements
+
+### Requirement: Resident polling separates pulses from fresh admission boundaries
+Read-only resident source and visual routes SHALL follow resident-admission-progress.md with the page-read refinement below. Internal command and mailbox polling SHALL use cheap deadline/input/health/lease/file/known-child/group pulses without recursively launching PID1 or broker observations. Fresh complete service/broker boundaries SHALL gate native request dispatch and reply/delivery, and marker acceptance/admission. PID1 batching SHALL preserve existing complete Snapshot, policy, incarnation, job and group bracket predicates and output bounds. A CLOSED read-only enum/dispatcher SHALL expose no generic action or mutable-connection escape; existing effectful/Reconcile and unresolved-journal guards SHALL remain unchanged. Real Session full delivery admission SHALL run after stored readback/encoding/payload assembly and before clearing the original acquisition deadline. Cheap retained Reader/companion, lease, file and group checks SHALL also run during provider progress and actual idle polling; ownership loss SHALL poison the health owner and refuse subsequent work. No cached success, budget increase or weaker effectful/recovery admission SHALL replace these checks.
+
+For ordinary Observe and CaptureSource requests, including destination checks and output readback, Buddy SHALL check input and live ownership before querying the companion broker. It SHALL verify the broker and perform one complete, fresh service check immediately before dispatch and again after receiving a reply, before returning it. Each service check SHALL sample both sides of the process group check. No other full service check is needed before querying the broker on this read-only path. Development capture with a separate request budget, reconnect, mutation, recovery and final provider admission retain their existing checks.
+
+At each full session check in the conversation editor, Buddy SHALL read the services as a group before and after checking process group ownership. It SHALL verify that the selected installation remains current, preserve all broker and edit checks and refuse a changed service, policy or owner. It SHALL NOT reuse results across checks.
+
+#### Scenario: The idle Reader waits for input or a notebook visit
+
+- **WHEN** the installed Reader is between requests with no active contact, save or composer work
+- **THEN** input and watched visit events SHALL wake the wait without a fixed sleep, and each quiet poll SHALL run one fresh service and ownership check
+- **AND** in silence the wait SHALL end within 250 ms for the next ownership and input inventory check
+- **AND** a held gesture, pending save or active composer SHALL retain its short check interval. A release and its handoff SHALL proceed without an idle wait.
+
+#### Scenario: The editor checks a live conversation
+
+- **WHEN** Buddy checks the session while listening for a draft or writing a reply
+- **THEN** each full check uses a fresh pair of grouped service reads, including the recovery helper and any configured companion
+- **AND** a failed check prevents the next action or withholds the result without repeating an edit
+
+#### Scenario: Service policy changes while the page is read
+
+- **WHEN** the installed service reads page identity or captures the selected source
+- **THEN** each successful read uses two complete service checks, independent of the number of transport polls
+- **AND** a changed policy at dispatch prevents the read, and a change detected after the reply prevents its delivery
+
+#### Scenario: Broker response needs many pipe polls
+- **WHEN** one bounded read-only broker query requires additional internal pipe polls
+- **THEN** cancellation and identity pulses continue under the original deadline without multiplying full service/broker subprocess observations or authorizing stale dispatch/delivery
+
+#### Scenario: A marker arrives after a service or owner changed
+- **WHEN** a mailbox marker or native reply arrives after a required service, broker or known ownership identity changed
+- **THEN** its current full boundary refuses onward admission/delivery without retry, fallback, deadline renewal or effect authority
+
+#### Scenario: A retained native child dies during provider work or idle wait
+- **WHEN** the owned Reader or companion loses its admitted live identity while a provider request or actual idle Reader poll runs
+- **THEN** the cheap real Session pulse poisons the health owner and refuses later delivery/new requests without healthy-watchdog continuation, PID1/broker poll amplification, restart or replay
+
+#### Scenario: Full delivery admission fails after payload preparation
+- **WHEN** stored readback, encoding or model-payload construction is followed by changed service/broker ownership or original acquisition expiry
+- **THEN** the real Session full boundary refuses the first provider admission before the original deadline is discharged, even if input and health checks alone succeed
