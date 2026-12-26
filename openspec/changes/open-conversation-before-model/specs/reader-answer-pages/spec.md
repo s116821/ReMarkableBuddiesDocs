@@ -16,6 +16,12 @@ On the supported installed handwritten path, Buddy SHALL submit the existing per
 - **THEN** the adjacent Buddy conversation becomes visible with the source page intact before the service sends its first provider request
 - **AND** a later Reader or Writer reply appears in that conversation using the original source capture.
 
+#### Scenario: An ordinary lined page follows the source
+
+- **WHEN** the installed editor supports native insertion and the saved order and scene identify an unbound ordinary notebook page immediately to the right
+- **THEN** Buddy SHALL insert the conversation before that page without first displaying it. The preserved page may use a different paper template and contain typed text or ink.
+- **AND** its paper SHALL confer no permission to use it as a source or write a reply there. Keep the normal checks on the submitted page and the new destination.
+
 #### Scenario: A saved notebook source opens an adjacent conversation on RM2 3.29
 
 - **WHEN** the user finishes writing and submits an ordinary lower-right hold on a supported notebook
