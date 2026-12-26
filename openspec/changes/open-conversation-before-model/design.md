@@ -4,6 +4,8 @@ The current service captures the source, routes the request, verifies the interp
 
 ## Decisions
 
+The native editor captures the visible notebook with its paper and creates a page using the source template. On supported patterned paper, use the captured pixels for the question and the saved scene for evidence of handwriting. Comparing lines on the paper to a rendering of ink on white would reject a real question. For a new patterned target, require matching paper on the immediate source and an unwritten or verified empty scene. Paper alone never establishes a page binding or permits a write. Keep the existing Blank checks for swipe-only append and visual recovery.
+
 On submission, retain the source page identity and the capture from which the request will be read. Start opening the conversation as soon as those are available. Reuse the normal placement logic for new and existing pages. Carry the selected destination forward with the same request. The source stays the input to the model after the screen changes, including when Reader and Writer share the gesture and routing requires a model call.
 
 Opening the page is a separate user-visible effect from publishing an answer. Check response formatting, text fit, and output destination when publishing the reply. If the person has left the conversation, keep its outcome for that conversation. An unrelated page must keep its contents. When a reply cannot be completed or displayed in full, use the existing fixed user-facing failure categories. Group equivalent failures where they lead to the same next step for the user. Keep provider payloads, request identifiers and diagnostics in the service log.

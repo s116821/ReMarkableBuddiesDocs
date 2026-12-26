@@ -4,6 +4,7 @@ A person submitting a handwritten question stays on the source page while Buddy 
 
 ## What Changes
 
+- Accept handwritten questions on registered portrait notebook paper in the installed native editor. Retain that paper when the editor copies it onto the new conversation page.
 - Capture the submitted page and open its conversation immediately. Reopen the associated adjacent Buddy page, or insert one when the conversation has no page yet.
 - Use the captured source for routing, recognition and answering. A model reply, generated text size, optional indicator or fixed delay cannot be a prerequisite for opening the conversation.
 - Submit the existing `ReMarkableBuddies` heading once on a newly opened conversation as recognition starts. Verify the heading before appending the reply and preserve any user edits.

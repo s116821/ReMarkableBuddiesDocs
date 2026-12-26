@@ -1,5 +1,8 @@
 ## Implementation and acceptance
 
+- [x] Admit registered portrait paper for captured questions and verify inherited paper separately from the absence of writing. Extend the existing notebook scenarios for ruling across handwriting, unknown paper and an occupied destination.
+- [ ] On RM2, submit from a lined page, check the insertion and reply on matching paper, then submit again and confirm reuse. Verify unchanged original ink and any adjacent notes.
+
 - [x] Extend the existing middle insertion scenario with typed notes on lined paper. Keep the assertion that Buddy never visits the neighbor. Check source and output eligibility separately in the existing notebook checks.
 - [ ] On RM2, submit from a supported page followed by an ordinary lined page. Confirm one new conversation opens between the two, with the original page IDs, ink, text and paper intact.
 
