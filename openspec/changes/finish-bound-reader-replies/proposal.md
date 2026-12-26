@@ -30,7 +30,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 - Let users start typing as soon as Buddy finishes a new conversation title, Writer draft or notice, even when the editor saves both changes together.
 - Keep the next explicit Submit available after a verified failure reply, including a return to a shared notebook after a typed Reader request fails.
 - Let the first typed question start an ordinary local Reader conversation opened with Blank Start. Reuse the opt-in Submit path after the title is confirmed on disk.
-- On a new Submit during generation, preserve both requests in order and discard any superseded response. The installed input owner must supply a genuine submission before this path can run.
+- On a new Submit during generation, preserve both requests in order and discard any superseded response. The installed input owner must supply a genuine submission before this path can run. Include a typed follow-up to a handwritten question while the local Reader is still answering.
 - Accept a correction as a new message, including after Buddy reads the question but cannot identify the selection. Preserve the original exchange and identify the handwritten turn from its retained capture.
 - Keep that distinction when a conversation moves between Reader and Writer, including when the user revises a note by typing.
 - Save an explicitly confirmed example in the open shared notebook store. A retry of the same confirmation must return the original revision.

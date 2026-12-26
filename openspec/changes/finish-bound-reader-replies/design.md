@@ -96,6 +96,12 @@ After the last answer key is released, offer the same provisional listener used 
 
 Only the first write to the newly inserted shared page can use this combined save. Verify the original selection, page, binding, conversation revision and pending answer before consuming the offer. A generic local save cannot settle a shared write. A reused page still needs its own visit and page-order checks.
 
+### A typed follow-up while Reader answers handwriting
+
+Start the answer request without waiting for the tablet to save the question. When the existing save watcher sees the exact question, reuse its text and page identity for the optional Submit listener. The listener can show progress on the same connection. The original page can still receive its answer if the listener is unavailable.
+
+Before accepting a draft, check the current editor visit and conversation revision as for a typed follow-up. Commit the new question before interrupting the old request. Finish the provider worker and release the original input while retaining the editor connection that owns the draft. The ordinary typed path then confirms the clear and answers once. A page turn alone never submits a draft.
+
 ### Submitting a draft in the local preview
 
 After the last key release, the opt-in listener can use the text Buddy just wrote on a new page. On a reused page the save watcher already holds the earlier transcript. Insert the new exchange in memory below the title and its blank input line, ahead of that history. Use the result only to listen. Keep the original insertion text separate for save verification. A queued Submit can proceed only when the saved page produces the same editor boundary. This requires no additional file read, device command or timer.
