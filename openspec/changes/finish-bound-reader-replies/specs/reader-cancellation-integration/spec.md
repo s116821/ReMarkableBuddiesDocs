@@ -316,6 +316,13 @@ When the installed input owner accepts a new user submission for the same bound 
 - **THEN** Buddy SHALL retain both questions, stop the earlier generation and pass the accepted draft to the typed receiver once on the original editor connection
 - **AND** Buddy SHALL NOT delay the first answer request for a save, publish a superseded answer or treat an unsent edit as Submit
 
+#### Scenario: A typed clarification arrives on a shared handwritten question
+
+- **GIVEN** the enabled editor is showing a saved handwritten question on a new or reused conversation page during generation
+- **WHEN** the same live visit receives an explicit Reader Submit and the shared selection still belongs to the displayed question
+- **THEN** Buddy SHALL commit the new message to that shared conversation, keep the original source and answer both messages once after the old worker exits and the accepted draft clears
+- **AND** an idle visit, stale selection, unrelated page or Writer Save command SHALL NOT authorize a replacement or a draft clear
+
 ### Requirement: Identify an explicit correction of a handwritten question
 
 Reader SHALL accept a correction through ordinary Submit as a new user turn, preserve the original exchange and give the correction precedence when answering. It SHALL NOT interpret an edit to displayed history as a submission. Handwriting learning SHALL require a confirmed correction associated with one exact original handwritten user turn and its retained capture.

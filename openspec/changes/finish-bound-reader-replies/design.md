@@ -102,6 +102,8 @@ Start the answer request without waiting for the tablet to save the question. Wh
 
 Before accepting a draft, check the current editor visit and conversation revision as for a typed follow-up. Commit the new question before interrupting the old request. Finish the provider worker and release the original input while retaining the editor connection that owns the draft. The ordinary typed path then confirms the clear and answers once. A page turn alone never submits a draft.
 
+On a shared notebook, use the existing [shared interruption contract](../../specs/conversation-context/spec.md). Only the running handwritten request can associate its own saved question with the current shared selection. Check the original handoff from interpretation to display on the inserted or reused page. A synced question, an idle visit or a Writer Save command cannot take over that request. The replacement goes through the shared editor and preserves the original capture. No second local history is created.
+
 ### Submitting a draft in the local preview
 
 After the last key release, the opt-in listener can use the text Buddy just wrote on a new page. On a reused page the save watcher already holds the earlier transcript. Insert the new exchange in memory below the title and its blank input line, ahead of that history. Use the result only to listen. Keep the original insertion text separate for save verification. A queued Submit can proceed only when the saved page produces the same editor boundary. This requires no additional file read, device command or timer.
