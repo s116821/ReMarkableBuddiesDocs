@@ -88,6 +88,13 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **AND** missing save evidence, changed text, cancellation, a superseding exchange or an uncertain write SHALL NOT cause another insertion
 - **AND** a confirmed save SHALL allow a fresh explicit submission while the original exchange remains failed
 
+#### Scenario: Show a shared typed question before reading its original image
+
+- **WHEN** Buddy accepts a new typed message in the shared conversation and the editor confirms the input was cleared
+- **THEN** Buddy SHALL write the exact question above earlier exchanges and verify its save before loading answer history, original images or model credentials
+- **AND** the context read SHALL use the same tablet’s page write immediately following that submission, with the same conversation, question and page binding
+- **AND** a failed read or unavailable credential SHALL follow the saved-question failure path only while that question and page are still current
+
 #### Scenario: Buddy cannot prepare a saved typed follow-up
 
 - **WHEN** the typed question is saved on a local or shared conversation page and its required context is unavailable or too large to send

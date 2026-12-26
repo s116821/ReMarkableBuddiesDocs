@@ -63,7 +63,8 @@
 - [ ] On the tablet, Submit “double that” as soon as the first answer appears. Confirm the draft is accepted once, with 8 above 4. Check that typing without Submit sends nothing.
 
 - [x] Preserve the next draft boundary through a failed typed delivery with verified feedback. Check recovery on the same visit, preservation of the error and refusal without verified text. [Hosted cases](https://github.com/s116821/ReMarkableBuddies/actions/runs/50343072806/job/155300628370)
-- [ ] Record a request preparation failure for a saved typed question in both stores. Check that it makes no model call and that a verified notice allows the next submission.
+- [x] [Local and shared preparation failures](https://github.com/s116821/ReMarkableBuddies/pull/724#issuecomment-8092864330) save an error without a model call. The modeled shared page accepted a new submission after reopening.
+- [ ] Show the shared typed question before loading its context. Verify that the matching page write authorizes that read, an old selection does not, and a failed read keeps the question and allows another Submit after verified feedback.
 - [ ] On the tablet, verify that a fresh explicit Submit works above a saved failure message without reopening the notebook.
 - [x] Restore the shared input line on return after a typed Reader provider failure. The [hosted scenario](https://github.com/s116821/ReMarkableBuddies/pull/670#issuecomment-7898693790) recovered the draft, rejected a changed notice and excluded the failed exchange from the next submission's context.
 - [x] Handle a failed second handwriting request above a previous shared answer. Verify one notice, no new page and a fresh question using the latest image.
