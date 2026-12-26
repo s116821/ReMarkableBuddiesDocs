@@ -13,6 +13,21 @@ and preserved the original ink. Recognition failed and the new page showed
 an error. That run demonstrated append and selection. It left a correct answer,
 insertion between ordinary pages and reuse of an existing conversation unverified.
 
+## Notebook paper after an update
+
+Check the paper named in the page table against the tablet's installed
+`/usr/share/remarkable/templates/templates.json` and corresponding files.
+On 3.29.2.1 the registry lists `Blank` without a separate background file.
+The patterned papers use `.template` files, including `P Lines medium`.
+An older test notebook that supplies `Blank.svg` misses this difference.
+
+For a current-page question the editor supplies the image. For an explicit
+[whole-notebook note](../openspec/specs/large-writer-notebooks/spec.md#requirement-installed-whole-notebook-writer-admits-complete-saved-originals),
+check a notebook containing handwriting on both Blank and lined paper.
+Verify that Writer keeps the original order and ignores the printed lines.
+A blank background says nothing about the ink. Missing page data must still
+prevent an incomplete draft. Check the saved originals again before export.
+
 ## Find the matching check
 
 The release replay uses [Buddy `55faa2b4`](https://github.com/s116821/ReMarkableBuddies/blob/55faa2b4002c2fdedcda3b07ad7f3ee6815ec31c/src/simulator/device.rs#L803-L853).
