@@ -1,5 +1,8 @@
 ## Implementation and acceptance
 
+- [x] Extend the existing middle insertion scenario with typed notes on lined paper. Keep the assertion that Buddy never visits the neighbor. Check source and output eligibility separately in the existing notebook checks.
+- [ ] On RM2, submit from a supported page followed by an ordinary lined page. Confirm one new conversation opens between the two, with the original page IDs, ink, text and paper intact.
+
 - [x] Wait on input and watched visit events between requests. Extend the existing handoff and notebook checks to cover idle callback order, immediate release and waking on a saved visit.
 - [x] Compare idle use on one RM2 running 3.29.2.1. [One quiet interval per build](https://github.com/s116821/ReMarkableBuddies/pull/734#issuecomment-8101365360) averaged 51.32% of one core over 504 seconds on pre32 and 2.98% over 512 seconds on pre35. Main process read calls fell from 10,505 to 435 per second. These intervals measure idle use only.
 - [ ] On the RM2, verify that one two-second hold still opens the expected page, then check return to a saved conversation and explicit Submit.
