@@ -8,7 +8,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 - Show temporary progress while Buddy reads another handwritten question on a local page or a shared page with an existing conversation owned by this device.
 - Have Buddy format the question and answer. Keep handwriting data separate from ordinary conversational replies.
 - Accept a Reader transcription on an installed notebook even when the model leaves off the outer Reader label. If the marked question is legible but its selection is unclear, keep it for clarification. Keep Writer actions explicit.
-- If Buddy saves a typed question but cannot prepare its context, show the failure on that page and let the user submit again.
+- Show a shared typed question before loading the original image or connecting to the model. If preparation fails, keep the question visible, explain the failure and let the user submit again.
 - Accept plain text for typed Reader answers in local and shared conversations, including when Writer is available.
 
 - Bind the captured question and its reply to the original notebook, conversation page and exchange.

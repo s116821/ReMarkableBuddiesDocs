@@ -136,6 +136,8 @@ For a terminal typed notice, compare the original target's saved content indepen
 
 ## Failure before sending a typed question
 
+On a shared page, retain the exact submission before clearing the input. Write the question at the top and verify its save before loading conversation history, images or provider settings. Read that context from the selection created by this question’s own page write. Check that the preceding selection is the accepted submission and that the same device still owns the page. A changed selection cannot authorize a reply. Save commands keep their own path.
+
 After Buddy saves a typed question, a request that cannot fit or load required memory gets a short failure message. Use the existing saved notice and return path. Keep preparation failures distinct from model errors and skip the model when preparation fails. A changed submission, lost ownership or cancellation cannot authorize a new message. Only verified page text can restore Submit.
 
 ## Continue after a failed typed request
