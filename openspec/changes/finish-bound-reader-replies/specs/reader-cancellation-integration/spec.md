@@ -242,6 +242,14 @@ After restart, Buddy SHALL recognize the current unsent top edit on a locally bo
 - **THEN** the enabled input line SHALL accept a new explicit Submit and preserve an unsent draft without replaying the failed request
 - **AND** the failed exchange SHALL stay out of the new question's model history. A changed notice, page binding or intervening turn SHALL invalidate that input boundary.
 
+#### Scenario: Continue after a shared handwritten request fails
+
+- **WHEN** the editor confirms the saved error for a handwritten request that failed during recognition or answer generation
+- **THEN** Buddy SHALL accept a new explicit question on that conversation, including after reopening it on the same tablet
+- **AND** a typed question can use the original page image without treating the failed exchange as model history
+- **AND** a new hold uses fresh handwriting, preserves earlier exchanges and never resends the failed request
+- **AND** a changed notice, different binding or unconfirmed save SHALL NOT authorize input
+
 ### Requirement: Submit the first typed question on a new local Reader conversation
 
 On the ordinary local installed Reader route, Buddy SHALL prepare an empty bound conversation after the released three-contact Blank Start without committing a turn or starting a model request. After verifying its saved title and empty conversation revision, Buddy SHALL use the existing opt-in editor subscription for the first typed question.
