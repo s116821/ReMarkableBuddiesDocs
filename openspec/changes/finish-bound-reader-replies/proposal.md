@@ -11,7 +11,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 - Accept plain text for typed Reader answers in local and shared conversations, including when Writer is available.
 
 - Bind the captured question and its reply to the original notebook, conversation page and exchange.
-- Show a saved failure below the original handwritten question when the user returns to that unchanged local page during the same Buddy session.
+- Show a saved failure below the original handwritten or typed question when the user returns to that unchanged local page during the same Buddy session.
 - Restore an unsent revision above a shared Writer draft on return to the same conversation.
 - Show a new handwritten question and its answer or request for clarification above the earlier exchanges on a shared conversation page.
 - Show recognition errors above prior exchanges on a shared page, then let the user ask again after a failed handwriting or answer request.
