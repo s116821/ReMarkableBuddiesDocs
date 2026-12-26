@@ -88,6 +88,13 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **AND** missing save evidence, changed text, cancellation, a superseding exchange or an uncertain write SHALL NOT cause another insertion
 - **AND** a confirmed save SHALL allow a fresh explicit submission while the original exchange remains failed
 
+#### Scenario: Buddy cannot prepare a saved typed follow-up
+
+- **WHEN** the typed question is saved on a local or shared conversation page and its required context is unavailable or too large to send
+- **THEN** Buddy SHALL retain a failed request and offer one short explanation under that question without calling the model
+- **AND** Buddy SHALL restore enabled Submit after verifying the saved message on the original page, including on return during the same run
+- **AND** a replacement submission, cancellation, changed page or lost ownership SHALL NOT grant a write to a different question or trigger a retry
+
 #### Scenario: Return to a shared handwritten or typed question after a provider failure
 
 - **WHEN** this tablet confirmed the shared handwritten or typed question was saved, the user left before the provider failed and returns to that page in the same service run
