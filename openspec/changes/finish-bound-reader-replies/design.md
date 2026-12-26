@@ -26,6 +26,8 @@ If an attempt fails before writing, the next explicit hold can use the same boun
 
 ## Returning after a provider error
 
+If the user leaves a local page after the editor saves a handwritten question and the provider fails, keep the failure in history. Retain a single opportunity per conversation to show the short message during this service run. Use the verified question save, original page binding and latest conversation revision. Consume the opportunity before asking the editor to insert the message below the question. The editor checks the current text including unsaved changes. No visit retries a request or an uncertain edit. A restart keeps history but drops pending notice delivery. Only an exact save can restore the optional input boundary. The exchange remains failed.
+
 When a typed Reader request fails, keep the verified notice's input boundary in the existing tablet-local cache. On return, match the notebook, editor, binding, latest failed exchange and saved text. Only the input line may contain new text. Reopening cannot resend the request or promote a failed exchange to completed history.
 
 When a new handwritten question fails on an existing shared page, use the same verified insertion point as a recognized question. Read that boundary before recording the failure, while the saved conversation revision still matches. Only the device that owns the page can write the notice. Preserve unsent drafts and do not type after a page change.

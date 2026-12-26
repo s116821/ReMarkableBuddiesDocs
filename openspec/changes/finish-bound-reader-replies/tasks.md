@@ -1,5 +1,8 @@
 ## 1. Bind generation and delivery to the original page
 
+- [x] Implement one-time error delivery on return to an unchanged local page. Extend the installed Reader scenario to save the question, leave, receive a provider refusal and reopen twice. Check the input boundary and the original failed exchange.
+- [ ] On the RM2, leave after the question appears and before a provider refusal. Check the original page on return, open it again and submit a new question. Confirm one message and no change in the other notebook.
+
 - [x] Offer progress after recognition dispatch on the verified, reused local page. Extend the installed workflow cases to cover refusal and normal delivery.
 - [x] Offer progress after dispatch on a reused shared conversation owned by this device. Cover delivery and clarification in the existing shared scenario.
 - [ ] On RM2, confirm for local and shared conversations that the label appears beside the previous conversation heading while reading the new question, disappears without a saved edit and never follows a page change.

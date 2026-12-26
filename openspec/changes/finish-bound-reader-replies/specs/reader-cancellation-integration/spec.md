@@ -80,6 +80,13 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **WHEN** the user returns to A after Reader saved its reply while B was open, and the adapter verifies the current visit and unchanged destination
 - **THEN** Reader delivers the saved reply once to the original exchange using the current visit, without another model call or user action. A duplicate notification has no effect. An unverified destination, incompatible edit or uncertain prior write leaves the reply pending or in reconciliation.
 
+#### Scenario: Return to a handwritten question after a local provider failure
+
+- **WHEN** the editor saved the handwritten question on the local conversation page, the user left before the provider failed and returns during the same service run
+- **THEN** Buddy SHALL offer the saved error once below the question on the unchanged original page, without another model call, focus change or edit to any other page
+- **AND** missing save evidence, changed text, a superseding exchange or an uncertain write SHALL NOT cause another insertion
+- **AND** a confirmed save SHALL allow a fresh explicit submission while the original exchange remains failed
+
 #### Scenario: Return to a finished shared typed reply in the same service run
 
 - **WHEN** an accepted installed shared typed Reader reply finishes after its foreground visit is lost and before an answer claim, and the user returns to the original page in the same editor session
