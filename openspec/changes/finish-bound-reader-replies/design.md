@@ -28,6 +28,8 @@ If an attempt fails before writing, the next explicit hold can use the same boun
 
 When a typed Reader request fails, keep the verified notice's input boundary in the existing tablet-local cache. On return, match the notebook, editor, binding, latest failed exchange and saved text. Only the input line may contain new text. Reopening cannot resend the request or promote a failed exchange to completed history.
 
+When a new handwritten question fails on an existing shared page, use the same verified insertion point as a recognized question. Read that boundary before recording the failure, while the saved conversation revision still matches. Only the device that owns the page can write the notice. Preserve unsent drafts and do not type after a page change.
+
 For a handwritten request, keep the same input boundary after the editor confirms a recognition or answer error. Match the displayed message to the recorded failure and the original local capture. A fresh typed message can refer to the image even if recognition produced no text. Exclude failed turns from model history. A new handwritten request takes a fresh capture and uses the verified boundary to preserve prior exchanges.
 
 ## Starting a shared conversation by typing

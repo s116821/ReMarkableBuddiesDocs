@@ -13,7 +13,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 - Bind the captured question and its reply to the original notebook, conversation page and exchange.
 - Restore an unsent revision above a shared Writer draft on return to the same conversation.
 - Show a new handwritten question and its answer or request for clarification above the earlier exchanges on a shared conversation page.
-- Let the user ask again on that page after a failed handwriting or answer request.
+- Show recognition errors above prior exchanges on a shared page, then let the user ask again after a failed handwriting or answer request.
 - Let ordinary navigation proceed independently of a bound model request. Preserve the actual reply for its destination without writing into the newly viewed notebook.
 - Exercise switching notebooks while a reply is in flight and verify the destination on return.
 - Finish an accepted shared typed Reader reply once on return to its unchanged conversation during the same installed service run.
