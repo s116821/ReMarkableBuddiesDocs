@@ -9,7 +9,7 @@ Verify both explicit portrait plans and input hardware together without dispatch
 ## Decisions
 
 1. Use the same retained read-only observer throughout. Match the canonical device, major and minor numbers, descriptor identity, name and complete key capability map. Reject ambiguous aliases. Check every key state bit and reject short replies.
-2. Reject pending contact, queued input, inventory change and interrupted or failed polls. Repeat checks around the SDK calls. A successful check expires with the command.
+2. Open a separate read-only GPIO listener before constructing the observer. Keep it for polling only and verify both descriptors against the same input identity. [Linux 5.4 evdev](https://github.com/torvalds/linux/blob/v5.4/drivers/input/evdev.c#L846-L869) may clear a client’s pending key events when it samples key state. Duplicating that handle would share the same queue. Reject pending contact, queued input, inventory change and interrupted or failed polls. Repeat checks around the SDK calls. A successful check expires with the command.
 3. Pin Next to right (106) and Previous to left (105) through the SDK. Refuse any other orientation, action type or assignment. Emit only a fixed result, including when tracing is enabled.
 
 ## Risks / Trade-offs
