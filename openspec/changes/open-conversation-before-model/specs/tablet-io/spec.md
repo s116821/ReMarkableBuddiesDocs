@@ -5,6 +5,8 @@ Read-only resident source and visual routes SHALL follow resident-admission-prog
 
 For ordinary Observe and CaptureSource requests, including destination checks and output readback, Buddy SHALL check input and live ownership before querying the companion broker. It SHALL verify the broker and perform one complete, fresh service check immediately before dispatch and again after receiving a reply, before returning it. Each service check SHALL sample both sides of the process group check. No other full service check is needed before querying the broker on this read-only path. Development capture with a separate request budget, reconnect, mutation, recovery and final provider admission retain their existing checks.
 
+For the immediate source read of ordinary installed native opening, Buddy SHALL issue a closed `Observe` and `CaptureSource` pair on one retained connection with distinct operation IDs. It SHALL perform three complete broker and service boundaries. The first precedes `Observe`. A fresh middle boundary after a successful `Observe` and before any `CaptureSource` both closes `Observe` and admits `CaptureSource`. The final boundary follows `CaptureSource` before either result is returned. The pair SHALL allow no caller callback, unrelated work or connection escape between reads, and SHALL NOT reuse any check result. The capture SHALL use the verified observed page and full order within existing bounds and the applicable page limit. Input, live identity, ownership and health pulses and both original request deadlines SHALL remain in force. All other reads, effectful operations and delivery checks retain their existing boundaries.
+
 At each full session check in the conversation editor, Buddy SHALL read the services as a group before and after checking process group ownership. It SHALL verify that the selected installation remains current, preserve all broker and edit checks and refuse a changed service, policy or owner. It SHALL NOT reuse results across checks.
 
 #### Scenario: The idle Reader waits for input or a notebook visit
@@ -22,9 +24,15 @@ At each full session check in the conversation editor, Buddy SHALL read the serv
 
 #### Scenario: Service policy changes while the page is read
 
-- **WHEN** the installed service reads page identity or captures the selected source
+- **WHEN** the installed service reads page identity or captures the selected source outside the immediate pair
 - **THEN** each successful read uses two complete service checks, independent of the number of transport polls
 - **AND** a changed policy at dispatch prevents the read, and a change detected after the reply prevents its delivery
+
+#### Scenario: Open a conversation from an immediate native source read
+
+- **WHEN** ordinary installed native opening immediately observes and captures the source on the same retained connection
+- **THEN** Buddy SHALL send two distinct operation IDs and verify three complete fresh broker and service boundaries
+- **AND** a failed observation, page bound, or middle check SHALL prevent capture, and a failed capture or final check SHALL withhold the source pair.
 
 #### Scenario: Broker response needs many pipe polls
 - **WHEN** one bounded read-only broker query requires additional internal pipe polls

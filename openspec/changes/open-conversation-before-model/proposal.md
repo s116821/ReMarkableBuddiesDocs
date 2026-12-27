@@ -5,6 +5,7 @@ A person submitting a handwritten question stays on the source page while Buddy 
 ## What Changes
 
 - Accept handwritten questions on registered portrait notebook paper in the installed native editor. Retain that paper when the editor copies it onto the new conversation page.
+- Read the source identity and capture its pixels as one closed pair on the retained installed native connection.
 - Capture the submitted page and open its conversation immediately. Reopen the associated adjacent Buddy page, or insert one when the conversation has no page yet.
 - Use the captured source for routing, recognition and answering. A model reply, generated text size, optional indicator or fixed delay cannot be a prerequisite for opening the conversation.
 - Submit the existing `ReMarkableBuddies` heading once on a newly opened conversation as recognition starts. Verify the heading before appending the reply and preserve any user edits.
@@ -15,7 +16,7 @@ A person submitting a handwritten question stays on the source page while Buddy 
 ### Modified Capabilities
 
 - `historical-conversation-ledger` covers finding a page without searching saved conversations when either required record is absent.
-- `tablet-io` covers event-driven idle waiting and ownership checks around ordinary page reads and in the conversation editor.
+- `tablet-io` covers event-driven idle waiting and ownership checks around ordinary page reads, the immediate installed source pair and the conversation editor.
 - `reader-answer-pages` covers when an ordinary handwritten submission opens a shared Reader/Writer conversation.
 - `sanitized-conversation-feedback` covers what the user sees if a request fails after the page opens.
 
