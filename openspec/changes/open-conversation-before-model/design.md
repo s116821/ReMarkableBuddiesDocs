@@ -20,6 +20,10 @@ For the installed Reader save witness, compare the saved exchange against the or
 
 On the supported RM2 3.29 stock notebook path, the hold indicates the person has finished writing. Retain the saved selected source and use its available handwriting after opening the intended adjacent conversation. The post-opening check establishes the distinct destination and its association with the original source. This scope does not ask the service to classify the rest of the screen or time the pen save. Record the observed opening and reply directly. No screenshot artifact or new workflow timer is required.
 
+### Opening connection for the first heading
+
+Keep the installed native opening connection through the immediate first-heading attempt. Recognition still starts before the heading write. Before keyboard input, verify the live page using the existing target and input guards. Release the connection when the heading attempt ends, or clean it up if feedback is skipped. A later write reconnects and checks the live page again, even if recognition outlasted the opening connection. Do not retry the heading or page opening.
+
 ### Waiting for input
 
 The installed service used to check ownership twice per idle pass and sleep for 10 ms. A quiet RM2 spent about half of one core in the service over eight minutes. The counters measure the whole service. Measure again on the same hardware after installation.
@@ -30,7 +34,9 @@ Let the kernel wake the service on input or an active notebook visit watch. Cap 
 
 An ordinary page observation or source capture used to read system service state twice before querying the companion broker, twice immediately after the query and twice after the device replied. The broker lookup only reads ownership. Start it after checking the live process, input, lease and deadline. Keep the complete pair of service samples immediately before the SDK call and another pair before returning the result. The same group, policy, invocation and job comparisons apply to each pair. A failed check ends the request. No service state is cached between operations.
 
-This applies to ordinary page reads wherever they occur, including selection checks and output readback. Reconnect, development capture with its own time budget, insertion, recovery and final provider delivery keep their separate checks. The SDK timing includes transport progress and ownership polling. It excludes the surrounding service checks and cannot establish when the e-ink display changed.
+Single reads, including selection checks and output readback, use those independent boundaries. Ordinary installed native opening uses a closed pair when `CaptureSource` follows `Observe` immediately on the same retained connection. Use one complete broker and service check before `Observe`, a fresh complete check after a successful `Observe` and before `CaptureSource`, and a complete check after `CaptureSource` before returning the pair. The middle check closes the first read and admits the second. No result is cached between checks. No callback, unrelated work or connection access is exposed between the requests.
+
+Give each request its own operation ID. Build `CaptureSource` only from the successfully observed page and full order under the existing bounds and applicable page limit. Preserve each request's deadline and the input, ownership and health pulses. If observation, validation or the middle check fails, stop before capture. If capture or its final boundary fails, withhold the pair. Reconnect, development capture with its own time budget, insertion, recovery and final provider delivery keep their separate checks. The SDK timing includes transport progress and ownership polling. It excludes the surrounding service checks and cannot establish when the e-ink display changed.
 
 ### Checking a page for a saved conversation
 
