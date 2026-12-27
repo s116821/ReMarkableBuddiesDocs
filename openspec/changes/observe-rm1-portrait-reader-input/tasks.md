@@ -14,3 +14,4 @@
 
 - [x] 3.1 Add an explicit development-only preflight and cover command isolation, wait bounds, loss, refusal and stable source checks.
 - [ ] 3.2 Exercise saved-page capture and rendering and the timeout path on the authorized device. Distinguish results from physical hold and installed service acceptance.
+- [ ] 3.3 Qualify the imported ink layout with pinned geometry, rejection cases and a repeat of the real saved-source observation.
