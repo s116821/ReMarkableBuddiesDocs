@@ -8,7 +8,7 @@ For the supported stock notebook path on RM2 3.29, the user's ordinary lower-rig
 
 Answer size is checked when publishing the reply. A pending indicator is optional and SHALL NOT delay opening the page.
 
-On the supported installed handwritten path, Buddy SHALL submit the existing permanent `ReMarkableBuddies` heading once on a newly created conversation page as recognition starts. Model dispatch SHALL NOT wait for the heading to be saved. Before appending a question, answer or failure reply, Buddy SHALL verify any heading it submitted for the request against the current conversation and preserve user edits. If a safe append cannot be established, the result SHALL remain associated with the original conversation. Reopening a conversation SHALL NOT submit another heading. Source pages SHALL retain their original contents.
+On the supported installed handwritten path, Buddy SHALL submit the existing permanent `ReMarkableBuddies` heading once on the first display of a newly created or previously bound, still-blank conversation page as recognition starts. The heading SHALL NOT depend on a recognized question or an answer. Model dispatch SHALL NOT wait for the heading to be saved. Before appending a question, answer or failure reply, Buddy SHALL verify any heading it submitted for the request against the current conversation and preserve user edits. If a safe append cannot be established, the result SHALL remain associated with the original conversation. Buddy SHALL NOT repeat a heading or replace existing conversation text on reopening. Source pages SHALL retain their original contents.
 
 #### Scenario: First handwritten request in a one-page notebook
 
@@ -40,6 +40,13 @@ On the supported installed handwritten path, Buddy SHALL submit the existing per
 - **WHEN** the supported installed handwritten path opens a new conversation and submits its heading
 - **THEN** the conversation displays the existing heading once and model dispatch proceeds without waiting for its save
 - **AND** Buddy verifies the submitted heading against the current conversation before appending the reply.
+
+#### Scenario: The user returns to a conversation that opened without its first text
+
+- **WHEN** a new source gesture selects the same bound adjacent page, the saved page still matches the unused blank baseline and the first write remains available
+- **THEN** Buddy submits the heading once while the handwriting request is running, before the interpreted question is available
+- **AND** the question and answer follow on that page without a second insertion or a second heading
+- **AND** if the editor moves the old page file aside while saving, only a completed replacement of that same page with the expected text can confirm the save.
 
 #### Scenario: The conversation changes before publication
 
