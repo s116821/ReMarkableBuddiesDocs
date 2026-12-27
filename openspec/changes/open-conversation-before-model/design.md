@@ -20,6 +20,10 @@ For the installed Reader save witness, compare the saved exchange against the or
 
 On the supported RM2 3.29 stock notebook path, the hold indicates the person has finished writing. Retain the saved selected source and use its available handwriting after opening the intended adjacent conversation. The post-opening check establishes the distinct destination and its association with the original source. This scope does not ask the service to classify the rest of the screen or time the pen save. Record the observed opening and reply directly. No screenshot artifact or new workflow timer is required.
 
+### Opening connection for the first heading
+
+Keep the installed native opening connection through the immediate first-heading attempt. Recognition still starts before the heading write. Before keyboard input, verify the live page using the existing target and input guards. Release the connection when the heading attempt ends, or clean it up if feedback is skipped. A later write reconnects and checks the live page again, even if recognition outlasted the opening connection. Do not retry the heading or page opening.
+
 ### Waiting for input
 
 The installed service used to check ownership twice per idle pass and sleep for 10 ms. A quiet RM2 spent about half of one core in the service over eight minutes. The counters measure the whole service. Measure again on the same hardware after installation.
