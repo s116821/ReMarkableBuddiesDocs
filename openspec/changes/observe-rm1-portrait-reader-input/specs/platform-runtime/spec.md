@@ -17,3 +17,16 @@ Buddy SHALL recognize reMarkable 1 separately from other models. It SHALL limit 
 - **WHEN** an unsupported profile attempts observation or a first-generation device requests generic touch, pen or modifier output
 - **THEN** Buddy SHALL refuse the unsupported operation without falling through to another model's device nodes
 - **AND** existing supported second-generation and Paper Pro mappings SHALL remain independent.
+
+### Requirement: Bounded first-generation saved source preflight
+An explicitly enabled development build SHALL offer an exclusive `--rm1-preflight SECONDS` command before normal Buddy runtime initialization. The command SHALL emit only fixed, content-free results. It SHALL start no service, sync, provider, document mutation or input emission. It SHALL keep the existing installed Reader admission separate.
+
+#### Scenario: Quiet saved snapshot
+- **WHEN** the operator requests zero seconds with a verified idle RM1 and a selected portrait best-fit Blank notebook page
+- **THEN** Buddy SHALL check the input guard and stock session, render the bounded saved scene in memory, and verify the same saved selection, page order, visit, layout and scene around the render.
+- **AND** success SHALL identify a snapshot without claiming a gesture, current view or edit authority.
+
+#### Scenario: Physical Reader release
+- **WHEN** the operator requests a wait of one through sixty seconds
+- **THEN** Buddy SHALL require the shared lower-right Reader hold, release and quiet input handoff before consuming the saved scene.
+- **AND** an expired wait, invalid input, changed selection, unqualified profile or failed render SHALL return no successful observation and SHALL never fall back to a snapshot.
