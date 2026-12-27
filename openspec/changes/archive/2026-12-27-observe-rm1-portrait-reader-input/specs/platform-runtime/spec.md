@@ -33,5 +33,5 @@ An explicitly enabled development build SHALL offer an exclusive `--rm1-prefligh
 
 #### Scenario: Imported ink without an explicit scene size
 - **WHEN** the RM1 preflight has pinned format 2 portrait content with page size 1404 by 1872, center (0, 936) and scale 1
-- **THEN** it MAY use that geometry for ink when the unique version 1 SceneInfo ends immediately after the selection and both visible flags.
+- **THEN** it MAY use that geometry for an ink-only scene with at least one surviving stroke when the unique version 1 SceneInfo ends immediately after the selection and both visible flags.
 - **AND** it SHALL reject missing or conflicting metadata, hidden content, a missing or duplicate SceneInfo, partial size fields and contradictory geometry. Text and mixed scenes SHALL still require their own explicit scene size.
