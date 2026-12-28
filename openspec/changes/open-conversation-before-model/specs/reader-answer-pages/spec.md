@@ -8,7 +8,9 @@ For the supported stock notebook path on RM2 3.29, the user's ordinary lower-rig
 
 Answer size is checked when publishing the reply. A pending indicator is optional and SHALL NOT delay opening the page.
 
-On the supported installed Local and Shared handwritten paths, Buddy SHALL submit the permanent `ReMarkableBuddies` heading once immediately after opening a newly created or previously bound conversation page whose blank first write is verified and available. Buddy SHALL check the live page and binding before writing. The heading SHALL precede recognition payload preparation and dispatch. Model dispatch SHALL NOT wait for the heading to be saved. Existing progress feedback and Blank Start SHALL keep their own behavior. Before appending a question, answer or failure reply, Buddy SHALL verify any heading it submitted for the request against the current conversation and preserve user edits. If a safe append cannot be established, the result SHALL remain associated with the original conversation. Buddy SHALL NOT repeat a heading or replace existing conversation text on reopening. Source pages SHALL retain their original contents.
+On the ordinary installed Local and Shared handwritten paths, Buddy SHALL submit the permanent `ReMarkableBuddies` heading once immediately after opening a newly created or previously bound conversation page whose blank first write is verified and available. Buddy SHALL check the live page and binding before writing. The heading SHALL precede recognition payload preparation and dispatch. Model dispatch SHALL NOT wait for the heading to be saved. Existing progress feedback and Blank Start SHALL keep their own behavior. Before appending a question, answer or failure reply, Buddy SHALL verify any heading it submitted for the request against the current conversation and preserve user edits. If a safe append cannot be established, the result SHALL remain associated with the original conversation. Buddy SHALL NOT repeat a heading or replace existing conversation text on reopening. Source pages SHALL retain their original contents.
+
+The separately packaged RM2 3.29 `--stock-notebook-reader` path SHALL attempt the permanent heading once on a fresh insertion immediately after verifying the live blank page and establishing its binding. This SHALL precede source image preparation, context capture and all model submissions, including combined Reader/Writer routing. Dispatch SHALL NOT wait for the heading save. Existing live page, binding, cancellation and selected-effect pin checks SHALL remain in force. A later failure, including source-rendering failure, SHALL reuse the submitted heading for a verified append or leave uncertain input alone. Ordinary reuse and Blank Start SHALL keep their existing behavior.
 
 #### Scenario: First handwritten request in a one-page notebook
 
@@ -42,9 +44,16 @@ On the supported installed Local and Shared handwritten paths, Buddy SHALL submi
 - **AND** model dispatch proceeds without waiting for the heading to save
 - **AND** Buddy verifies the submitted heading against the current conversation before appending the reply.
 
+#### Scenario: The separate RM2 stock notebook package binds a fresh insertion
+
+- **WHEN** a Local or Shared request in that package binds a fresh, verified writable blank page, including before routing in combined mode
+- **THEN** Buddy attempts the heading once before preparing source images, capturing context or sending a model request
+- **AND** model dispatch does not wait for heading save
+- **AND** if rendering the source or a later step fails, any failure reply reuses the submitted heading only with verified append authority. Uncertain input is left alone.
+
 #### Scenario: The user returns to a conversation that opened without its first text
 
-- **WHEN** a new source gesture selects the same bound adjacent page, the saved page still matches the unused blank baseline and the first write remains available
+- **WHEN** a new source gesture on the ordinary installed path selects the same bound adjacent page, the saved page still matches the unused blank baseline and the first write remains available
 - **THEN** Buddy submits the heading once on that verified page before preparing or dispatching recognition
 - **AND** the question and answer follow on that page without a second insertion or a second heading
 - **AND** if the editor moves the old page file aside while saving, only a completed replacement of that same page with the expected text can confirm the save.
