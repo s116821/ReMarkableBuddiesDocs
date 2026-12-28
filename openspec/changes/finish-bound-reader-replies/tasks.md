@@ -37,7 +37,7 @@
 
 ## 2. Continue a bound Reader conversation
 
-- [ ] Verify Local and Shared typed Submit with a split scene replacement after the acknowledged clear and during question input. Check immediate stable readback, the original deadline, exact text and visit refusal, and no repeated clear or keys.
+- [ ] Verify Local and Shared typed Submit with a split scene replacement after the acknowledged clear and during question input. Check immediate stable readback, the original deadline, exact text and visit refusal, and no repeated clear or keys. [Buddy #777 evidence](https://github.com/s116821/ReMarkableBuddies/pull/777#issuecomment-8140488295) covers split replacement during clear and question display in the editor model. The full Local and Shared refusal matrix remains open.
 - [ ] On an installed RM2, verify that typed Submit continues on the original page when the editor saves the clear or question through a split replacement. Confirm one retained user turn and one answer.
 
 - [ ] Verify that Local and Shared reject a draft before retention, clear or interruption when the complete question exceeds the stock keyboard limit or uses unsupported characters. Check the prefix and newline boundary, preservation of the unsent draft, continued eligibility of any pending reply, and one fresh Submit after editing.
@@ -120,9 +120,9 @@
 - [ ] Verify that the exact saved notice permits one new explicit typed follow-up, including after reopening with the same saved scene and current binding and conversation revision. Check the original source and unconfirmed generated answer in context. Refuse pre-save and stale submissions.
 - [x] Verify Local and Shared typed history selection refusal shows the fixed new-conversation guidance, preserves the submitted question and complete history, and makes no model call. Cover the unchanged generic reply for other preparation errors and unchanged explicit range behavior.
 - [ ] On an authorized tablet, confirm the typed history-limit explanation appears on the original page and the user can explicitly start another conversation with the earlier history intact.
-- [ ] Verify a new typed Local reply uses the exact answer once as unconfirmed context after definitive keyboard refusal of a handwritten answer. Cover the original stored outcome, notice exclusion, history budget, no replay or retry, and rejection of provider failures and other failed text.
+- [ ] Verify a new typed Local reply uses the exact answer once as unconfirmed context after definitive keyboard refusal of a handwritten answer. Cover the original stored outcome, notice exclusion, history budget, no replay or retry, and rejection of provider failures and other failed text. [Buddy #787 evidence](https://github.com/s116821/ReMarkableBuddies/pull/787#issuecomment-8161643534) covers the retained answer, outcome, budget and no replay. Full failed-text refusal coverage remains open.
 - [ ] On RM2, submit a typed follow-up in the same Local conversation after a saved-answer notice and confirm the new reply uses the previous answer without replaying it.
-- [ ] Verify installed Shared typed continuation from a verified saved-answer notice on the same visit and after reopening. Cover edited or stale notice refusal, the original source scope and exact unconfirmed generated answer in follow-up context, and no retry or full-answer receipt.
+- [x] Verify installed Shared typed continuation from a verified saved-answer notice on the same visit and after reopening. Cover edited or stale notice refusal, the original source scope and exact unconfirmed generated answer in follow-up context, and no retry or full-answer receipt. [Buddy #784 evidence](https://github.com/s116821/ReMarkableBuddies/pull/784#issuecomment-8154778488).
 - [ ] On RM2, verify a Shared typed follow-up from the saved-answer notice on the original page, including reopening an unchanged notice.
 - [ ] On the installed Shared Reader, confirm the saved-answer notice appears once on the same page when the full answer cannot be typed.
 
