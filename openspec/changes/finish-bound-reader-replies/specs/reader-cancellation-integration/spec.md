@@ -108,6 +108,12 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **AND** the context read SHALL use the same tablet’s page write immediately following that submission, with the same conversation, question and page binding
 - **AND** a failed read or unavailable credential SHALL follow the saved-question failure path only while that question and page are still current
 
+#### Scenario: The scene is replaced while an accepted typed Submit is being saved
+
+- **WHEN** the installed Local or Shared editor retires the old scene during the accepted draft clear or submitted question write
+- **THEN** Buddy SHALL await a completed replacement for the same page within the existing deadline without repeating the clear or keys. A stable scene SHALL remain eligible for immediate verification
+- **AND** Buddy SHALL retain strict pre-input checks and verify the current visit and exact expected saved text before continuing. A changed visit or incompatible text SHALL prevent progression.
+
 #### Scenario: Buddy cannot prepare a saved typed follow-up
 
 - **WHEN** the typed question is saved on a local or shared conversation page and its required context is unavailable or too large to send
