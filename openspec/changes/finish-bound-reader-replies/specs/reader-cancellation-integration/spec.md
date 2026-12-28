@@ -195,6 +195,12 @@ The installed shared notebook editor SHALL handle the released three-finger Blan
 - **THEN** Buddy retains the exact text once and answers it on that page without assuming the neighboring handwriting is the question.
 - **AND** a saved draft can be reopened without sending it. A changed heading, binding or conversation revision invalidates the original input boundary.
 
+#### Scenario: Shared typed Reader submits without a bound source
+
+- **WHEN** the user explicitly submits the first or a later typed question in a Shared Blank Start conversation without a verified bound source capture
+- **THEN** Buddy SHALL preserve exact eligible chat history and may use relevant enabled global memory. It SHALL neither query nor expose document-only memory from the notebook containing the conversation page.
+- **AND** a question with a verified bound source capture keeps its existing eligibility for memory scoped to that source document.
+
 ### Requirement: A bound Reader follow-up can use a generated answer before delivery is confirmed
 
 The ordinary Reader follow-up SHALL include a prior complete generated Reader answer for the same bound conversation in its bounded model history even when delivery is pending or unconfirmed. It SHALL include the exact text once in ledger order and identify its current delivery outcome. An explicit user correction SHALL take precedence over the earlier answer. Reading this context SHALL leave the delivery state, saved page, and any independently edited content untouched. A question without a complete generated answer SHALL NOT acquire an inferred assistant turn.
