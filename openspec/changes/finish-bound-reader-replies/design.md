@@ -28,6 +28,8 @@ If an attempt fails before writing, the next explicit hold can use the same boun
 
 Check whether the keyboard can write the complete generated answer before attempting output. If it cannot, keep the exact answer in history and use the existing saved-answer notice on the same verified foreground page owned by this tablet. Append the notice below an already staged question without retyping it, on either a new or reused page. If a fresh page has only the heading or no staged prefix, include the question with the notice when both fit and preserve any verified heading. The notice does not confirm delivery of the answer. If the page or ownership changed, or answer output may have started, keep the saved answer and leave the page alone.
 
+Verify the exact notice scene on disk before enabling Submit. On reopening, require that same scene revision, page binding and current conversation revision, and validate the current editor visit before accepting a fresh explicit Submit. Keep the original source and the exact generated answer in the follow-up context, with delivery still unconfirmed.
+
 ## Returning after a provider error
 
 For shared handwritten and typed questions, keep the original page and its verified question save together with the failed exchange in the existing return slot. Require the same shared document revision and enabled Reader settings when the user returns. Check the live page and text before insertion. Reuse the shared editor’s saved error handling to restore input after the message saves. The failure is already part of shared history, so displaying it adds no new answer or sync record.
