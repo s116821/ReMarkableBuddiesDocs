@@ -121,6 +121,12 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **AND** Buddy SHALL restore enabled Submit after verifying the saved message on the original page, including on return during the same run
 - **AND** a replacement submission, cancellation, changed page or lost ownership SHALL NOT grant a write to a different question or trigger a retry
 
+#### Scenario: A typed Reader question reaches the history selection limit
+
+- **WHEN** an installed Local or Shared typed Reader question is saved and preparation returns an explicit history selection refusal
+- **THEN** Buddy SHALL preserve the question and full existing history, make no model request, and show a fixed short reply on the verified conversation suggesting the user start a new conversation.
+- **AND** Buddy SHALL preserve the normal failure-reply guards and keep history and diagnostics out of the message. It SHALL NOT silently trim or summarize the history or start another conversation automatically. Other preparation failures SHALL keep the generic reply.
+
 #### Scenario: The installed Shared Reader cannot type the complete saved answer
 
 - **WHEN** the installed Shared Reader has generated a reply to a handwritten question and determines before output that the keyboard cannot reproduce the complete answer
