@@ -24,6 +24,10 @@ The typed composer makes one request for an ordinary answer. Previously it expec
 
 If an attempt fails before writing, the next explicit hold can use the same bound conversation. Only an unclaimed first display may resume on a verified empty page. A saved blank revision must still match. A previously absent scene may have materialized empty. Recheck the destination before writing and leave changed ink untouched.
 
+## Native edit after a saved Local handwritten question
+
+On the matching installed RM2 Qt preview, use one native SDK edit to append the answer after the verified saved Local handwritten question. Verify the current page, binding, editor visit and exact transcript before editing, including the heading, question and older history. Keep the existing display envelope and send the exact answer text, including supported Unicode math such as ÷. Do not transliterate. Verify the exact resulting transcript on the same page, then confirm delivery separately from the completed save. Rearm optional typed input only after that save matches. A rejected or uncertain edit supplies no delivery and authorizes no guessed placement, second edit or keyboard retry. Keep the generated answer in history. First-title and question rendering, other modes and stable packages keep their existing paths. This adds no timer or special registration.
+
 ## A saved Shared answer does not fit the page
 
 Check whether the keyboard can write the complete generated answer before attempting output. If it cannot, keep the exact answer in history and use the existing saved-answer notice on the same verified foreground page owned by this tablet. Append the notice below an already staged question without retyping it, on either a new or reused page. If a fresh page has only the heading or no staged prefix, include the question with the notice when both fit and preserve any verified heading. The notice does not confirm delivery of the answer. If the page or ownership changed, or answer output may have started, keep the saved answer and leave the page alone.
