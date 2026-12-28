@@ -8,7 +8,7 @@ A person submitting a handwritten question stays on the source page while Buddy 
 - Read the source identity and capture its pixels as one closed pair on the retained installed native connection.
 - Capture the submitted page and open its conversation immediately. Reopen the associated adjacent Buddy page, or insert one when the conversation has no page yet.
 - Use the captured source for routing, recognition and answering. A model reply, generated text size, optional indicator or fixed delay cannot be a prerequisite for opening the conversation.
-- Submit the permanent `ReMarkableBuddies` heading once as soon as the Local or Shared conversation opens on a verified writable blank page. Prepare and dispatch recognition without waiting for the heading to save. In the separate RM2 3.29 stock notebook package, attempt the heading on a fresh verified insertion before source image preparation, context capture or model submission.
+- Submit the permanent `ReMarkableBuddies` heading once as soon as the Local or Shared conversation opens on a verified writable blank page. Prepare and dispatch recognition without waiting for the heading to save. In the separate RM2 3.29 stock notebook package, attempt the heading on a verified fresh insertion or an eligible previously bound blank page before source image preparation, context capture or model submission.
 - Present an unsuccessful request as a short Buddy reply in the conversation the user opened. Preserve the source and keep diagnostic details in the log.
 
 - Show one existing request-failure notice when Shared Reader cannot use a recognition response on the writable conversation it opened.
