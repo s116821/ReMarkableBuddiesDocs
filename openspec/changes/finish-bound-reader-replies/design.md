@@ -24,6 +24,10 @@ The typed composer makes one request for an ordinary answer. Previously it expec
 
 If an attempt fails before writing, the next explicit hold can use the same bound conversation. Only an unclaimed first display may resume on a verified empty page. A saved blank revision must still match. A previously absent scene may have materialized empty. Recheck the destination before writing and leave changed ink untouched.
 
+## A saved Shared answer does not fit the page
+
+Check whether the keyboard can write the complete generated answer before attempting output. If it cannot, keep the exact answer in history and use the existing saved-answer notice on the same verified foreground page owned by this tablet. Append the notice below an already staged question without retyping it, on either a new or reused page. If a fresh page has only the heading or no staged prefix, include the question with the notice when both fit and preserve any verified heading. The notice does not confirm delivery of the answer. If the page or ownership changed, or answer output may have started, keep the saved answer and leave the page alone.
+
 ## Returning after a provider error
 
 For shared handwritten and typed questions, keep the original page and its verified question save together with the failed exchange in the existing return slot. Require the same shared document revision and enabled Reader settings when the user returns. Check the live page and text before insertion. Reuse the shared editor’s saved error handling to restore input after the message saves. The failure is already part of shared history, so displaying it adds no new answer or sync record.
