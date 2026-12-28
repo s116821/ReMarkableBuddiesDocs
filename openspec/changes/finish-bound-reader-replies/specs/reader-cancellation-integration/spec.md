@@ -37,6 +37,13 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **AND** Buddy SHALL format the exchange and keep the submitted text and answer on the original conversation
 - **AND** only a valid routing control may select a Writer operation. An invalid control SHALL NOT be displayed as an answer or initiate a draft, revision or export.
 
+#### Scenario: The installed RM2 cannot display the submitted typed question exactly
+
+- **WHEN** the Local or Shared editor offers a draft on Return whose exact `Q: {draft}\n` text exceeds 512 characters or uses a character unavailable to the installed stock keyboard
+- **THEN** Buddy SHALL refuse that submission before retaining the turn, clearing the draft, sending it to a model or interrupting a pending reply
+- **AND** Buddy SHALL keep the draft editable on the original page and the existing listener available for a fresh explicit Submit after an edit
+- **AND** Buddy SHALL NOT automatically truncate, rewrite, substitute characters or resubmit the draft.
+
 #### Scenario: Retry after a failed first display
 
 - **WHEN** a new hold reaches the same bound page after an earlier failure before the first write
