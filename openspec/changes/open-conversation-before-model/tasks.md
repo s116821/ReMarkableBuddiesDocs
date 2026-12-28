@@ -42,4 +42,6 @@
 - [ ] Measure the already-open Local answer path on RM2 and verify the reply remains on the original page.
 - [ ] Verify installed native Shared resume from the same source after an interrupted first opening. Check one reused page, one heading before recognition, same-page question and answer, and refusal of changed ownership, selection, session or scene and of claimed or uncertain input. Check that only the most recent unstarted opening for the owner qualifies in the same service run, including refusal after a service restart or failed first input. Preserve Blank Start and ordinary nonempty reuse.
 - [ ] On RM2, interrupt Shared after binding the blank page and before output. Hold again on the same source and confirm one heading and one completed exchange on the original adjacent page.
+- [ ] Verify the immediate Local reopen skips only the history read for an exact confirmed insertion match. Check operation records remain independent, binding revision and live page checks remain fresh, other and unresolved insertion attempts are still checked, and direct rendering and recovery are unchanged.
+- [ ] On RM2, measure a repeated Local hold reopening the original adjacent conversation and confirm the saved reply stays on that page.
 - [ ] Sync the verified requirements into the canonical specs and archive this change with its implementation delivery.
