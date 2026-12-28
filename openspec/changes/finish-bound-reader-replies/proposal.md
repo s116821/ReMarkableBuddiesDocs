@@ -40,6 +40,8 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 
 - If the installed Shared Reader has saved a handwritten answer it cannot display in full, show the existing saved-answer notice on the verified conversation page.
 
+- Confirm an already-submitted reply or failure notice on return even when the editor replaces its saved scene in two steps.
+
 ## Capabilities
 
 ### Modified Capabilities

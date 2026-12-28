@@ -78,6 +78,12 @@ For an installed shared typed Reader follow-up that finishes after losing its or
 
 Persist the pending answer claim before sending one native insertion below the saved question. Confirm completion only from exact saved readback and re-arm the optional explicit Submit from that verified boundary. Duplicate visits grant no second insertion. An uncertain write stays in reconciliation without retry. A page visit or stored answer alone grants no permission, and restart does not restore the return reference. Handwritten and standalone delivery use their existing paths.
 
+### Follow the save of a reply submitted on return
+
+The editor may move the old scene aside before saving its replacement. After submitting a stored reply or failure notice on a verified return visit, discard the old snapshot when that scene moves away. Use the existing bounded save watch for the original page and session. Confirm from a fresh read only after a completed save for the same scene, checking exact text, prior history and any unsent draft under the existing ownership rules.
+
+Use this readback for both Local and Shared returns. Keep pre-input checks strict. The watch adds no timer or wait before typing and grants no authority to replay input or broaden page ownership. If the replacement is absent, incomplete or unverifiable, keep delivery unconfirmed. The resident first-heading save already follows this pattern. [Buddy #739](https://github.com/s116821/ReMarkableBuddies/pull/739)
+
 ### Recovering a draft after a restart
 
 The installed Reader requires quiet input through the last answer key. After

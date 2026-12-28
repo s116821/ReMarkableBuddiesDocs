@@ -109,6 +109,9 @@
 
 ## 3. Verify delivery
 
+- [ ] Verify split scene replacement on a returned Local or Shared reply and failure notice. Reject the removed snapshot, a different page or session and changes to prior text or draft. Confirm only from the completed save, with no repeated input or extra wait before the write.
+- [ ] On an installed RM2, confirm returned Local and Shared output when the editor replaces the scene in two steps.
+
 - [ ] Verify that an unrenderable Shared handwritten answer stays exact in history and produces one saved-answer notice on the owned foreground page. Cover fresh and reused staged questions, a fresh heading or blank prefix, and refusal after a page change or potentially started answer write. Verify that the notice does not settle answer delivery.
 - [ ] Verify that the exact saved notice permits one new explicit typed follow-up, including after reopening with the same saved scene and current binding and conversation revision. Check the original source and unconfirmed generated answer in context. Refuse pre-save and stale submissions.
 - [ ] On the installed Shared Reader, confirm the saved-answer notice appears once on the same page when the full answer cannot be typed.

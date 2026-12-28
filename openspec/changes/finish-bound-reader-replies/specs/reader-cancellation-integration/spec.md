@@ -87,6 +87,12 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **WHEN** the user returns to A after Reader saved its reply while B was open, and the adapter verifies the current visit and unchanged destination
 - **THEN** Reader delivers the saved reply once to the original exchange using the current visit, without another model call or user action. A duplicate notification has no effect. An unverified destination, incompatible edit or uncertain prior write leaves the reply pending or in reconciliation.
 
+#### Scenario: The editor replaces the saved scene after a reply is written on return
+
+- **WHEN** the installed Local or Shared editor has received a stored reply or failure notice on its original conversation page on return and moves aside the old scene before writing the replacement
+- **THEN** Buddy SHALL discard the old snapshot and use its existing save watch until a completed same-page save can be checked against the original session, exact reply text, prior history and any unsent draft
+- **AND** Buddy SHALL keep pre-input checks strict. An absent, incomplete or unverifiable replacement SHALL leave delivery unconfirmed and authorize no replay, extra timer or write to another page.
+
 #### Scenario: Return to a handwritten or typed question after a local provider failure
 
 - **WHEN** the editor saved the handwritten question or typed follow-up on the local conversation page, the user left before the provider failed and returns during the same service run
