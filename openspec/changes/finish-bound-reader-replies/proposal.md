@@ -38,6 +38,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 - Retain the same distinction when a new handwritten question continues the conversation after a correction.
 - Let a shared notebook user open an empty conversation in the installed editor and explicitly submit its first typed question.
 
+- Let a new explicit typed Local Reader follow-up use the exact saved handwritten answer as context after a definitive keyboard refusal.
 - If the installed Shared Reader has saved an answer it cannot display in full, show the existing saved-answer notice on the verified conversation page. After a notice for a typed question is verified, allow another explicit typed submission on that page.
 
 - Confirm an already-submitted reply or failure notice on return even when the editor replaces its saved scene in two steps.
