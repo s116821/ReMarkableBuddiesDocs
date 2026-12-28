@@ -211,6 +211,12 @@ The installed shared notebook editor SHALL handle the released three-finger Blan
 
 The ordinary Reader follow-up SHALL include a prior complete generated Reader answer for the same bound conversation in its bounded model history even when delivery is pending or unconfirmed. It SHALL include the exact text once in ledger order and identify its current delivery outcome. An explicit user correction SHALL take precedence over the earlier answer. Reading this context SHALL leave the delivery state, saved page, and any independently edited content untouched. A question without a complete generated answer SHALL NOT acquire an inferred assistant turn.
 
+#### Scenario: Continue after a definitive keyboard refusal of a Local handwritten answer
+
+- **WHEN** the user explicitly submits a new reply in the same bound Local Reader conversation after a complete generated answer to a handwritten question was retained with a native output failure and its separate saved-answer notice identifies a definitive keyboard refusal
+- **THEN** Buddy SHALL use that exact answer once as context with delivery unconfirmed, within the existing history budget. The notice SHALL stay out of model history.
+- **AND** Buddy SHALL preserve stored history and the original outcome, with no replay or automatic retry. Provider failures and arbitrary failed text SHALL NOT qualify as generated answers.
+
 #### Scenario: The answer is generated and the tablet save is pending
 
 - **WHEN** Buddy generated 4 for a question and the user submits “double that” in the same conversation before the page save is confirmed
