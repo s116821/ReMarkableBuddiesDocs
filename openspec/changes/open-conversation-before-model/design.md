@@ -38,6 +38,10 @@ Single reads, including selection checks and output readback, use those independ
 
 Give each request its own operation ID. Build `CaptureSource` only from the successfully observed page and full order under the existing bounds and applicable page limit. Preserve each request's deadline and the input, ownership and health pulses. If observation, validation or the middle check fails, stop before capture. If capture or its final boundary fails, withhold the pair. Reconnect, development capture with its own time budget, insertion, recovery and final provider delivery keep their separate checks. The SDK timing includes transport progress and ownership polling. It excludes the surrounding service checks and cannot establish when the e-ink display changed.
 
+### Validating the live vendor service pair
+
+For a retained live session, keep the firmware, kernel, pinned artifact, ownership, cancellation and deadline checks before, between and after the service samples, and while waiting on a slow bus read. Validate the immutable captured pair using the existing policies for both vendor services in both samples and compare against the original stopped state. The comparisons consume the captured values and need no separate firmware, kernel or three-artifact pin reads at each of the four policy validations. Each live session check still takes a fresh pair. Startup without a live runtime identity, bootstrap and recovery retain their existing validation paths.
+
 ### Checking a page for a saved conversation
 
 The ordinary source, its neighbor and a newly inserted page can each have no saved conversation. Check the root and the exact page binding in the Store index under one lock. If either is absent, read only those keys and the unavailable commit count. Resolve root errors first. With both keys present, inspect the full conversation under that lock, including foreign claims, conflicts, tombstones and linked evidence. Keep live page identification and selection independent of this lookup.
