@@ -134,6 +134,12 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **THEN** Buddy SHALL allow a new explicit typed Submit on the verified editor visit and use the original source and exact generated answer with delivery unconfirmed
 - **AND** a pending save or stale scene, binding, conversation revision or visit SHALL NOT authorize Submit from that notice.
 
+#### Scenario: Continue after a saved-answer notice for a Shared typed question
+
+- **WHEN** the installed Shared native editor verifies the exact saved-answer notice under its typed question on the original page, or reopens that page with the same binding, current conversation revision and saved notice scene
+- **THEN** Buddy SHALL restore the boundary for a new explicit typed Submit and verify the current editor visit and draft. A changed scene or intervening edit SHALL NOT establish the original notice as an untouched baseline.
+- **AND** the next question SHALL use the same source scope and the exact full generated answer with delivery unconfirmed. Buddy SHALL NOT retarget the source or page, retry the previous answer or its output, or record full-answer delivery from the notice.
+
 #### Scenario: Return to a shared handwritten or typed question after a provider failure
 
 - **WHEN** this tablet confirmed the shared handwritten or typed question was saved, the user left before the provider failed and returns to that page in the same service run

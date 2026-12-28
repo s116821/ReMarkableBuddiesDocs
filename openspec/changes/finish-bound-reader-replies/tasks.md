@@ -118,6 +118,8 @@
 
 - [ ] Verify that an unrenderable Shared handwritten answer stays exact in history and produces one saved-answer notice on the owned foreground page. Cover fresh and reused staged questions, a fresh heading or blank prefix, and refusal after a page change or potentially started answer write. Verify that the notice does not settle answer delivery.
 - [ ] Verify that the exact saved notice permits one new explicit typed follow-up, including after reopening with the same saved scene and current binding and conversation revision. Check the original source and unconfirmed generated answer in context. Refuse pre-save and stale submissions.
+- [ ] Verify installed Shared typed continuation from a verified saved-answer notice on the same visit and after reopening. Cover edited or stale notice refusal, the original source scope and exact unconfirmed generated answer in follow-up context, and no retry or full-answer receipt.
+- [ ] On RM2, verify a Shared typed follow-up from the saved-answer notice on the original page, including reopening an unchanged notice.
 - [ ] On the installed Shared Reader, confirm the saved-answer notice appears once on the same page when the full answer cannot be typed.
 
 - [x] After reopening the store, check that A's next typed prompt includes its saved answer exactly once, B's prompt excludes it, and the original delivery state is preserved. [Application change](https://github.com/s116821/ReMarkableBuddies/pull/342) · [Combined application tests](https://github.com/s116821/ReMarkableBuddies/actions/runs/47632909924/job/146029360055)
