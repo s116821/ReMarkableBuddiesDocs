@@ -50,6 +50,10 @@ For a retained live session, keep the firmware, kernel, pinned artifact, ownersh
 
 The ordinary source, its neighbor and a newly inserted page can each have no saved conversation. Check the root and the exact page binding in the Store index under one lock. If either is absent, read only those keys and the unavailable commit count. Resolve root errors first. With both keys present, inspect the full conversation under that lock, including foreign claims, conflicts, tombstones and linked evidence. Keep live page identification and selection independent of this lookup.
 
+### Display format for an already-open Local page
+
+On the already-open Local answer path, select the display format from the binding verified at entry. Renderer setup can use that format without another full history inspection. Revalidate the binding after receipt and prefix handling as before. Preserve the live target and identity checks and keep the original binding creation path for other routes.
+
 ### Reopening an adjacent conversation
 
 On an RM2 with native insertion and stock notebook swipes, the captured page order can guide a return to an existing Buddy page immediately to the right. Use it only on the same editor connection. Check the saved binding, then check the live document, source and full order just before the swipe. A change stops the swipe. A repeat press still requires another live check after release. Wait for the expected adjacent page to be selected and confirm its binding before using it. Reconnecting still requires a fresh observation.
