@@ -213,7 +213,7 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 
 #### Scenario: Continue after a definitive keyboard refusal of a Local handwritten answer
 
-- **WHEN** the user explicitly submits a new reply in the same bound Local Reader conversation after a complete generated answer to a handwritten question was retained with a native output failure and its separate saved-answer notice identifies a definitive keyboard refusal
+- **WHEN** the user explicitly submits a new typed reply in the same bound Local Reader conversation after a complete generated answer to a handwritten question was retained with a native output failure and its separate saved-answer notice identifies a definitive keyboard refusal
 - **THEN** Buddy SHALL use that exact answer once as context with delivery unconfirmed, within the existing history budget. The notice SHALL stay out of model history.
 - **AND** Buddy SHALL preserve stored history and the original outcome, with no replay or automatic retry. Provider failures and arbitrary failed text SHALL NOT qualify as generated answers.
 
