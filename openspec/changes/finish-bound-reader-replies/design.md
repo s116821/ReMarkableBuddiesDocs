@@ -142,6 +142,12 @@ Once Buddy releases the last key for a new title or Writer result, use the same 
 
 For a terminal typed notice, compare the original target's saved content independently of keyboard activity. Keep foreground checks on the intermediate question because Buddy still has keys to send. In both paths, exclude only a separable top edit from the comparison and retain the real file digest.
 
+## Check that a typed draft fits before accepting Submit
+
+The installed RM2 editor can offer up to 4096 UTF-8 bytes on Return. This transport limit does not guarantee that the stock keyboard can write the question unchanged. Before retaining or clearing the draft or superseding an active reply, check the exact `Q: {draft}\n` text against the stock keyboard character map and its 512-character limit, including the prefix and newline. Apply the same check in Local and Shared, including when a Submit is already queued.
+
+If the question would not fit or contains an unsupported character, leave the draft editable in its original position. Keep the listener available for a new explicit Submit after an edit. Do not truncate, reword, substitute characters or send the draft automatically. The earlier reply keeps its existing authority and safeguards.
+
 ## Failure before sending a typed question
 
 On a shared page, retain the exact submission before clearing the input. Write the question at the top and verify its save before loading conversation history, images or provider settings. Read that context from the selection created by this question’s own page write. Check that the preceding selection is the accepted submission and that the same device still owns the page. A changed selection cannot authorize a reply. Save commands keep their own path.

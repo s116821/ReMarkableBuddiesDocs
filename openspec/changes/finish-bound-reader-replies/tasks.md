@@ -37,6 +37,9 @@
 
 ## 2. Continue a bound Reader conversation
 
+- [ ] Verify that Local and Shared reject a draft before retention, clear or interruption when the complete question exceeds the stock keyboard limit or uses unsupported characters. Check the prefix and newline boundary, preservation of the unsent draft, continued eligibility of any pending reply, and one fresh Submit after editing.
+- [ ] On the installed RM2, try an unsupported or overlong typed draft, edit it in place, and confirm that only the new explicit Submit sends a question.
+
 - [x] Request a temporary Return hint on an idle keyboard trial with [OpenSDK #104](https://github.com/s116821/ReMarkableOpenSDK/pull/104). Preserve progress during a reply and stock Return outside the trial.
 - [ ] Confirm the hint on the RM2 with the shortcut enabled, then submit from the top line with each keyboard and check that the instruction never appears in saved text.
 
