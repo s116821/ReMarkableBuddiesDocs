@@ -10,6 +10,13 @@ After a source submission opens a conversation, an unsuccessful request SHALL pr
 - **THEN** Buddy shows one brief explanation for that request on that page, alongside any wording it already recognized, without exposing technical details
 - **AND** the request finishes with that failure without creating a second page or leaving a pending indicator active.
 
+#### Scenario: Shared Reader receives an unusable recognition result
+
+- **WHEN** recognition transport succeeds after Shared Reader opens a verified writable fresh or reused conversation it owns, but the response is malformed or oversized, has no reading, leaves intent unresolved, or contains an invalid Reader interpretation
+- **THEN** Buddy SHALL keep the original source and one failed exchange, and show one existing sanitized request-failure notice on that same conversation without storing unverified text
+- **AND** Buddy SHALL stop before an answer call, Writer routing or retry. Existing page checks still apply, and context-only, superseded, unowned or stale requests SHALL NOT gain write authority
+- **AND** explicit `none` SHALL keep its existing no-selection outcome, and a valid marked-only reading SHALL keep its existing clarification behavior.
+
 #### Scenario: A failed result becomes presentable later
 
 - **WHEN** the destination is no longer current when the request fails
