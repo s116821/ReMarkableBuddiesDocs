@@ -42,6 +42,8 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 
 - Confirm an already-submitted reply or failure notice on return even when the editor replaces its saved scene in two steps.
 
+- Keep an accepted typed Submit through a split scene replacement during draft clearing or question display.
+
 ## Capabilities
 
 ### Modified Capabilities

@@ -37,6 +37,9 @@
 
 ## 2. Continue a bound Reader conversation
 
+- [ ] Verify Local and Shared typed Submit with a split scene replacement after the acknowledged clear and during question input. Check immediate stable readback, the original deadline, exact text and visit refusal, and no repeated clear or keys.
+- [ ] On an installed RM2, verify that typed Submit continues on the original page when the editor saves the clear or question through a split replacement. Confirm one retained user turn and one answer.
+
 - [ ] Verify that Local and Shared reject a draft before retention, clear or interruption when the complete question exceeds the stock keyboard limit or uses unsupported characters. Check the prefix and newline boundary, preservation of the unsent draft, continued eligibility of any pending reply, and one fresh Submit after editing.
 - [ ] On the installed RM2, try an unsupported or overlong typed draft, edit it in place, and confirm that only the new explicit Submit sends a question.
 

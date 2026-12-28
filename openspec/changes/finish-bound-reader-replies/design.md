@@ -160,6 +160,10 @@ The installed RM2 editor can offer up to 4096 UTF-8 bytes on Return. This transp
 
 If the question would not fit or contains an unsupported character, leave the draft editable in its original position. Keep the listener available for a new explicit Submit after an edit. Do not truncate, reword, substitute characters or send the draft automatically. The earlier reply keeps its existing authority and safeguards.
 
+## Save continuity before the typed answer request
+
+In Local and Shared, verify the draft clear and the submitted question under the existing deadline. Read a stable scene immediately. If the editor retires it during the acknowledged clear or question keyboard write, wait only for a completed replacement on the same page. Check the editor visit and exact expected text before continuing. Keep pre-input checks strict and use the existing clear and keyboard operations once.
+
 ## Failure before sending a typed question
 
 On a shared page, retain the exact submission before clearing the input. Write the question at the top and verify its save before loading conversation history, images or provider settings. Read that context from the selection created by this question’s own page write. Check that the preceding selection is the accepted submission and that the same device still owns the page. A changed selection cannot authorize a reply. Save commands keep their own path.
