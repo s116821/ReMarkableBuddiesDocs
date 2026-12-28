@@ -30,6 +30,8 @@ Check whether the keyboard can write the complete generated answer before attemp
 
 Verify the exact notice scene on disk before enabling Submit. On reopening, require that same scene revision, page binding and current conversation revision, and validate the current editor visit before accepting a fresh explicit Submit. Keep the original source and the exact generated answer in the follow-up context, with delivery still unconfirmed.
 
+For installed Shared native typed submissions, a verified saved-answer notice supplies the next typed input boundary on the same visit. On reopening, require the original binding, current conversation revision and exact saved notice scene before restoring input. Recheck the live visit and draft before accepting Submit. An intervening edit cannot establish an untouched notice baseline. Keep the exact generated answer in context with delivery unconfirmed and carry forward the same source scope, including absence of a source. The notice creates no full-answer delivery receipt and does not retry the prior answer or its output.
+
 ## Returning after a provider error
 
 For shared handwritten and typed questions, keep the original page and its verified question save together with the failed exchange in the existing return slot. Require the same shared document revision and enabled Reader settings when the user returns. Check the live page and text before insertion. Reuse the shared editor’s saved error handling to restore input after the message saves. The failure is already part of shared history, so displaying it adds no new answer or sync record.
