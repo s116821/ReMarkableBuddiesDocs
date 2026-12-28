@@ -109,6 +109,10 @@
 
 ## 3. Verify delivery
 
+- [ ] Verify that an unrenderable Shared handwritten answer stays exact in history and produces one saved-answer notice on the owned foreground page. Cover fresh and reused staged questions, a fresh heading or blank prefix, and refusal after a page change or potentially started answer write. Verify that the notice does not settle answer delivery.
+- [ ] Verify that the exact saved notice permits one new explicit typed follow-up, including after reopening with the same saved scene and current binding and conversation revision. Check the original source and unconfirmed generated answer in context. Refuse pre-save and stale submissions.
+- [ ] On the installed Shared Reader, confirm the saved-answer notice appears once on the same page when the full answer cannot be typed.
+
 - [x] After reopening the store, check that A's next typed prompt includes its saved answer exactly once, B's prompt excludes it, and the original delivery state is preserved. [Application change](https://github.com/s116821/ReMarkableBuddies/pull/342) · [Combined application tests](https://github.com/s116821/ReMarkableBuddies/actions/runs/47632909924/job/146029360055)
 - [x] Persist the verified question scene digest and original question and binding revisions with the deferred reply. Verify they survive a Store reopen and that stale evidence cannot block saving the reply. [Installed-service and Ledger results](https://github.com/s116821/ReMarkableBuddies/pull/380#issuecomment-7524911454)
 - [x] In the [installed Reader scenario](https://github.com/s116821/ReMarkableBuddies/actions/runs/50803398577/job/156783104174), leaving after the final key allowed the original answer and draft to save together. One exchange completed, the old listener and history actions cleared, and the draft survived reopening. [Late save behavior](https://github.com/s116821/ReMarkableBuddies/pull/677#issuecomment-7903042119)

@@ -109,6 +109,19 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **AND** Buddy SHALL restore enabled Submit after verifying the saved message on the original page, including on return during the same run
 - **AND** a replacement submission, cancellation, changed page or lost ownership SHALL NOT grant a write to a different question or trigger a retry
 
+#### Scenario: The installed Shared Reader cannot type the complete saved answer
+
+- **WHEN** the installed Shared Reader has generated a reply to a handwritten question and determines before output that the keyboard cannot reproduce the complete answer
+- **THEN** Buddy SHALL retain the exact generated reply and show the existing saved-answer notice only on the same verified foreground conversation page owned by this tablet
+- **AND** Buddy SHALL append the notice beneath an already staged question without retyping it on a new or reused page. On a fresh page without a staged question, it SHALL preserve any existing heading and include the question when it fits with the notice
+- **AND** the notice SHALL NOT confirm delivery of the generated reply or replace its text. A lost or changed page, lost ownership or potentially started answer write SHALL NOT authorize fallback or retry.
+
+#### Scenario: Submit a follow-up after the saved-answer notice
+
+- **WHEN** the exact notice has been verified on disk, including when the user reopens the same bound page with that saved scene and the same current conversation revision
+- **THEN** Buddy SHALL allow a new explicit typed Submit on the verified editor visit and use the original source and exact generated answer with delivery unconfirmed
+- **AND** a pending save or stale scene, binding, conversation revision or visit SHALL NOT authorize Submit from that notice.
+
 #### Scenario: Return to a shared handwritten or typed question after a provider failure
 
 - **WHEN** this tablet confirmed the shared handwritten or typed question was saved, the user left before the provider failed and returns to that page in the same service run

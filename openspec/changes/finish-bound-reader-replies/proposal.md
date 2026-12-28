@@ -38,6 +38,8 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 - Retain the same distinction when a new handwritten question continues the conversation after a correction.
 - Let a shared notebook user open an empty conversation in the installed editor and explicitly submit its first typed question.
 
+- If the installed Shared Reader has saved a handwritten answer it cannot display in full, show the existing saved-answer notice on the verified conversation page.
+
 ## Capabilities
 
 ### Modified Capabilities
