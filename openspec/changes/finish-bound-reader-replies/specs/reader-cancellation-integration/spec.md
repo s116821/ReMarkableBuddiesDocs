@@ -219,7 +219,7 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 
 #### Scenario: The matching RM2 Qt preview appends a Local answer after its saved handwritten question
 
-- **WHEN** the installed matching RM2 Qt preview has a generated Local Reader answer and verifies the saved handwritten question, exact transcript, current binding and editor visit on the original conversation page
+- **WHEN** the installed matching RM2 Qt preview has a generated Local Reader answer and verifies the saved handwritten question, exact transcript, current binding and editor visit on the original conversation page, and the resulting transcript fits the SDK edit span
 - **THEN** Buddy SHALL submit one native SDK edit within the existing display envelope, preserving exact answer text and all earlier transcript text, including the heading, question and older history.
 - **AND** Buddy SHALL verify the exact resulting transcript, then independently confirm the completed save on the same page before recording delivery or rearming optional typed input.
 - **AND** a rejection or uncertain edit SHALL leave the generated answer in history without guessing, transliterating, retrying with keyboard input or submitting a second edit. The first heading, question, and other modes retain their existing output paths.
