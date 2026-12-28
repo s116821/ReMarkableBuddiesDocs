@@ -58,6 +58,13 @@ The separately packaged RM2 3.29 `--stock-notebook-reader` path SHALL attempt th
 - **AND** the question and answer follow on that page without a second insertion or a second heading
 - **AND** if the editor moves the old page file aside while saving, only a completed replacement of that same page with the expected text can confirm the save.
 
+#### Scenario: A Shared handwritten hold resumes an interrupted first opening
+
+- **WHEN** ordinary installed native Shared Reader has created and bound an adjacent page but stopped before any output or turn, and the user submits another ordinary handwritten hold on the same source
+- **THEN** Buddy SHALL authorize the first write on that original page only after verifying its original binding, current ownership, selected page and session, and blank scene, with no prior turn, claim or uncertain write
+- **AND** Buddy SHALL submit one permanent heading before recognition and use the same page for the question and answer under the existing publication checks. It SHALL NOT insert another page or wait for heading save before dispatch.
+- **AND** recovery SHALL require the most recent unstarted opening for that owner in the same running service, at the exact binding revision remembered during publication. Buddy SHALL discard that permission before its first keyboard input, even if the input fails. Empty files or a service restart SHALL NOT establish permission. Explicit Blank Start and nonempty conversation reuse retain their existing behavior.
+
 #### Scenario: The conversation changes before publication
 
 - **WHEN** the user edits the heading or the conversation contents while the request is pending
