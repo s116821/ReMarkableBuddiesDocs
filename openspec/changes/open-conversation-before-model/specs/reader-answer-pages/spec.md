@@ -77,6 +77,12 @@ The separately packaged RM2 3.29 `--stock-notebook-reader` path SHALL attempt th
 - **THEN** the existing conversation opens before the first provider request, preserves its previous turns, and the notebook page count stays the same.
 - **AND** Buddy preserves its existing heading or user edits without inserting a duplicate heading.
 
+#### Scenario: An exact confirmed insertion already explains the Local adjacent binding
+
+- **WHEN** an immediate Local handwritten reopen already has an inspected insertion binding for the captured source and the confirmed journal entry matches the conversation, document, source, target and original before and after order
+- **THEN** Buddy MAY use that binding for the historical match without repeating full history inspection. Validate and retain each operation independently.
+- **AND** Buddy SHALL verify the exact binding revision immediately before navigation and after selection, and retain live target, order and binding checks at the existing effect boundaries. Foreign, non-inserted, missing, deleted, conflicted, unconfirmed or recovery cases gain no shortcut, and other or unresolved journal attempts keep their existing checks.
+
 #### Scenario: Saved history contains an older exchange
 
 - **WHEN** Buddy reads back the installed Reader page after a distinct new exchange
