@@ -11,6 +11,8 @@ A person submitting a handwritten question stays on the source page while Buddy 
 - Submit the permanent `ReMarkableBuddies` heading once as soon as the Local or Shared conversation opens on a verified writable blank page. Prepare and dispatch recognition without waiting for the heading to save.
 - Present an unsuccessful request as a short Buddy reply in the conversation the user opened. Preserve the source and keep diagnostic details in the log.
 
+- Show one existing request-failure notice when Shared Reader cannot use a recognition response on the writable conversation it opened.
+
 ## Capabilities
 
 ### Modified Capabilities

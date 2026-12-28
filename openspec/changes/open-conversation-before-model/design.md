@@ -65,6 +65,10 @@ The [old parser](https://github.com/s116821/ReMarkableBuddies/blob/38f91b011d2ce
 
 Compare the same events on the next build. Use `resident.editor_exchange` for the editor work and record the first visible change separately. A retry on an existing page measures reuse, so compare insertion only with another new page.
 
+### Unusable Shared Reader recognition
+
+A successful transport does not establish a valid reading. For a malformed or oversized reply, missing reading, unresolved intent or invalid Reader interpretation, keep the original source and failed exchange. Show the existing sanitized request-failure notice once on the verified fresh or reused conversation owned by this tablet. Keep unverified text out of the exchange. Stop before an answer call, Writer routing or retry. Context-only processing and superseded, unowned or stale requests gain no write authority. Treat explicit `none` as no selection and keep valid marked-only clarification on its existing path.
+
 ## Verification
 
 Observe the ordinary service at the point where it sends the first provider request. The intended conversation page must already be current. Exercise both a one-page notebook and an existing adjacent conversation. Refuse one opening and check that the provider receives zero requests. For a successful opening, delay the provider response and then release a success or a failure. Check the outcome in that same conversation. On the installed tablet, record gesture release, visible page opening, first provider dispatch and visible reply separately. A page saved on disk alone cannot establish when it became visible.
