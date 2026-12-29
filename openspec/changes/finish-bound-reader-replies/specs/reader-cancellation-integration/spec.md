@@ -222,7 +222,14 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 - **WHEN** the installed matching RM2 Qt preview has a generated Local Reader answer and verifies the saved handwritten question, exact transcript, current binding and editor visit on the original conversation page, and the resulting transcript fits the SDK edit span
 - **THEN** Buddy SHALL submit one native SDK edit within the existing display envelope, preserving exact answer text and all earlier transcript text, including the heading, question and older history.
 - **AND** Buddy SHALL verify the exact resulting transcript, then independently confirm the completed save on the same page before recording delivery or rearming optional typed input.
-- **AND** a rejection or uncertain edit SHALL leave the generated answer in history without guessing, transliterating, retrying with keyboard input or submitting a second edit. The first heading, question, and other modes retain their existing output paths.
+- **AND** a rejection or uncertain edit SHALL leave the generated answer in history without guessing, transliterating, retrying with keyboard input or submitting a second edit. The first heading, fresh-page question, and other modes retain their existing output paths.
+
+#### Scenario: A reused Local conversation receives a handwritten question in one native insertion
+
+- **WHEN** the matching installed RM2 Qt preview reopens the bound Local conversation with older history and verifies its current editor visit, valid saved revision and exact live transcript, including the heading and empty input boundary, and the resulting transcript fits the SDK span with room for the bounded reply of up to 512 characters at four UTF-8 bytes each
+- **THEN** Buddy SHALL insert the exact question and any About text with one native SDK operation below the unchanged heading and empty input and above the unchanged earlier history.
+- **AND** Buddy SHALL verify the exact resulting transcript and independently confirm its save on that page before appending the answer. Model dispatch may proceed while the question saves. Any answer or failure notice SHALL use the exact verified editor boundary without assuming the question insertion moved the caret. A rejected or uncertain edit SHALL NOT authorize a retry or keyboard fallback.
+- **AND** spans outside the SDK limit and other modes retain the existing keyboard path, selected before input. First headings, fresh pages and Writer retain their existing behavior.
 
 #### Scenario: Continue after a definitive keyboard refusal of a Local handwritten answer
 
