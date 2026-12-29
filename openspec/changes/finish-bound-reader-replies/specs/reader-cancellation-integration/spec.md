@@ -339,6 +339,13 @@ After restart, Buddy SHALL recognize the current unsent top edit on a locally bo
 - **THEN** Buddy SHALL recover the revision request separately from the displayed note only if the saved text, binding and Writer result revision still match
 - **AND** returning SHALL leave the original draft unchanged and make no new submission or export
 
+#### Scenario: Review and refine a Shared Writer note after Return
+
+- **WHEN** a typed request creates or revises a Shared note in the matching RM2 editor and the projected note with its question fits the 16,384-byte exchange and 60,000-byte transcript limits
+- **THEN** Buddy SHALL insert the complete formatted draft in one edit below the saved question and above unchanged history, even when the keyboard cannot type it. The original page, visit, saved question and exact Writer publication SHALL match at dispatch.
+- **AND** Buddy SHALL independently verify the saved text and the unchanged visit before offering a follow-up with that draft revision. A separate reviewed Save still requires the full draft.
+- **AND** other editors and larger spans retain the existing keyboard or notice path chosen before input. Neither a notice nor an uncertain edit SHALL authorize a reviewed Save or automatic retry.
+
 #### Scenario: Return to a shared Writer draft
 
 - **WHEN** the same tablet reopens a shared conversation after saving a full Writer draft with unsent typing above it

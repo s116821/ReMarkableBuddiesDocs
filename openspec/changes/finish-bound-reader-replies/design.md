@@ -24,6 +24,12 @@ The typed composer makes one request for an ordinary answer. Previously it expec
 
 If an attempt fails before writing, the next explicit hold can use the same bound conversation. Only an unclaimed first display may resume on a verified empty page. A saved blank revision must still match. A previously absent scene may have materialized empty. Recheck the destination before writing and leave changed ink untouched.
 
+## Shared Writer drafts after Return
+
+Use the same single editor insertion as a Shared Reader answer on the matching RM2. Insert the plain projection of the accepted note below the saved typed question and above older history. Count the complete exchange and transcript against the existing editor limits. Select keyboard output or a short saved-draft notice before dispatch if necessary.
+
+After journal reservation, confirm the original visit and saved question and pin the exact selected Writer publication. Keep the pin through the independent save check. Only a confirmed full draft can restore the next input with that draft revision and support a separate reviewed Save. A notice supplies no such proof. An uncertain insertion never authorizes another write.
+
 ## Reader answers with references
 
 Web citations can add long URLs after the answer has been generated. On a matching RM2 editor, measure the final formatted exchange in UTF-8 bytes, including any About line, question, answer, separators and source links. Allow up to 16,384 bytes for the exchange so Local Undo and Redo can move it as one SDK edit. Include the heading and earlier history in the separate 60,000-byte transcript limit. Apply the same bounds to Local and Shared answers on the original visit. Local delivery on return also checks the exchange before reserving the edit. If only a notice fits, use the existing saved-answer notice and keep the full answer unconfirmed. Preserve the exact links and text. Keep the short answer prompt, draft checks, keyboard limits and existing overflow handling. This requires no additional model request or edit.
