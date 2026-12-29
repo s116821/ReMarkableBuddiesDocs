@@ -13,7 +13,7 @@
 - [ ] Pass affected formatting/lint/tests and exact paired independent review/CI with original failures retained.
 - [ ] Complete representative live handwriting/highlight/circle and required supported-device About/gestures/Submit evidence before whole-feature acceptance.
 - [ ] Verify the selected stock current-page draft through the shared hold, exact retained source and adjacent conversation. Keep physical readback and the remaining selected Writer scopes open until exercised.
-- [ ] Verify the native Shared ordinary gesture drafts only the clear circled target in a target-enabled Store. Cover first and reopened conversations, the exact capture, one interpretation, masked normalization and draft, one About label, and refusal without page-wide fallback or export for a missing or ambiguous target.
+- [x] Verify the native Shared gesture with a scripted model on the [hosted preview](https://github.com/s116821/ReMarkableBuddies/actions/runs/52540577580/job/162557287671). On first use and return, check the original capture, one interpretation, masked normalization and draft, one About label, and both exchanges after reopening the Store. A missing or ambiguous circle produces no whole-page draft or export. Handwritten reuse works with the typing shortcut off.
 - [ ] Verify the native Shared circled draft on supported hardware, including visible scope and unchanged earlier history.
 - [ ] Finish remaining native and selected Writer routes without narrowing pre-1.0 obligations.
 - [ ] Sync actually completed canonical specs and archive only after all corresponding acceptance in the same paired delivery.
