@@ -228,7 +228,7 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 
 - **WHEN** a Local typed Reader answer is accepted on the matching installed RM2 Qt editor, the verified typed question is saved on the original page, and the formatted answer and full transcript fit the existing 512-character and 60,000-byte UTF-8 bounds respectively
 - **THEN** Buddy SHALL preserve the exact accepted generation and ledger heads and revalidate them after journal reservation and before sending one native `InsertText` below the saved question. The original visit, saved scene, draft boundary, heading and earlier history SHALL still match. The insertion SHALL preserve exact Unicode text.
-- **AND** Buddy SHALL independently verify the exact save on the original page before confirming delivery or rearming the next optional draft listener.
+- **AND** Buddy SHALL keep the existing optional provisional listener during the save. It MAY receive a queued Submit but SHALL NOT accept or clear it. Buddy SHALL independently verify the exact save on the original page before confirming delivery, and SHALL promote the listener only after the saved boundary matches.
 - **AND** other editors and over-span replies MAY use the existing keyboard path when representable, chosen before attempting input. A rejected or uncertain native edit SHALL NOT authorize retry or fallback. Question entry and validation, Writer and Shared retain their existing paths.
 
 #### Scenario: A reused Local conversation receives a handwritten question in one native insertion
