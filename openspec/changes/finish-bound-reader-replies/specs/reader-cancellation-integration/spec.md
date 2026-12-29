@@ -226,9 +226,9 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 
 #### Scenario: A reused Local conversation receives a handwritten question in one native insertion
 
-- **WHEN** the matching installed RM2 Qt preview reopens the bound Local conversation with older history and verifies its current editor visit, valid saved revision and exact live transcript, including the heading and empty input boundary, and the resulting transcript fits the SDK span
+- **WHEN** the matching installed RM2 Qt preview reopens the bound Local conversation with older history and verifies its current editor visit, valid saved revision and exact live transcript, including the heading and empty input boundary, and the resulting transcript fits the SDK span with room for the bounded reply of up to 512 characters at four UTF-8 bytes each
 - **THEN** Buddy SHALL insert the exact question and any About text with one native SDK operation below the unchanged heading and empty input and above the unchanged earlier history.
-- **AND** Buddy SHALL verify the exact resulting transcript and independently confirm its save on that page before answering. A rejected or uncertain edit SHALL NOT authorize a retry or keyboard fallback.
+- **AND** Buddy SHALL verify the exact resulting transcript and independently confirm its save on that page before appending the answer. Model dispatch may proceed while the question saves. Any answer or failure notice SHALL use the exact verified editor boundary without assuming the question insertion moved the caret. A rejected or uncertain edit SHALL NOT authorize a retry or keyboard fallback.
 - **AND** spans outside the SDK limit and other modes retain the existing keyboard path, selected before input. First headings, fresh pages and Writer retain their existing behavior.
 
 #### Scenario: Continue after a definitive keyboard refusal of a Local handwritten answer
