@@ -355,6 +355,12 @@ evidence; installed source authority and live model behavior remain separate.
 - [x] Verify selected stock notebook web research through the installed stock receiver fixture. After four completed exchanges, the fifth question researches with the three most recent exchanges, uses the exact saved source and selected binding, and saves the reply in the same exchange. Disabled and handwritten no-internet skip lookup. A policy change during lookup prevents publication of the stale answer. [Combined Checks at 4674fbd3](https://github.com/s116821/ReMarkableBuddies/actions/runs/48984016672/job/150663274227).
 - [ ] Verify selected stock notebook research with the approved live model and on the supported tablet.
 
+### Installed bound Shared handwritten Reader
+
+- [ ] Connect the ordinary installed bound Shared handwritten Reader to the existing research policy after it saves the interpreted question. Use its retained source capture, explicit per-question internet intent, selected binding, eligible history and web-budgeted memory. Guard lookup and answer with the existing selection and request checks, including superseding input. Disabled and explicit NoInternet skip lookup. Required lookup failure keeps the saved question and uses the existing failure path without answering.
+- [ ] Verify Required lookup precedes the guarded answer after question save, Disabled and NoInternet skip lookup, and Required failure or preemption prevents an answer. Keep typed Reader, Writer, Local, PDF and the separate stock notebook route unchanged.
+
+
 ## Ordinary Reader follow-up source inheritance
 
 - [x] Independently review the [ordinary follow-up contract](ordinary-reader-source-followups.md) and dispatch delta before implementation.
