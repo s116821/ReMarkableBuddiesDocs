@@ -256,7 +256,7 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 - **WHEN** a Local typed Reader answer is accepted on the matching installed RM2 Qt editor, the verified typed question is saved on the original page, and the formatted exchange and full transcript fit the 16,384-byte and 60,000-byte UTF-8 bounds respectively
 - **THEN** Buddy SHALL preserve the exact accepted generation and ledger heads and revalidate them after journal reservation and before sending one native `InsertText` below the saved question. The original visit, saved scene, draft boundary, heading and earlier history SHALL still match. The insertion SHALL preserve exact Unicode text.
 - **AND** Buddy SHALL keep the existing optional provisional listener during the save. It MAY receive a queued Submit but SHALL NOT accept or clear it. Buddy SHALL independently verify the exact save on the original page before confirming delivery, and SHALL promote the listener only after the saved boundary matches.
-- **AND** other editors and over-span replies MAY use the existing keyboard path when representable, chosen before attempting input. A rejected or uncertain native edit SHALL NOT authorize retry or fallback. Draft validation and Writer replies retain their existing paths.
+- **AND** other editors and over-span replies MAY use the existing keyboard path when representable, chosen before attempting input. A rejected or uncertain native edit SHALL NOT authorize retry or fallback. Draft input validation remains unchanged.
 
 #### Scenario: A first Local question follows the saved heading
 
@@ -339,10 +339,11 @@ After restart, Buddy SHALL recognize the current unsent top edit on a locally bo
 - **THEN** Buddy SHALL recover the revision request separately from the displayed note only if the saved text, binding and Writer result revision still match
 - **AND** returning SHALL leave the original draft unchanged and make no new submission or export
 
-#### Scenario: Review and refine a Shared Writer note after Return
+#### Scenario: Review and refine a Local or Shared Writer note after Return
 
-- **WHEN** a typed request creates or revises a Shared note in the matching RM2 editor and the projected note with its question fits the 16,384-byte exchange and 60,000-byte transcript limits
-- **THEN** Buddy SHALL insert the complete formatted draft in one edit below the saved question and above unchanged history, even when the keyboard cannot type it. The original page, visit, saved question and exact Writer publication SHALL match at dispatch.
+- **WHEN** a typed request creates or revises a Local or Shared note in the matching RM2 editor and the projected note with its question fits the 16,384-byte exchange and 60,000-byte transcript limits
+- **THEN** Buddy SHALL insert the complete formatted draft in one edit below the saved question and above unchanged history, even when the keyboard cannot type it. The original page, visit, saved question and exact Writer result SHALL match at dispatch.
+- **AND** a Local refinement SHALL use the retained Markdown draft. A successful display SHALL NOT turn it into a Reader answer or trigger export.
 - **AND** Buddy SHALL independently verify the saved text and the unchanged visit before offering a follow-up with that draft revision. A separate reviewed Save still requires the full draft.
 - **AND** other editors and larger spans retain the existing keyboard or notice path chosen before input. Neither a notice nor an uncertain edit SHALL authorize a reviewed Save or automatic retry.
 

@@ -24,11 +24,11 @@ The typed composer makes one request for an ordinary answer. Previously it expec
 
 If an attempt fails before writing, the next explicit hold can use the same bound conversation. Only an unclaimed first display may resume on a verified empty page. A saved blank revision must still match. A previously absent scene may have materialized empty. Recheck the destination before writing and leave changed ink untouched.
 
-## Shared Writer drafts after Return
+## Local and Shared Writer drafts after Return
 
-Use the same single editor insertion as a Shared Reader answer on the matching RM2. Insert the plain projection of the accepted note below the saved typed question and above older history. Count the complete exchange and transcript against the existing editor limits. Select keyboard output or a short saved-draft notice before dispatch if necessary.
+Use the same single editor insertion as a Reader answer on the matching RM2. Insert the plain projection of the accepted note below the saved typed question and above older history. Count the complete exchange and transcript against the existing editor limits. Select keyboard output or a short saved-draft notice before dispatch if necessary.
 
-After journal reservation, confirm the original visit and saved question and pin the exact selected Writer publication. Keep the pin through the independent save check. Only a confirmed full draft can restore the next input with that draft revision and support a separate reviewed Save. A notice supplies no such proof. An uncertain insertion never authorizes another write.
+After journal reservation, confirm the original visit and saved question. Local rechecks the generation, conversation, binding, submitted request and generated draft at dispatch. Shared pins its exact Writer publication through the independent save check. Confirm the full text before restoring input for the displayed note. Keep the original Markdown in history for refinement and a separate reviewed Save. A notice supplies no proof of review. An uncertain insertion never authorizes another write.
 
 ## Reader answers with references
 
@@ -48,7 +48,7 @@ Keep the existing keyboard admission rules. Choose keyboard output before input 
 
 ## Native answer insertion after a saved Local typed question
 
-Keep the exact generation and ledger heads at answer acceptance. After journal reservation and before sending `InsertText`, recheck both, together with the original editor visit, saved scene, draft boundary, heading and prior history. On the matching installed RM2 Qt editor, insert the exact formatted answer after the saved typed question in one operation. Measure the complete exchange and transcript as above. Preserve Unicode math. Choose the existing keyboard path before input for other editors or over-span replies the keyboard can represent. A rejected or uncertain native edit permits no retry or keyboard fallback. Keep the existing early provisional listener active during the native answer save. It can hear a queued Submit but cannot accept or clear it. Independently read the original saved page before confirming delivery, and promote the listener only when the exact saved result matches its boundary. Keep draft validation, Writer replies and Shared unchanged. No new wait or provider action is needed.
+Keep the exact generation and ledger heads at answer acceptance. After journal reservation and before sending `InsertText`, recheck both, together with the original editor visit, saved scene, draft boundary, heading and prior history. On the matching installed RM2 Qt editor, insert the exact formatted answer after the saved typed question in one operation. Measure the complete exchange and transcript as above. Preserve Unicode math. Choose the existing keyboard path before input for other editors or over-span replies the keyboard can represent. A rejected or uncertain native edit permits no retry or keyboard fallback. Keep the existing early provisional listener active during the native answer save. It can hear a queued Submit but cannot accept or clear it. Independently read the original saved page before confirming delivery, and promote the listener only when the exact saved result matches its boundary. Keep draft validation unchanged. Writer uses the same edit for successful drafts only. No new wait or provider action is needed.
 
 ## Native question insertion on a reused Local page
 
