@@ -38,6 +38,12 @@ Circled Writer input SHALL use the existing typed Writer dispatch, shared target
 - **AND** unexpired queued bytes remain intact for the selected receiver; an expired owned slot may be retired under its existing lock without authorizing Reader for that attempt
 - **AND** an absent slot and the existing matching/foreign/expired refinement behavior remain unchanged.
 
+#### Scenario: The installed Shared gesture requests a circled draft
+
+- **WHEN** ordinary native Shared handwriting in a target-enabled Store yields `writer-circled` with one clear target from the same interpretation of its retained source capture
+- **THEN** Writer SHALL use only the masked target for normalization and drafting. It SHALL keep the result in the same bound new or reopened conversation and show About once without exporting.
+- **AND** a missing or ambiguous target SHALL NOT authorize export or a fallback to a whole-page draft. The installed Writer queue and separate stock route remain independently admitted.
+
 ### Requirement: Selected stock current-page notes use the shared submission
 
 On the supported RM2 stock notebook path, Buddy SHALL route an ordinary “make a note from this page” request from an explicitly selected shared document through the same source hold and request interpretation used for Reader. A fresh Writer draft SHALL retain the original saved page image and the exact admitted source page and its captured order in the bound conversation. Selecting a shared document and creating a draft SHALL grant no export authority.

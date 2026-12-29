@@ -223,3 +223,7 @@ coordinator/interface review; the plan does not claim this route is implemented.
 The [fresh regional continuation](fresh-regional-continuation.md) fixes the concrete
 receiver/session input, combined first P receipt, identify/normalize/draft custody,
 one-user/About history and immutable released-at budgets for the next review.
+
+## Native Shared circled draft
+
+On an ordinary installed Shared gesture in a target-enabled Store, resolve `writer-circled` and one clear target in the same handwriting interpretation. Use the existing verified source capture and binding. Mask the captured pixels to the target before Writer normalization and drafting. Keep the draft and one About label on the same conversation whether it is newly opened or reopened. A missing or ambiguous target leaves the page-wide draft and export paths unused. The installed Writer queue and separate stock notebook route keep their existing admission.
