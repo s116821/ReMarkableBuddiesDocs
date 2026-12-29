@@ -217,6 +217,13 @@ The installed shared notebook editor SHALL handle the released three-finger Blan
 
 The ordinary Reader follow-up SHALL include a prior complete generated Reader answer for the same bound conversation in its bounded model history even when delivery is pending or unconfirmed. It SHALL include the exact text once in ledger order and identify its current delivery outcome. An explicit user correction SHALL take precedence over the earlier answer. Reading this context SHALL leave the delivery state, saved page, and any independently edited content untouched. A question without a complete generated answer SHALL NOT acquire an inferred assistant turn.
 
+#### Scenario: The matching RM2 Qt preview appends a Local answer after its saved handwritten question
+
+- **WHEN** the installed matching RM2 Qt preview has a generated Local Reader answer and verifies the saved handwritten question, exact transcript, current binding and editor visit on the original conversation page, and the resulting transcript fits the SDK edit span
+- **THEN** Buddy SHALL submit one native SDK edit within the existing display envelope, preserving exact answer text and all earlier transcript text, including the heading, question and older history.
+- **AND** Buddy SHALL verify the exact resulting transcript, then independently confirm the completed save on the same page before recording delivery or rearming optional typed input.
+- **AND** a rejection or uncertain edit SHALL leave the generated answer in history without guessing, transliterating, retrying with keyboard input or submitting a second edit. The first heading, question, and other modes retain their existing output paths.
+
 #### Scenario: Continue after a definitive keyboard refusal of a Local handwritten answer
 
 - **WHEN** the user explicitly submits a new typed reply in the same bound Local Reader conversation after a complete generated answer to a handwritten question was retained with a native output failure and its separate saved-answer notice identifies a definitive keyboard refusal
