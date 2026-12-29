@@ -40,6 +40,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 - Let a shared notebook user open an empty conversation in the installed editor and explicitly submit its first typed question.
 
 - Keep an eligible queued Shared typed Submit when its handwritten answer is stored but page output has not begun.
+- Show the first Local handwritten question in one native edit when its heading has already saved on the matching RM2 preview.
 - Insert the Local handwritten question in one native edit above existing history on a matching reused RM2 Qt preview page, with room for the bounded reply.
 - Show a submitted Local question in one editor operation above older messages on the matching RM2, before routing the reply.
 - Publish a Local typed Reader answer after its saved question with one verified native edit on the matching RM2 Qt preview.
