@@ -2,12 +2,18 @@
 
 ### Requirement: Automatic web search is available to supported ordinary Reader answers
 
-Installed ordinary Local and Shared Reader SHALL preserve the admitted source, conversation context and current question for handwritten and typed answers. With effective Automatic policy and a supported approved OpenAI model and endpoint, the final answer request SHALL offer hosted `web_search` with automatic tool choice. It SHALL make no separate prelookup or fabricate research evidence. The provider may answer without searching. Recognition and Writer SHALL remain tool-free.
+Installed ordinary Local and Shared Reader SHALL preserve the admitted source, conversation context and current question for handwritten and typed answers. With effective Automatic policy and a supported approved OpenAI model and endpoint, the final Reader-only answer request SHALL offer hosted `web_search` with automatic tool choice. It SHALL make no separate prelookup or fabricate research evidence. The provider may answer without searching. Recognition and Writer SHALL remain tool-free.
 
 #### Scenario: An ordinary Reader question may need research
 
-- **WHEN** an admitted ordinary handwritten or typed Reader question has Automatic policy and verified OpenAI tool support
+- **WHEN** an admitted ordinary handwritten or typed question takes a Reader-only answer path with Automatic policy and verified OpenAI tool support
 - **THEN** the final answer request offers web search and lets the model decide whether to use it, preserving the original model, guarded request and delivery checks.
+
+#### Scenario: A typed composer can route to Reader or Writer
+
+- **WHEN** a mixed typed Reader/Writer composer sends its existing model route call
+- **THEN** that call SHALL be tool-free. A direct answer completes without another request, and Writer routes remain tool-free.
+- **AND** only the strict `reader-web` routing control may authorize one guarded Reader-only answer call with `web_search` set to auto, subject to current-question opt-outs, policy and tool support. The guarded call SHALL use the unchanged request context and original deadline.
 
 #### Scenario: Search is off, unsupported or explicitly required
 

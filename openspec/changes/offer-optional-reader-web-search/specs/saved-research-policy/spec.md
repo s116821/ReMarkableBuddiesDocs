@@ -1,6 +1,11 @@
+## RENAMED Requirements
+
+- FROM: `### Requirement: Saved default-required research policy and immutable snapshot`
+- TO: `### Requirement: Saved research policy and immutable snapshot`
+
 ## MODIFIED Requirements
 
-### Requirement: Saved default-required research policy and immutable snapshot
+### Requirement: Saved research policy and immutable snapshot
 
 Configuration SHALL support only an optional required/disabled saved declaration. Absent or null SHALL resolve to Automatic for ordinary Reader and preserve the original declaration and serialization. A pure validated immutable typed snapshot SHALL supply the effective decision without altering prior request/history or explicit NoInternet priority. It SHALL NOT resolve environment or credentials, acquire research or imply runtime, source or native authority.
 
