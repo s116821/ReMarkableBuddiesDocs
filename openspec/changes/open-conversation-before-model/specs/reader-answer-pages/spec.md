@@ -81,7 +81,8 @@ The separately packaged RM2 3.29 `--stock-notebook-reader` path SHALL attempt th
 
 - **WHEN** an immediate Local handwritten reopen already has an inspected insertion binding for the captured source and the confirmed journal entry matches the conversation, document, source, target and original before and after order
 - **THEN** Buddy MAY use that binding for the historical match without repeating full history inspection. Validate and retain each operation independently.
-- **AND** Buddy SHALL verify the exact binding revision immediately before navigation and after selection, and retain live target, order and binding checks at the existing effect boundaries. Foreign, non-inserted, missing, deleted, conflicted, unconfirmed or recovery cases gain no shortcut, and other or unresolved journal attempts keep their existing checks.
+- **AND** at the existing pre-swipe binding check, Buddy MAY reuse the fully inspected association for that exact destination only if the entire in-process Store index stayed unchanged since before inspection. Any commit, import, availability loss, index reload or different destination SHALL require the prior full pre-swipe lookup.
+- **AND** Buddy SHALL perform the full selection and binding revision check after the swipe, and retain all operation, live source, order, target and binding checks at their existing effect boundaries. Foreign, non-inserted, missing, deleted, conflicted, unconfirmed or recovery cases gain no shortcut, and other or unresolved journal attempts keep their existing checks.
 
 #### Scenario: Saved history contains an older exchange
 
