@@ -6,6 +6,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 
 - Recognize the installed editor and reuse an unchanged, empty conversation page when a first attempt fails before writing.
 - Show temporary progress while Buddy reads another handwritten question on a local page or a shared page with an existing conversation owned by this device.
+- Show a complete Reader answer with its citations when the native editor can insert the exchange, even beyond the simulated keyboard limit.
 - Have Buddy format the question and answer. Keep handwriting data separate from ordinary conversational replies.
 - Accept a Reader transcription on an installed notebook even when the model leaves off the outer Reader label. If the marked question is legible but its selection is unclear, keep it for clarification. Keep Writer actions explicit.
 - Explain when a Local or Shared typed Reader question cannot use the full conversation history, and suggest starting a new conversation.
