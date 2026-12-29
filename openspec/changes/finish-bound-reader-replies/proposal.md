@@ -41,6 +41,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 
 - Keep an eligible queued Shared typed Submit when its handwritten answer is stored but page output has not begun.
 - Insert the Local handwritten question in one native edit above existing history on a matching reused RM2 Qt preview page, with room for the bounded reply.
+- Show a submitted Local question in one editor operation above older messages on the matching RM2, before routing the reply.
 - Publish a Local typed Reader answer after its saved question with one verified native edit on the matching RM2 Qt preview.
 - Publish a Local Reader answer after its saved handwritten question with one verified native edit on the matching RM2 Qt preview.
 - Let a new explicit typed Local Reader follow-up use the exact saved handwritten answer as context after a definitive keyboard refusal.
