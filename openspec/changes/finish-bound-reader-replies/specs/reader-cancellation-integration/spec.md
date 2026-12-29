@@ -224,6 +224,13 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 - **AND** Buddy SHALL verify the exact resulting transcript, then independently confirm the completed save on the same page before recording delivery or rearming optional typed input.
 - **AND** a rejection or uncertain edit SHALL leave the generated answer in history without guessing, transliterating, retrying with keyboard input or submitting a second edit. The first heading, fresh-page question, and other modes retain their existing output paths.
 
+#### Scenario: The matching RM2 Qt editor inserts a Local typed Reader answer
+
+- **WHEN** a Local typed Reader answer is accepted on the matching installed RM2 Qt editor, the verified typed question is saved on the original page, and the formatted answer and full transcript fit the existing 512-character and 60,000-byte UTF-8 bounds respectively
+- **THEN** Buddy SHALL preserve the exact accepted generation and ledger heads and revalidate them after journal reservation and before sending one native `InsertText` below the saved question. The original visit, saved scene, draft boundary, heading and earlier history SHALL still match. The insertion SHALL preserve exact Unicode text.
+- **AND** Buddy SHALL keep the existing optional provisional listener during the save. It MAY receive a queued Submit but SHALL NOT accept or clear it. Buddy SHALL independently verify the exact save on the original page before confirming delivery, and SHALL promote the listener only after the saved boundary matches.
+- **AND** other editors and over-span replies MAY use the existing keyboard path when representable, chosen before attempting input. A rejected or uncertain native edit SHALL NOT authorize retry or fallback. Question entry and validation, Writer and Shared retain their existing paths.
+
 #### Scenario: A reused Local conversation receives a handwritten question in one native insertion
 
 - **WHEN** the matching installed RM2 Qt preview reopens the bound Local conversation with older history and verifies its current editor visit, valid saved revision and exact live transcript, including the heading and empty input boundary, and the resulting transcript fits the SDK span with room for the bounded reply of up to 512 characters at four UTF-8 bytes each
