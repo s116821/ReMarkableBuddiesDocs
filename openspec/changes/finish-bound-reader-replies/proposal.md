@@ -45,6 +45,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 - Show a submitted Local question in one editor operation above older messages on the matching RM2, before routing the reply.
 - Publish a Local typed Reader answer after its saved question with one verified native edit on the matching RM2 Qt preview.
 - Publish a Local Reader answer after its saved handwritten question with one verified native edit on the matching RM2 Qt preview.
+- Show exact Shared Reader answers under saved handwritten and typed questions on that editor, including math symbols the keyboard cannot enter.
 - Let a new explicit typed Local Reader follow-up use the exact saved handwritten answer as context after a definitive keyboard refusal.
 - If the installed Shared Reader has saved an answer it cannot display in full, show the existing saved-answer notice on the verified conversation page. After a notice for a typed question is verified, allow another explicit typed submission on that page.
 

@@ -135,7 +135,8 @@
 - [ ] On RM2, submit a typed follow-up in the same Local conversation after a saved-answer notice and confirm the new reply uses the previous answer without replaying it.
 - [x] Verify installed Shared typed continuation from a verified saved-answer notice on the same visit and after reopening. Cover edited or stale notice refusal, the original source scope and exact unconfirmed generated answer in follow-up context, and no retry or full-answer receipt. [Buddy #784 evidence](https://github.com/s116821/ReMarkableBuddies/pull/784#issuecomment-8154778488).
 - [ ] On RM2, verify a Shared typed follow-up from the saved-answer notice on the original page, including reopening an unchanged notice.
-- [ ] On the installed Shared Reader, confirm the saved-answer notice appears once on the same page when the full answer cannot be typed.
+- [ ] Verify Shared Reader editor insertion beneath saved handwritten and typed questions, including math symbols, exact page boundaries, limits, refusal without retry and independent saved readback.
+- [ ] On the installed Shared Reader, check exact math on fresh and reused pages, then Return on the same conversation. Confirm the saved-answer notice appears once when neither method can display the full answer.
 
 - [x] After reopening the store, check that A's next typed prompt includes its saved answer exactly once, B's prompt excludes it, and the original delivery state is preserved. [Application change](https://github.com/s116821/ReMarkableBuddies/pull/342) · [Combined application tests](https://github.com/s116821/ReMarkableBuddies/actions/runs/47632909924/job/146029360055)
 - [x] Persist the verified question scene digest and original question and binding revisions with the deferred reply. Verify they survive a Store reopen and that stale evidence cannot block saving the reply. [Installed-service and Ledger results](https://github.com/s116821/ReMarkableBuddies/pull/380#issuecomment-7524911454)

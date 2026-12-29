@@ -44,9 +44,13 @@ On the matching installed RM2 Qt preview, use one native SDK insertion for a Loc
 
 On first use, the heading still appears before recognition. Check its save once when interpretation finishes. If saved, use the exact heading and empty input line as the prefix, with no history after it. Insert the formatted question even if the virtual keyboard lacks one of its characters. If the heading is still saving, start the answer request immediately. Keep the existing single combined write once that heading is verified. Keep the original page watch for both paths.
 
+## Shared Reader answers under a saved question
+
+On the matching RM2 Qt preview, use one editor insertion beneath the verified question and above older history. A newly inserted page supplies its exact heading and staged question. A reused page supplies both sides of the insertion from its live editor boundary. The typed path uses the cleared transcript and saved question. Hold the Shared output claim through the edit, then verify the saved page independently before confirming delivery. Keep the existing save listener and draft rules. No additional model request or delay is needed.
+
 ## A saved Shared answer does not fit the page
 
-Check whether the keyboard can write the complete generated answer before attempting output. If it cannot, keep the exact answer in history and use the existing saved-answer notice on the same verified foreground page owned by this tablet. Append the notice below an already staged question without retyping it, on either a new or reused page. If a fresh page has only the heading or no staged prefix, include the question with the notice when both fit and preserve any verified heading. The notice does not confirm delivery of the answer. If the page or ownership changed, or answer output may have started, keep the saved answer and leave the page alone.
+Choose the output method before writing. Check keyboard support only when the editor cannot insert the complete answer and the caret position is known. If neither method fits, keep the exact answer in history and use the existing saved-answer notice when it fits on the same verified foreground page owned by this tablet. Append the notice below an already staged question without retyping it, on either a new or reused page. If a fresh page has only the heading or no staged prefix, include the question with the notice when both fit and preserve any verified heading. The notice does not confirm delivery of the answer. If the page or ownership changed, or answer output may have started, keep the saved answer and leave the page alone.
 
 Verify the exact notice scene on disk before enabling Submit. On reopening, require that same scene revision, page binding and current conversation revision, and validate the current editor visit before accepting a fresh explicit Submit. Keep the original source and the exact generated answer in the follow-up context, with delivery still unconfirmed.
 

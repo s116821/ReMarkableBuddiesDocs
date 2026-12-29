@@ -127,9 +127,16 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **THEN** Buddy SHALL preserve the question and full existing history, make no model request, and show a fixed short reply on the verified conversation suggesting the user start a new conversation.
 - **AND** Buddy SHALL preserve the normal failure-reply guards and keep history and diagnostics out of the message. It SHALL NOT silently trim or summarize the history or start another conversation automatically. Other preparation failures SHALL keep the generic reply.
 
-#### Scenario: The installed Shared Reader cannot type the complete saved answer
+#### Scenario: The Shared Reader displays an exact answer under the saved question
 
-- **WHEN** the installed Shared Reader has generated a reply to a handwritten question and determines before output that the keyboard cannot reproduce the complete answer
+- **WHEN** the matching installed RM2 Qt editor has saved a handwritten or typed question on the bound Shared page and the formatted answer fits 512 characters and the complete transcript fits 60,000 UTF-8 bytes
+- **THEN** Buddy SHALL use one native insertion beneath the question, even for characters outside the keyboard map. It SHALL preserve the heading, empty input, ink and earlier history on new and reused pages.
+- **AND** the original visit, saved revision, live text on both sides and Shared ownership SHALL still match at dispatch. A rejected or uncertain insertion SHALL NOT cause a retry or keyboard fallback.
+- **AND** Buddy SHALL confirm delivery only from independent exact saved readback on the original page. A pending save SHALL NOT allow another Submit to clear a draft.
+
+#### Scenario: The installed Shared Reader cannot display the complete saved answer
+
+- **WHEN** the installed Shared Reader has generated a reply to a handwritten question and determines before output that neither the eligible editor nor the keyboard can reproduce the complete answer
 - **THEN** Buddy SHALL retain the exact generated reply and show the existing saved-answer notice only on the same verified foreground conversation page owned by this tablet
 - **AND** Buddy SHALL append the notice beneath an already staged question without retyping it on a new or reused page. On a fresh page without a staged question, it SHALL preserve any existing heading and include the question when it fits with the notice
 - **AND** the notice SHALL NOT confirm delivery of the generated reply or replace its text. A lost or changed page, lost ownership or potentially started answer write SHALL NOT authorize fallback or retry.
@@ -236,7 +243,7 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 - **WHEN** a Local typed Reader answer is accepted on the matching installed RM2 Qt editor, the verified typed question is saved on the original page, and the formatted answer and full transcript fit the existing 512-character and 60,000-byte UTF-8 bounds respectively
 - **THEN** Buddy SHALL preserve the exact accepted generation and ledger heads and revalidate them after journal reservation and before sending one native `InsertText` below the saved question. The original visit, saved scene, draft boundary, heading and earlier history SHALL still match. The insertion SHALL preserve exact Unicode text.
 - **AND** Buddy SHALL keep the existing optional provisional listener during the save. It MAY receive a queued Submit but SHALL NOT accept or clear it. Buddy SHALL independently verify the exact save on the original page before confirming delivery, and SHALL promote the listener only after the saved boundary matches.
-- **AND** other editors and over-span replies MAY use the existing keyboard path when representable, chosen before attempting input. A rejected or uncertain native edit SHALL NOT authorize retry or fallback. Draft validation, Writer replies and Shared retain their existing paths.
+- **AND** other editors and over-span replies MAY use the existing keyboard path when representable, chosen before attempting input. A rejected or uncertain native edit SHALL NOT authorize retry or fallback. Draft validation and Writer replies retain their existing paths.
 
 #### Scenario: A first Local question follows the saved heading
 
