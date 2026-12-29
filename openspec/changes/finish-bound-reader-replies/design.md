@@ -126,7 +126,7 @@ Only the first write to the newly inserted shared page can use this combined sav
 
 ### A typed follow-up while Reader answers handwriting
 
-Start the answer request without waiting for the tablet to save the question. When the existing save watcher sees the exact question, reuse its text and page identity for the optional Submit listener. The listener can show progress on the same connection. The original page can still receive its answer if the listener is unavailable.
+Start the answer request without waiting for the tablet to save the question. When the existing save watcher sees the exact question, reuse its text and page identity for the optional Submit listener. The listener can show progress on the same connection. The original page can still receive its answer if the listener is unavailable. After storing a generated Shared handwritten answer, check the existing saved-question listener once before claiming page output. Accept an eligible explicit Submit only for the same saved question, live visit, current binding and exact generated answer publication. Keep the answer as unconfirmed context without replaying it or writing over the new submission. Give explicit corrections precedence. Preserve the current deadline, progress, failure and cancellation handling. The listener after answer output remains a separate path.
 
 Before accepting a draft, check the current editor visit and conversation revision as for a typed follow-up. Commit the new question before interrupting the old request. Finish the provider worker and release the original input while retaining the editor connection that owns the draft. The ordinary typed path then confirms the clear and answers once. A page turn alone never submits a draft.
 
