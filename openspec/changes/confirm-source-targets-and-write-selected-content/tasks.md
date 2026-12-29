@@ -13,6 +13,8 @@
 - [ ] Pass affected formatting/lint/tests and exact paired independent review/CI with original failures retained.
 - [ ] Complete representative live handwriting/highlight/circle and required supported-device About/gestures/Submit evidence before whole-feature acceptance.
 - [ ] Verify the selected stock current-page draft through the shared hold, exact retained source and adjacent conversation. Keep physical readback and the remaining selected Writer scopes open until exercised.
+- [ ] Verify the native Shared ordinary gesture drafts only the clear circled target in a target-enabled Store. Cover first and reopened conversations, the exact capture, one interpretation, masked normalization and draft, one About label, and refusal without page-wide fallback or export for a missing or ambiguous target.
+- [ ] Verify the native Shared circled draft on supported hardware, including visible scope and unchanged earlier history.
 - [ ] Finish remaining native and selected Writer routes without narrowing pre-1.0 obligations.
 - [ ] Sync actually completed canonical specs and archive only after all corresponding acceptance in the same paired delivery.
 - [ ] Implement selected format6 ordinary target archives and generation-local plan-bound restore provenance while preserving format4 encoding/admission and exact global-receipt compatibility.

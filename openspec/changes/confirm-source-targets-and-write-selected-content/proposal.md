@@ -17,6 +17,8 @@ refine and export a target-scoped Writer note through the existing command/flow.
 Preserve selected closure, compatibility, original-only recovery and bounded
 request ownership. No second recognizer, export backend or runtime service.
 
+Connect the native Shared handwritten gesture to a circled draft from one clear target in a target-enabled Store.
+
 ## Impact
 
 Unified Rust application and central storage, Reader, conversation, layout,
