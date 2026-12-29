@@ -231,10 +231,11 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 - **AND** Buddy SHALL verify the exact resulting transcript, then independently confirm the completed save on the same page before recording delivery or rearming optional typed input.
 - **AND** a rejection or uncertain edit SHALL leave the generated answer in history without guessing, transliterating, retrying with keyboard input or submitting a second edit. The first heading and other modes retain their existing output paths.
 
-#### Scenario: Return adds a Local typed question above earlier messages
+#### Scenario: Return adds a Local or Shared typed question above earlier messages
 
-- **WHEN** the matching RM2 Qt editor has accepted an eligible Local draft and Buddy has retained the turn and verified its exact clear
+- **WHEN** the matching RM2 Qt editor has accepted an eligible Local or Shared draft and Buddy has retained the turn and verified its exact clear
 - **THEN** Buddy SHALL insert the formatted question once between the heading separator and older history if the resulting transcript fits the 60,000-byte SDK span. The original page, visit, live transcript, saved revision and accepted conversation heads SHALL match at send.
+- **AND** Shared SHALL claim the original submitted turn at dispatch and hold that claim through the editor reply. The next listener SHALL wait for the exact saved question.
 - **AND** Buddy SHALL verify the saved question and preservation of older text and ink before dispatch. A refusal or uncertain result SHALL NOT cause another insertion or a keyboard retry.
 - **AND** the existing draft admission limits remain in force. For other editors or longer transcripts Buddy SHALL choose the keyboard path before input. Any subsequent keyboard output after a native question SHALL position itself after the verified question independently of the editor caret.
 

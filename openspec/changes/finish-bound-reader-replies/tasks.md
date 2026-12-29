@@ -127,6 +127,7 @@
 - [ ] On RM2, verify the visible exact typed answer and another explicit Submit on the original page.
 - [ ] Verify the installed matching RM2 Qt preview appends a Local answer after the exact saved handwritten question in one native edit. Check exact text, including Unicode math, the original envelope, heading and older history, rejection and uncertain output without retry, independent save confirmation, and optional typed rearming only after the save.
 - [ ] Verify the Local typed question insertion above an earlier answer, exact span limits, preservation of history and ink, and keyboard positioning after the native question.
+- [ ] Verify one Shared question insertion on Return, including the cleared heading, prior exchanges, unchanged ownership and positioning of keyboard replies after the saved question. Check a blank start and a follow-up on the RM2.
 - [ ] On RM2, submit “double that” after a visible 4. Confirm a single question and 8 above the original exchange, then another submission. Check both keyboards and a later keyboard-rendered reply.
 - [ ] Verify that a saved first heading admits one native question even when the keyboard cannot enter it. Check the answer after the exact question save and the combined edit when the heading saves late.
 - [ ] On the RM2, compare time to the first heading, question and answer on a new conversation. Confirm one heading and the original handwriting intact.
