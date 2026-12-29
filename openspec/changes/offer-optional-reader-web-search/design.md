@@ -1,0 +1,7 @@
+## Decision
+
+Resolve the request policy from the saved declaration and the admitted current question. Missing and null mean Automatic. Explicit Disabled and current-question web-off or NoInternet omit the web tool. Explicit Required keeps the existing approved lookup, evidence and failure path. Preserve saved declaration bytes and existing request/version bounds.
+
+For ordinary Local and Shared Reader answers, including installed handwritten and typed RM2 submissions, Automatic sends the existing final answer request with the approved hosted OpenAI `web_search` tool and automatic tool choice when the admitted model and endpoint support it. Keep the selected model, verified endpoint, exact source/history and eligible memory. Unsupported configurations use the established direct answer without the tool. Do not substitute a provider or model, forward the tool to arbitrary endpoints, add a separate lookup or insert fabricated research evidence. Retain only research attribution actually returned by the provider under existing response validation. Recognition and Writer remain tool-free. Preserve request cancellation, supersession, verified page ownership and saved reply boundaries.
+
+Use the existing saved declaration and edit wire. Verify the effective-policy report and schema descriptions, and update Manager if either companion displays Required for an absent or null declaration. Keep saved-only status distinct from installed runtime support and activation.
