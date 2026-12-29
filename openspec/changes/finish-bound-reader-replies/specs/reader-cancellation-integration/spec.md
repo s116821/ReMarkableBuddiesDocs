@@ -127,9 +127,21 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **THEN** Buddy SHALL preserve the question and full existing history, make no model request, and show a fixed short reply on the verified conversation suggesting the user start a new conversation.
 - **AND** Buddy SHALL preserve the normal failure-reply guards and keep history and diagnostics out of the message. It SHALL NOT silently trim or summarize the history or start another conversation automatically. Other preparation failures SHALL keep the generic reply.
 
+#### Scenario: A complete Reader answer with sources exceeds the keyboard limit
+
+- **WHEN** the matching RM2 editor can insert a Local or Shared Reader answer during the original visit and the final text including references exceeds 512 characters
+- **THEN** Buddy SHALL admit the exact answer if the complete new exchange including any About line, question and separators fits 16,384 UTF-8 bytes and the full transcript fits 60,000 UTF-8 bytes. Local Undo and Redo SHALL retain the complete exchange as a single edit.
+- **AND** Buddy SHALL preserve its existing keyboard and draft limits. If the exchange cannot fit, Buddy SHALL preserve the generated answer and use existing overflow handling without cutting a reference or starting a second write.
+
+#### Scenario: A Local answer is ready when the user returns
+
+- **WHEN** the unchanged original Local page can receive the answer after a visit change
+- **THEN** Buddy SHALL apply the same exchange and transcript limits before claiming a write. If only the saved-answer notice fits, Buddy SHALL write that notice once, preserve the answer in history and leave answer delivery unconfirmed.
+- **AND** if neither fits, Buddy SHALL leave the page unchanged.
+
 #### Scenario: The Shared Reader displays an exact answer under the saved question
 
-- **WHEN** the matching installed RM2 Qt editor has saved a handwritten or typed question on the bound Shared page and the formatted answer fits 512 characters and the complete transcript fits 60,000 UTF-8 bytes
+- **WHEN** the matching installed RM2 Qt editor has saved a handwritten or typed question on the bound Shared page and the formatted exchange fits 16,384 UTF-8 bytes and the complete transcript fits 60,000 UTF-8 bytes
 - **THEN** Buddy SHALL use one native insertion beneath the question, even for characters outside the keyboard map. It SHALL preserve the heading, empty input, ink and earlier history on new and reused pages.
 - **AND** the original visit, saved revision, live text on both sides and Shared ownership SHALL still match at dispatch. A rejected or uncertain insertion SHALL NOT cause a retry or keyboard fallback.
 - **AND** Buddy SHALL confirm delivery only from independent exact saved readback on the original page. A pending save SHALL NOT allow another Submit to clear a draft.
@@ -227,7 +239,7 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 #### Scenario: The matching RM2 Qt preview appends a Local answer after its saved handwritten question
 
 - **WHEN** the installed matching RM2 Qt preview has a generated Local Reader answer and verifies the saved handwritten question, exact transcript, current binding and editor visit on the original conversation page, and the resulting transcript fits the SDK edit span
-- **THEN** Buddy SHALL submit one native SDK edit within the existing display envelope, preserving exact answer text and all earlier transcript text, including the heading, question and older history.
+- **THEN** Buddy SHALL submit one native SDK edit within the exchange and transcript bounds, preserving exact answer text and all earlier transcript text, including the heading, question and older history.
 - **AND** Buddy SHALL verify the exact resulting transcript, then independently confirm the completed save on the same page before recording delivery or rearming optional typed input.
 - **AND** a rejection or uncertain edit SHALL leave the generated answer in history without guessing, transliterating, retrying with keyboard input or submitting a second edit. The first heading and other modes retain their existing output paths.
 
@@ -241,7 +253,7 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 
 #### Scenario: The matching RM2 Qt editor inserts a Local typed Reader answer
 
-- **WHEN** a Local typed Reader answer is accepted on the matching installed RM2 Qt editor, the verified typed question is saved on the original page, and the formatted answer and full transcript fit the existing 512-character and 60,000-byte UTF-8 bounds respectively
+- **WHEN** a Local typed Reader answer is accepted on the matching installed RM2 Qt editor, the verified typed question is saved on the original page, and the formatted exchange and full transcript fit the 16,384-byte and 60,000-byte UTF-8 bounds respectively
 - **THEN** Buddy SHALL preserve the exact accepted generation and ledger heads and revalidate them after journal reservation and before sending one native `InsertText` below the saved question. The original visit, saved scene, draft boundary, heading and earlier history SHALL still match. The insertion SHALL preserve exact Unicode text.
 - **AND** Buddy SHALL keep the existing optional provisional listener during the save. It MAY receive a queued Submit but SHALL NOT accept or clear it. Buddy SHALL independently verify the exact save on the original page before confirming delivery, and SHALL promote the listener only after the saved boundary matches.
 - **AND** other editors and over-span replies MAY use the existing keyboard path when representable, chosen before attempting input. A rejected or uncertain native edit SHALL NOT authorize retry or fallback. Draft validation and Writer replies retain their existing paths.
@@ -255,7 +267,7 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 
 #### Scenario: A reused Local conversation receives a handwritten question in one native insertion
 
-- **WHEN** the matching installed RM2 Qt preview reopens the bound Local conversation with older history and verifies its current editor visit, valid saved revision and exact live transcript, including the heading and empty input boundary, and the resulting transcript fits the SDK span with room for the bounded reply of up to 512 characters at four UTF-8 bytes each
+- **WHEN** the matching installed RM2 Qt preview reopens the bound Local conversation with older history and verifies its current editor visit, valid saved revision and exact live transcript, including the heading and empty input boundary, and the resulting transcript fits the SDK span with the original 2,048-byte reserve for a short reply
 - **THEN** Buddy SHALL insert the exact question and any About text with one native SDK operation below the unchanged heading and empty input and above the unchanged earlier history.
 - **AND** Buddy SHALL verify the exact resulting transcript and independently confirm its save on that page before appending the answer. Model dispatch may proceed while the question saves. Any answer or failure notice SHALL use the exact verified editor boundary without assuming the question insertion moved the caret. A rejected or uncertain edit SHALL NOT authorize a retry or keyboard fallback.
 - **AND** spans outside the SDK limit and other modes retain the existing keyboard path, selected before input. First headings and Writer retain their existing behavior.
