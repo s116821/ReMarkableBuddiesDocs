@@ -28,11 +28,13 @@ If an attempt fails before writing, the next explicit hold can use the same boun
 
 On the matching installed RM2 Qt preview, use one native SDK edit to append the answer after the verified saved Local handwritten question. Verify the current page, binding, editor visit and exact transcript before editing, including the heading, question and older history. If the resulting transcript exceeds the SDK edit span, select the existing typing path before claiming input or attempting an edit. Keep the existing display envelope and send the exact answer text, including supported Unicode math such as ÷. Do not transliterate. Verify the exact resulting transcript on the same page, then confirm delivery separately from the completed save. Rearm optional typed input only after that save matches. A rejected or uncertain edit supplies no delivery and authorizes no guessed placement, second edit or keyboard retry. Keep the generated answer in history. First-title rendering, other modes and stable packages keep their existing paths. This adds no timer or special registration.
 
-## Show a Local question on Return
+## Show a Local or Shared question on Return
 
 After retaining the submitted turn and verifying that just its draft cleared, use the same guarded editor insert as the answer. Insert the formatted question between the heading separator and unchanged history. Revalidate the accepted conversation and saved scene before sending. Require the editor to match the entire live text and independently confirm the saved question before dispatch. A failed or uncertain insert ends the attempt. It never triggers a second write.
 
-Keep the existing keyboard admission rules. Choose keyboard output before input if the editor or text span cannot use this operation. The editor can leave the caret anywhere after insertion. Position any later keyboard output explicitly after the verified question. Keep the shared composer, routing and reply formats unchanged.
+For Shared, claim the submitted turn and original page in the editor’s pre-send callback. Hold that claim through the edit and use the resulting selection for the context read. Enable the next Submit listener only after the exact question save.
+
+Keep the existing keyboard admission rules. Choose keyboard output before input if the editor or text span cannot use this operation. The editor can leave the caret anywhere after insertion. Position later keyboard output, including Writer drafts and failure messages, explicitly after the verified question. Keep routing and reply formats unchanged.
 
 ## Native answer insertion after a saved Local typed question
 
