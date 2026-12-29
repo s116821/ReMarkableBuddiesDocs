@@ -222,7 +222,7 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 - **WHEN** the installed matching RM2 Qt preview has a generated Local Reader answer and verifies the saved handwritten question, exact transcript, current binding and editor visit on the original conversation page, and the resulting transcript fits the SDK edit span
 - **THEN** Buddy SHALL submit one native SDK edit within the existing display envelope, preserving exact answer text and all earlier transcript text, including the heading, question and older history.
 - **AND** Buddy SHALL verify the exact resulting transcript, then independently confirm the completed save on the same page before recording delivery or rearming optional typed input.
-- **AND** a rejection or uncertain edit SHALL leave the generated answer in history without guessing, transliterating, retrying with keyboard input or submitting a second edit. The first heading, fresh-page question, and other modes retain their existing output paths.
+- **AND** a rejection or uncertain edit SHALL leave the generated answer in history without guessing, transliterating, retrying with keyboard input or submitting a second edit. The first heading and other modes retain their existing output paths.
 
 #### Scenario: Return adds a Local typed question above earlier messages
 
@@ -238,12 +238,19 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 - **AND** Buddy SHALL keep the existing optional provisional listener during the save. It MAY receive a queued Submit but SHALL NOT accept or clear it. Buddy SHALL independently verify the exact save on the original page before confirming delivery, and SHALL promote the listener only after the saved boundary matches.
 - **AND** other editors and over-span replies MAY use the existing keyboard path when representable, chosen before attempting input. A rejected or uncertain native edit SHALL NOT authorize retry or fallback. Draft validation, Writer replies and Shared retain their existing paths.
 
+#### Scenario: A first Local question follows the saved heading
+
+- **WHEN** the matching installed RM2 Qt preview finishes interpreting handwriting after the exact first heading and empty input line have saved on the original Local page
+- **THEN** Buddy SHALL use one native insertion for the bounded question and optional About line below the heading, even for characters unavailable to the keyboard. The original page, visit and exact live transcript with no earlier history SHALL still match.
+- **AND** Buddy SHALL keep the original save watch and verify the question before appending the answer or failure message. An uncertain or rejected edit SHALL NOT trigger retyping.
+- **AND** if the heading is still saving at interpretation, Buddy SHALL start the answer request without waiting and may insert the combined exchange once the exact heading is confirmed.
+
 #### Scenario: A reused Local conversation receives a handwritten question in one native insertion
 
 - **WHEN** the matching installed RM2 Qt preview reopens the bound Local conversation with older history and verifies its current editor visit, valid saved revision and exact live transcript, including the heading and empty input boundary, and the resulting transcript fits the SDK span with room for the bounded reply of up to 512 characters at four UTF-8 bytes each
 - **THEN** Buddy SHALL insert the exact question and any About text with one native SDK operation below the unchanged heading and empty input and above the unchanged earlier history.
 - **AND** Buddy SHALL verify the exact resulting transcript and independently confirm its save on that page before appending the answer. Model dispatch may proceed while the question saves. Any answer or failure notice SHALL use the exact verified editor boundary without assuming the question insertion moved the caret. A rejected or uncertain edit SHALL NOT authorize a retry or keyboard fallback.
-- **AND** spans outside the SDK limit and other modes retain the existing keyboard path, selected before input. First headings, fresh pages and Writer retain their existing behavior.
+- **AND** spans outside the SDK limit and other modes retain the existing keyboard path, selected before input. First headings and Writer retain their existing behavior.
 
 #### Scenario: Continue after a definitive keyboard refusal of a Local handwritten answer
 
