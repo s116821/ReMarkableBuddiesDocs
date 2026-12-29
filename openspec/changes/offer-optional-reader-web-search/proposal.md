@@ -11,6 +11,7 @@ Let Reader look up current information when it helps answer the question, withou
 
 ### Modified Capabilities
 
+- `declared-research-context`: represent Automatic availability without claiming any lookup or evidence.
 - `reader-analysis`: optional web search for installed ordinary Local and Shared Reader answers.
 - `saved-research-policy`: effective Automatic default with the same saved declaration values.
 - `saved-research-policy-companion`: describe Automatic accurately wherever Manager presents that default.
