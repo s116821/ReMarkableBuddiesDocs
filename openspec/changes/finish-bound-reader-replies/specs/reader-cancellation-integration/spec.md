@@ -145,6 +145,13 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **THEN** Buddy SHALL apply the same exchange and transcript limits before claiming a write. If only the saved-answer notice fits, Buddy SHALL write that notice once, preserve the answer in history and leave answer delivery unconfirmed.
 - **AND** if neither fits, Buddy SHALL leave the page unchanged.
 
+#### Scenario: The Shared Reader inserts the first question below the heading
+
+- **WHEN** the installed RM2 editor can insert the recognized question on the original Shared page with a confirmed heading and empty input line
+- **THEN** Buddy SHALL insert the formatted question and any fitting About line once, preserving symbols outside the keyboard map. It SHALL confirm the question save before inserting an answer or failure notice at that same boundary.
+- **AND** if the heading is still saving when recognition finishes, Buddy SHALL let the model answer without waiting and use one edit for the fitting exchange once the heading is confirmed.
+- **AND** the original page, visit, Shared claim and full live text SHALL match at dispatch. A rejected or uncertain edit SHALL NOT trigger a second write or keyboard retry.
+
 #### Scenario: The Shared Reader displays an exact answer under the saved question
 
 - **WHEN** the matching installed RM2 Qt editor has saved a handwritten or typed question on the bound Shared page and the formatted exchange fits 16,384 UTF-8 bytes and the complete transcript fits 60,000 UTF-8 bytes
