@@ -6,6 +6,7 @@ A person submitting a handwritten question stays on the source page while Buddy 
 
 - Accept handwritten questions on registered portrait notebook paper in the installed native editor. Retain that paper when the editor copies it onto the new conversation page.
 - Read the source identity and capture its pixels as one closed pair on the retained installed native connection.
+- Use the final check of a successful native insertion to start the immediate selection read on that same connection. Still verify the selected page before writing.
 - Check installed files together during each live progress check so files in the same directory share the walk from the root.
 - Remove duplicate input polls during live page reads when no work occurs between them.
 - Check the session before reconnecting the conversation editor only when a reconnect is needed. Keep the checks around broker access, edits and reply delivery.

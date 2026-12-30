@@ -11,6 +11,12 @@ At each full session check in the conversation editor, Buddy SHALL read the serv
 
 Within a single live progress check, installed files SHALL share trusted parent directories. Buddy SHALL verify each file by retained descriptor and current name, recheck the directory chain and discard the handles before the next check.
 
+#### Scenario: The installed editor checks selection immediately after inserting a page
+- **WHEN** the editor confirms the exact allocated page and order and all insertion checks succeed
+- **THEN** the final fresh broker and service check for insertion SHALL also admit the immediate `Observe` on the same connection, without a callback to the caller or any other work between requests
+- **AND** the read SHALL use a distinct operation ID, the original overall deadline, its own read limit, fresh input and ownership checks and a complete closing check before returning the selected page
+- **AND** a failed read SHALL preserve the insertion receipt and SHALL NOT trigger another insertion or authorize a page write
+
 #### Scenario: The conversation editor already has a connection
 - **WHEN** the editor uses its existing connection to display text or receive a draft
 - **THEN** Buddy SHALL skip the reconnect preflight and retain the fresh checks around broker access and the editor action, including the edit's progress checks and final delivery check
