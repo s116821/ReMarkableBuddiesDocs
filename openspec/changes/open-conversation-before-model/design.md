@@ -74,6 +74,8 @@ For the immediate Local handwritten reopen, compare the existing inspected inser
 
 The editor checks the session before and after talking to the broker and the tablet. Previously each full check read the services one at a time, including repeated queries for the same service. Use the page reader’s grouped service lookup at each of those same points. Read Buddy, its recovery helper, the stock editor and the optional companion together on both sides of the process group check. Verify the selected installation throughout. Keep the existing broker, draft and edit checks, operation deadlines and recovery logic. A failed check cannot authorize a retry.
 
+An edit on the existing connection goes directly to the runtime's broker and action checks. The first broker check, or the action check when there is no companion, verifies the session before any exchange. A separate preflight protects the operation that closes and replaces a connection. Running that preflight on an already connected edit used two extra service batches without an intervening operation. Keep full checks during edits, including after journal reservation, and before accepting the result.
+
 ### RM2 3.29.2.1 baseline
 
 After a physical lower-right hold, the service on the [December 21 build](https://github.com/s116821/ReMarkableBuddies/actions/runs/50740084464) opened a new conversation before the first model request. The times below come from the service journal for [`38f91b01`](https://github.com/s116821/ReMarkableBuddies/blob/38f91b011d2ce652596e7b1bbe6cb5a289a411a5/src/workflow/mod.rs#L387), measured from release. Durations overlap where one operation includes another.
