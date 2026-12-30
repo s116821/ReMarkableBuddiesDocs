@@ -254,6 +254,12 @@ The page binding records the editor that created the conversation. A later typed
 
 Keep the original binding unchanged. Use the fresh editor session for the new question, its answer and exact save confirmation. A deferred reply can follow a later visit within that session only. A new session cannot inherit an earlier Submit, a deferred write, a handwriting request or permission to export a note.
 
+## Reopening a full Shared Writer note
+
+Use the saved page boundary to distinguish a complete note from a short receipt or a Reader answer. Check the same tablet actor, profile, conversation, adjacent page, latest draft revision and original transcript. Allow only the text in the input line to differ. This check can also recover the note below the feedback from a previous Save. Keep an unsent edit separate from the note.
+
+Only a fresh Submit in the current editor can request a revision. For Save, match the cleared page to that same submission before preparing the export from the retained Markdown. Opening a page grants no permission to retry an earlier export. Preserve the existing destination, correlation and duplicate-operation checks.
+
 ## Verification
 
 Start a question in A and open B while the model is working. Verify B stays visible and unchanged, then return to A and read the answer once in the original exchange. Check that reopening A used the saved reply. A writer that supports updates by page ID can also demonstrate delivery while B is still open.
