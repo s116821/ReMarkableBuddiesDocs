@@ -6,6 +6,7 @@ Let Reader look up current information when it helps answer the question, withou
 
 - Make omitted or null Reader research policy effective Automatic on supported OpenAI configurations. Preserve explicit Required and Disabled and current per-question opt-outs.
 - Offer hosted web search with automatic tool choice on the final ordinary Reader answer request. Keep recognition and Writer tool-free.
+- Keep a complete handwritten question answerable without a lookup when only permission to search is unclear and research is optional.
 
 ## Capabilities
 

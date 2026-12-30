@@ -2,12 +2,18 @@
 
 ### Requirement: Automatic web search is available to supported ordinary Reader answers
 
-Installed ordinary Local and Shared Reader SHALL preserve the admitted source, conversation context and current question for handwritten and typed answers. With effective Automatic policy and a supported approved OpenAI model and endpoint, the final Reader-only answer request SHALL offer hosted `web_search` with automatic tool choice. It SHALL make no separate prelookup or fabricate research evidence. The provider may answer without searching. Recognition and Writer SHALL remain tool-free.
+Installed ordinary Local and Shared Reader SHALL preserve the admitted source, conversation context and current question for handwritten and typed answers. With effective Automatic policy, no restriction on search for this question and a supported approved OpenAI model and endpoint, the final Reader-only answer request SHALL offer hosted `web_search` with automatic tool choice. It SHALL make no separate prelookup or fabricate research evidence. The provider may answer without searching. Recognition and Writer SHALL remain tool-free.
 
 #### Scenario: An ordinary Reader question may need research
 
-- **WHEN** an admitted ordinary handwritten or typed question takes a Reader-only answer path with Automatic policy and verified OpenAI tool support
+- **WHEN** an admitted ordinary handwritten or typed question takes a Reader-only answer path with Automatic policy, no restriction on search and verified OpenAI tool support
 - **THEN** the final answer request offers web search and lets the model decide whether to use it, preserving the original model, guarded request and delivery checks.
+
+#### Scenario: The handwritten question is clear but permission to search is uncertain
+
+- **WHEN** ordinary installed notebook recognition produces a complete, valid Reader question and selection with `request_web.intent` set to `unclear`
+- **THEN** Automatic and Disabled SHALL answer the original question without an external lookup or an offered web tool, leaving the saved policy unchanged.
+- **AND** Required SHALL refuse the uncertain instruction without sending a lookup or answer request. Invalid readings SHALL NOT become complete questions.
 
 #### Scenario: A typed composer can route to Reader or Writer
 
