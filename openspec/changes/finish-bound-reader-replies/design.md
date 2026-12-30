@@ -42,6 +42,12 @@ Use the same single editor insertion as a Reader answer on the matching RM2. Ins
 
 After journal reservation, confirm the original visit and saved question. Local rechecks the generation, conversation, binding, submitted request and generated draft at dispatch. Shared pins its exact Writer publication through the independent save check. Confirm the full text before restoring input for the displayed note. Keep the original Markdown in history for refinement and a separate reviewed Save. A notice supplies no proof of review. An uncertain insertion never authorizes another write.
 
+## First handwritten question on a Shared page
+
+Use the same editor and save watch as the first Shared reply. Once the heading and empty input line are saved, insert the recognized question and optional About line in one edit. Retain the resulting text boundary for the answer or failure notice. The keyboard cursor may still be at the heading.
+
+If recognition wins the race with the heading save, let the model answer immediately. Check the complete exchange against the editor limits before selecting a saved-answer notice. After confirming the heading, insert the exchange once. Match the full live prefix and empty suffix, keep the original Shared claim at dispatch and confirm the save independently. A refused edit leaves the user's draft alone. Do not retype or retry an uncertain edit.
+
 ## Reader answers with references
 
 Web citations can add long URLs after the answer has been generated. On a matching RM2 editor, measure the final formatted exchange in UTF-8 bytes, including any About line, question, answer, separators and source links. Allow up to 16,384 bytes for the exchange so Local Undo and Redo can move it as one SDK edit. Include the heading and earlier history in the separate 60,000-byte transcript limit. Apply the same bounds to Local and Shared answers on the original visit. Local delivery on return also checks the exchange before reserving the edit. If only a notice fits, use the existing saved-answer notice and keep the full answer unconfirmed. Preserve the exact links and text. Keep the short answer prompt, draft checks, keyboard limits and existing overflow handling. This requires no additional model request or edit.
