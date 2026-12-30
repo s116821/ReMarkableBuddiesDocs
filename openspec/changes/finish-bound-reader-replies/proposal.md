@@ -4,6 +4,8 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 
 ## What Changes
 
+- Keep the input usable if the reader starts a new draft while Buddy is answering a typed question. Preserve the draft and the generated answer separately.
+
 - Let enabled memory use the entire typed question or note instruction, up to the same byte limit as the reply field.
 
 - Restore the input above a full Shared Writer draft after an editor restart. Require a new request to revise the note or an explicit Save to export it.

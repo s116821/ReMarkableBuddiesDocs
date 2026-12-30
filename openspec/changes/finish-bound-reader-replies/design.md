@@ -2,6 +2,10 @@
 
 Buddy captures a marked source page and opens or reuses an adjacent conversation page before asking the model. Its foreground writer sends input to the page on screen, which can change while the model is answering.
 
+## Typing during an answer
+
+A saved typed question already establishes the exact heading, exchange and earlier history. When generation finishes, consume a queued Submit first. If a new edit prevents the answer from being written, reuse that question as the input boundary only for the same conversation and verified page. The binding must match the generated turn, and a saved change must be confined to the input. Keep the model reply as unconfirmed history. Do not claim a successful display, issue another write, or give the draft permission to export anything. An uncertain write stays in reconciliation. Normal reply delivery keeps its existing save confirmation.
+
 ## Reading another question
 
 On a return visit, page selection alone can leave the previous answer on screen throughout handwriting recognition. Keep the verified editor connection from opening the conversation just long enough to offer the existing Working… label when recognition starts. Dispatch the provider first. Skip the label if the editor cannot show it. Close the connection when recognition finishes, including on failure, before checking the destination for any new text. The editor also hides the label when the user leaves or edits the page.

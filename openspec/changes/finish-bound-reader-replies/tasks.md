@@ -1,5 +1,8 @@
 ## 1. Bind generation and delivery to the original page
 
+- [x] Keep Return available in Local and Shared when a draft prevents display of a generated typed Reader reply. Check a new explicit Submit with the exact draft and prior answer, and refuse changed history. [Buddy change](https://github.com/s116821/ReMarkableBuddies/commit/f1905439585f160e296600f05d8758fe8b500392)
+- [ ] On the tablet in Local and Shared, begin typing a second question while the first typed answer is pending. Check that the draft survives, Return submits once, and the next reply uses the previous answer even if it could not appear on the page.
+
 - [x] Implement one-time error delivery on return to an unchanged local page. Extend the installed Reader scenario to save the question, leave, receive a provider refusal and reopen twice. Check the input boundary and the original failed exchange.
 - [x] Extend local delivery to a typed follow-up. Cover the departure in the existing notebook-switch scenario. Verify the saved error, original question, earlier history and destination revisions before handing off to the existing return path.
 - [x] Connect a failed shared typed follow-up to the existing return path. Extend the refusal scenario to authorize only the initial handoff and prepare the returned message under the saved typed question.
