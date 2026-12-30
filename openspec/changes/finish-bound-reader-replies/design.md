@@ -248,6 +248,12 @@ Open the bound neighbor before recognition. For a new Reader question, use the v
 
 A return to uncertain prior output remains context only. Reuse neither a fresh-page claim nor the first heading. Blank Start and Writer keep their separate behavior.
 
+## Returning after the tablet editor restarts
+
+The page binding records the editor that created the conversation. A later typed question belongs to the editor in which the user pressed Return. Recheck the device's local record of the saved heading, last completed Reader exchange or Reader error message against the selected history, page placement and current transcript. Exclude only the unsent input line. Without this record a different editor cannot pick up the conversation from history alone.
+
+Keep the original binding unchanged. Use the fresh editor session for the new question, its answer and exact save confirmation. A deferred reply can follow a later visit within that session only. A new session cannot inherit an earlier Submit, a deferred write, a handwriting request or permission to export a note.
+
 ## Verification
 
 Start a question in A and open B while the model is working. Verify B stays visible and unchanged, then return to A and read the answer once in the original exchange. Check that reopening A used the saved reply. A writer that supports updates by page ID can also demonstrate delivery while B is still open.

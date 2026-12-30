@@ -372,6 +372,12 @@ After restart, Buddy SHALL recognize the current unsent top edit on a locally bo
 - **WHEN** Buddy restarts after committing a submitted question and the same text remains visible
 - **THEN** the prior draft boundary cannot authorize a second submission, clear or model request.
 
+#### Scenario: Continue a locally verified Shared Reader page after the tablet editor restarts
+
+- **WHEN** the current editor shows the same locally bound Blank Start heading, completed Reader transcript or Reader error message, the device's saved boundary matches the selected conversation and placement, and the user submits a new question
+- **THEN** Buddy SHALL accept it once and verify the new question and answer against the current editor session without changing which page owns the conversation
+- **AND** a missing or mismatched boundary, imported history alone or a previous editor's Submit SHALL NOT grant a write or start a model request.
+
 #### Scenario: A new question follows an interrupted clear
 
 - **WHEN** Buddy verifies the same bound transcript in a fresh editor session after restart and the user explicitly submits different text there
