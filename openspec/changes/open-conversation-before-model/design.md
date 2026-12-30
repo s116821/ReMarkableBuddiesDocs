@@ -46,6 +46,12 @@ Single reads, including selection checks and output readback, use those independ
 
 Give each request its own operation ID. Build `CaptureSource` only from the successfully observed page and full order under the existing bounds and applicable page limit. Preserve each request's deadline and the input, ownership and health pulses. If observation, validation or the middle check fails, stop before capture. If capture or its final boundary fails, withhold the pair. Reconnect, development capture with its own time budget, insertion, recovery and final provider delivery keep their separate checks. The SDK timing includes transport progress and ownership polling. It excludes the surrounding service checks and cannot establish when the e-ink display changed.
 
+### Checking selection after inserting a page
+
+The editor can create a page without selecting it. Keep the separate selection read and compare the document, page and complete order. The last check of the journaled insertion already verifies the broker and reads the services on both sides of the process group check. Let it also admit the immediate selection read on the same installed editor connection. This removes one broker lookup and two service reads without changing any check on the insertion itself.
+
+Only an exact insertion receipt can lead to the read. Use distinct operation IDs and keep the original overall deadline, the 30-second insertion limit and the separate 10-second read limit. Keep the read's input and runtime checks and full closing check. A failure during selection leaves the insertion receipt intact and follows the read failure path. If the source is still selected with the new page immediately after it, the existing single forward navigation remains available.
+
 ### Installed files during a live progress check
 
 During a page read or insertion, each progress check walks the same directories for several installed files. Open each distinct directory once from its verified parent, without following links. Compare each file's retained descriptor and freshly opened name against the original metadata. Then reopen the directories from their retained parents, from children back to the root, and confirm identity, ownership and permissions. Discard the handles before returning. Startup before the editor has an identity and recovery keep their independent walks. Measure the effect on the tablet separately from the directory count.

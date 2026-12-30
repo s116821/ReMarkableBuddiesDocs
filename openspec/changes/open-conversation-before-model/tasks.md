@@ -1,5 +1,9 @@
 ## Implementation and acceptance
 
+- [x] Pair installed native insertion with its immediate selection read. [Buddy #835](https://github.com/s116821/ReMarkableBuddies/pull/835) keeps the separate journaled effect and checks the live page before any write.
+- [ ] Verify the number of full checks, independent input cancellation, a failed final check and the unchanged insertion receipt in the hosted runtime checks.
+- [ ] On RM2, measure insertion and selection separately from one physical hold. Verify the heading and answer on the inserted page and unchanged neighboring ink.
+
 - [x] Admit registered portrait paper for captured questions and verify inherited paper separately from the absence of writing. Extend the existing notebook scenarios for ruling across handwriting, unknown paper and an occupied destination.
 - [ ] On RM2, submit from a lined page, check the insertion and reply on matching paper, then submit again and confirm reuse. Verify unchanged original ink and any adjacent notes.
 
