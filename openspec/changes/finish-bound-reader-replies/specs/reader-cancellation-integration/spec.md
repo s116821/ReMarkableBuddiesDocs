@@ -327,8 +327,9 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 
 #### Scenario: A draft prevents the previous answer from being written
 
-- **WHEN** the user starts the next draft on a verified Local or Shared question while a typed Reader answer is being generated, and the edit prevents delivery before the write starts
+- **WHEN** the user starts the next draft on a verified Local or Shared question while Reader is answering a typed or handwritten question, and the edit prevents delivery before the write starts
 - **THEN** Buddy SHALL preserve the draft, keep the generated answer as unconfirmed context and accept a fresh explicit Submit from that question
+- **AND** when the handwritten question and the new draft are saved together, only the input line may differ from the expected page and the follow-up SHALL retain the original source
 - **AND** the draft SHALL NOT itself submit, trigger another model call or authorize changing the previous exchange
 - **AND** a different page, changed transcript, superseded conversation or uncertain write SHALL NOT qualify as this input boundary
 
