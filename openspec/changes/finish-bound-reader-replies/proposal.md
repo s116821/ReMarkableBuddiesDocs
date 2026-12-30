@@ -7,6 +7,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 - Recognize the installed editor and reuse an unchanged, empty conversation page when a first attempt fails before writing.
 - Show temporary progress while Buddy reads another handwritten question on a local page or a shared page with an existing conversation owned by this device.
 - Show a complete Reader answer with its citations when the native editor can insert the exchange, even beyond the simulated keyboard limit.
+- Let people submit typed math, punctuation and longer questions that the installed RM2 editor can display exactly, including on a reused conversation page.
 - Show the full note after a typed Local or Shared Writer request or revision when it fits the RM2 editor. Keep the saved note available for the next explicit instruction.
 - Show the full request and note together when Writer starts from a handwritten page. Preserve existing conversation history and any separate export result.
 - Have Buddy format the question and answer. Keep handwriting data separate from ordinary conversational replies.

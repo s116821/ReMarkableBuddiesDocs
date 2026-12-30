@@ -37,9 +37,15 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **AND** Buddy SHALL format the exchange and keep the submitted text and answer on the original conversation
 - **AND** only a valid routing control may select a Writer operation. An invalid control SHALL NOT be displayed as an answer or initiate a draft, revision or export.
 
+#### Scenario: The editor can insert a question the keyboard cannot type
+
+- **WHEN** the matching RM2 editor offers a valid Local or Shared draft of at most 4,096 UTF-8 bytes and the formatted question fits the 16,384-byte edit and 60,000-byte transcript limits
+- **THEN** Buddy SHALL accept the exact draft even if it contains `÷`, curly punctuation or more than 512 characters. It SHALL verify the saved question before appending a reply or notice below it.
+- **AND** Buddy SHALL NOT navigate by guessing the number of keystrokes across that text or retry an uncertain edit.
+
 #### Scenario: The installed RM2 cannot display the submitted typed question exactly
 
-- **WHEN** the Local or Shared editor offers a draft on Return whose exact `Q: {draft}\n` text exceeds 512 characters or uses a character unavailable to the installed stock keyboard
+- **WHEN** a Local or Shared draft exceeds the Submit limit, contains an unsafe control key, or neither the matching editor nor the stock keyboard can write the exact formatted question
 - **THEN** Buddy SHALL refuse that submission before retaining the turn, clearing the draft, sending it to a model or interrupting a pending reply
 - **AND** Buddy SHALL keep the draft editable on the original page and the existing listener available for a fresh explicit Submit after an edit
 - **AND** Buddy SHALL NOT automatically truncate, rewrite, substitute characters or resubmit the draft.
@@ -249,14 +255,14 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 - **THEN** Buddy SHALL insert the formatted question once between the heading separator and older history if the resulting transcript fits the 60,000-byte SDK span. The original page, visit, live transcript, saved revision and accepted conversation heads SHALL match at send.
 - **AND** Shared SHALL claim the original submitted turn at dispatch and hold that claim through the editor reply. The next listener SHALL wait for the exact saved question.
 - **AND** Buddy SHALL verify the saved question and preservation of older text and ink before dispatch. A refusal or uncertain result SHALL NOT cause another insertion or a keyboard retry.
-- **AND** the existing draft admission limits remain in force. For other editors or longer transcripts Buddy SHALL choose the keyboard path before input. Any subsequent keyboard output after a native question SHALL position itself after the verified question independently of the editor caret.
+- **AND** for other editors or longer transcripts Buddy MAY choose the keyboard path before input only when the exact question fits its keyboard map and 512-character limit. Any subsequent keyboard output after a native question SHALL position itself after the verified question independently of the editor caret.
 
 #### Scenario: The matching RM2 Qt editor inserts a Local typed Reader answer
 
 - **WHEN** a Local typed Reader answer is accepted on the matching installed RM2 Qt editor, the verified typed question is saved on the original page, and the formatted exchange and full transcript fit the 16,384-byte and 60,000-byte UTF-8 bounds respectively
 - **THEN** Buddy SHALL preserve the exact accepted generation and ledger heads and revalidate them after journal reservation and before sending one native `InsertText` below the saved question. The original visit, saved scene, draft boundary, heading and earlier history SHALL still match. The insertion SHALL preserve exact Unicode text.
 - **AND** Buddy SHALL keep the existing optional provisional listener during the save. It MAY receive a queued Submit but SHALL NOT accept or clear it. Buddy SHALL independently verify the exact save on the original page before confirming delivery, and SHALL promote the listener only after the saved boundary matches.
-- **AND** other editors and over-span replies MAY use the existing keyboard path when representable, chosen before attempting input. A rejected or uncertain native edit SHALL NOT authorize retry or fallback. Draft input validation remains unchanged.
+- **AND** other editors and over-span replies MAY use the existing keyboard path when representable, chosen before attempting input. A rejected or uncertain native edit SHALL NOT authorize retry or fallback.
 
 #### Scenario: A first Local question follows the saved heading
 
