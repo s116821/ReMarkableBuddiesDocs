@@ -8,6 +8,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 - Show temporary progress while Buddy reads another handwritten question on a local page or a shared page with an existing conversation owned by this device.
 - Show a complete Reader answer with its citations when the native editor can insert the exchange, even beyond the simulated keyboard limit.
 - Show the full note after a typed Local or Shared Writer request or revision when it fits the RM2 editor. Keep the saved note available for the next explicit instruction.
+- Show the full request and note together when Writer starts from a handwritten page. Preserve existing conversation history and any separate export result.
 - Have Buddy format the question and answer. Keep handwriting data separate from ordinary conversational replies.
 - Accept a Reader transcription on an installed notebook even when the model leaves off the outer Reader label. If the marked question is legible but its selection is unclear, keep it for clarification. Keep Writer actions explicit.
 - Explain when a Local or Shared typed Reader question cannot use the full conversation history, and suggest starting a new conversation.
