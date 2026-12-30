@@ -7,7 +7,7 @@ A person submitting a handwritten question stays on the source page while Buddy 
 - Accept handwritten questions on registered portrait notebook paper in the installed native editor. Retain that paper when the editor copies it onto the new conversation page.
 - Read the source identity and capture its pixels as one closed pair on the retained installed native connection.
 - Check installed files together during each live progress check so files in the same directory share the walk from the root.
-- Remove consecutive scans of input devices when no work occurs between them during live page reads.
+- Remove duplicate input polls during live page reads when no work occurs between them.
 - Capture the submitted page and open its conversation immediately. Reopen the associated adjacent Buddy page, or insert one when the conversation has no page yet.
 - Use the captured source for routing, recognition and answering. A model reply, generated text size, optional indicator or fixed delay cannot be a prerequisite for opening the conversation.
 - Avoid repeating a full history inspection for an already bound Local conversation when matching a confirmed insertion or when a pre-swipe check confirms the entire Store index is unchanged.

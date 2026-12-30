@@ -13,7 +13,7 @@ Within a single live progress check, installed files SHALL share trusted parent 
 
 #### Scenario: A live page read checks input during service queries
 - **WHEN** Buddy checks input at a service sampling point or while waiting for the service reply
-- **THEN** it SHALL scan the input devices once at that point under the original deadline, honor cancellation and report an input failure as an integrity error
+- **THEN** it SHALL poll the input observer once at that point under the original deadline, honor cancellation and report an input failure as an integrity error
 - **AND** it SHALL continue checking input before and after actual ownership work
 
 #### Scenario: Files share a directory during a page read

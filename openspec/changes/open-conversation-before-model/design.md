@@ -50,7 +50,7 @@ Give each request its own operation ID. Build `CaptureSource` only from the succ
 
 During a page read or insertion, each progress check walks the same directories for several installed files. Open each distinct directory once from its verified parent, without following links. Compare each file's retained descriptor and freshly opened name against the original metadata. Then reopen the directories from their retained parents, from children back to the root, and confirm identity, ownership and permissions. Discard the handles before returning. Startup before the editor has an identity and recovery keep their independent walks. Measure the effect on the tablet separately from the directory count.
 
-A live page read checks input before and after the service queries, between samples and while waiting for a reply. Each check scans the input devices. Perform one scan at each of these points. Keep both scans when a separate ownership check runs between them. Check the original deadline before and after each input-only scan and preserve the distinction between cancellation and a failed input device.
+A live page read checks input before and after the service queries, between samples and while waiting for a reply. Poll once at each of these points. If the input stream splits a possible repeat gesture across two reads, the observer can still finish that frame within the poll. Keep both polls when a separate ownership check runs between them. Check the original deadline before and after each input-only poll and preserve the distinction between cancellation and a failed input device.
 
 ### Validating the live vendor service pair
 
