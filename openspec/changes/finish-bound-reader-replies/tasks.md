@@ -1,5 +1,8 @@
 ## 1. Bind generation and delivery to the original page
 
+- [x] Apply editor limits to Local handwritten questions on first use and reuse. Extend the opening scenario with a long question containing math and a provider refusal after the heading saves late.
+- [ ] On the RM2, verify the complete long question, About line and reply above older messages. Check a late failure leaves the question visible and preserves the next draft.
+
 - [x] Use the editor after the first Shared heading for a handwritten question, a late combined exchange and a failure notice. Extend the existing page text and Shared Submit scenarios to check math symbols, question placement, draft preservation and the keyboard path.
 - [ ] On the RM2 in Shared mode, verify one first question with math symbols, one reply, a preserved draft and a typed follow-up on the same page.
 
