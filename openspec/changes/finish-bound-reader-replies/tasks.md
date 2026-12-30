@@ -37,6 +37,9 @@
 
 ## 2. Continue a bound Reader conversation
 
+- [x] Cover a full 4,096-byte typed message with global and notebook memory. Check the last term, exact question, and unchanged inspection and result limits in Local and Shared. [Buddy change](https://github.com/s116821/ReMarkableBuddies/commit/565a9589cf0aa262b504cbc43acd7c8f9a6ee613)
+- [ ] On a tablet with memory enabled, submit a long question with a unique term near the end, then use a long note instruction. Confirm the saved questions and the replies on the same page.
+
 - [x] Extend the Shared Writer return scenario across a changed editor session. Check a full note, a separate Save, a later follow-up and refusal of stale or mismatched evidence. [Buddy change](https://github.com/s116821/ReMarkableBuddies/commit/69082ef055bbc8d7ff15369da7b67b76f9b6a515)
 - [ ] Reopen a full Shared note after a physical editor restart. Verify the unsent edit, submit a revision and confirm that export waits for a separate Save.
 

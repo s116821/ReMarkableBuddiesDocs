@@ -210,7 +210,7 @@ The matching RM2 editor can offer up to 4,096 UTF-8 bytes on Return. Before reta
 
 If no output method can reproduce the question, leave the draft editable in its original position. Keep the listener available for a new explicit Submit after an edit. Do not truncate, reword, substitute characters or send the draft automatically. The earlier reply keeps its existing authority and safeguards.
 
-Display and generation have separate limits. When memory is enabled, the [memory query limit](../../specs/subject-memory/spec.md) remains 2,048 bytes. Show the existing preparation failure for a longer request. Never shorten the question or silently omit enabled memory.
+For a typed conversation, pass the entire accepted request to memory, including a Writer request routed from the same field. Use the 4,096-byte composer limit in both storage modes. A term near the end can decide which fact is relevant. Keep the 2,048-byte limit on separate inspection queries and other inputs. Preserve the document scope, match count, context bytes, source retrieval and model budgets. Never shorten a question or silently omit enabled memory.
 
 ## Save continuity before the typed answer request
 

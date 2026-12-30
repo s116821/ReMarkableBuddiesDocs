@@ -4,6 +4,8 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 
 ## What Changes
 
+- Let enabled memory use the entire typed question or note instruction, up to the same byte limit as the reply field.
+
 - Restore the input above a full Shared Writer draft after an editor restart. Require a new request to revise the note or an explicit Save to export it.
 
 - Let a user continue a verified Shared Reader conversation or submit the first question on a saved Blank Start page after the tablet editor restarts.
