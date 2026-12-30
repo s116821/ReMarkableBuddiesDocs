@@ -46,7 +46,8 @@
 - [ ] Verify Local and Shared typed Submit with a split scene replacement after the acknowledged clear and during question input. Check immediate stable readback, the original deadline, exact text and visit refusal, and no repeated clear or keys. [Buddy #777 evidence](https://github.com/s116821/ReMarkableBuddies/pull/777#issuecomment-8140488295) covers split replacement during clear and question display in the editor model. The full Local and Shared refusal matrix remains open.
 - [ ] On an installed RM2, verify that typed Submit continues on the original page when the editor saves the clear or question through a split replacement. Confirm one retained user turn and one answer.
 
-- [ ] Verify that Local and Shared reject a draft before retention, clear or interruption when the complete question exceeds the stock keyboard limit or uses unsupported characters. Check the prefix and newline boundary, preservation of the unsent draft, continued eligibility of any pending reply, and one fresh Submit after editing.
+- [ ] Check typed math, curly punctuation and the 4,096-byte boundary in Local and Shared. Verify that an undisplayable draft stays editable without interrupting a pending reply and that a fresh Submit works. Keep keyboard limits on keyboard input.
+- [ ] On RM2, submit `24 ÷ 6` with Return. Check the exact question, answer and unchanged older history. Confirm a new follow-up still works.
 - [ ] On the installed RM2, try an unsupported or overlong typed draft, edit it in place, and confirm that only the new explicit Submit sends a question.
 
 - [x] Request a temporary Return hint on an idle keyboard trial with [OpenSDK #104](https://github.com/s116821/ReMarkableOpenSDK/pull/104). Preserve progress during a reply and stock Return outside the trial.

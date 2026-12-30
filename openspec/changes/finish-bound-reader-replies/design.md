@@ -50,11 +50,11 @@ After retaining the submitted turn and verifying that just its draft cleared, us
 
 For Shared, claim the submitted turn and original page in the editor’s pre-send callback. Hold that claim through the edit and use the resulting selection for the context read. Enable the next Submit listener only after the exact question save.
 
-Keep the existing keyboard admission rules. Choose keyboard output before input if the editor or text span cannot use this operation. The editor can leave the caret anywhere after insertion. Position later keyboard output, including Writer drafts and failure messages, explicitly after the verified question. Keep routing and reply formats unchanged.
+Choose keyboard output only when the editor cannot insert the text and the keyboard can reproduce it. For a question that only the editor can insert, use the exact saved text boundary for the answer or a short notice. Counting simulated arrow presses across Unicode text cannot locate that boundary reliably. Keep routing and reply formats unchanged.
 
 ## Native answer insertion after a saved Local typed question
 
-Keep the exact generation and ledger heads at answer acceptance. After journal reservation and before sending `InsertText`, recheck both, together with the original editor visit, saved scene, draft boundary, heading and prior history. On the matching installed RM2 Qt editor, insert the exact formatted answer after the saved typed question in one operation. Measure the complete exchange and transcript as above. Preserve Unicode math. Choose the existing keyboard path before input for other editors or over-span replies the keyboard can represent. A rejected or uncertain native edit permits no retry or keyboard fallback. Keep the existing early provisional listener active during the native answer save. It can hear a queued Submit but cannot accept or clear it. Independently read the original saved page before confirming delivery, and promote the listener only when the exact saved result matches its boundary. Keep draft validation unchanged. Writer uses the same edit for successful drafts only. No new wait or provider action is needed.
+Keep the exact generation and ledger heads at answer acceptance. After journal reservation and before sending `InsertText`, recheck both, together with the original editor visit, saved scene, draft boundary, heading and prior history. On the matching installed RM2 Qt editor, insert the exact formatted answer after the saved typed question in one operation. Measure the complete exchange and transcript as above. Preserve Unicode math. Choose the existing keyboard path before input for other editors or over-span replies the keyboard can represent. A rejected or uncertain native edit permits no retry or keyboard fallback. Keep the existing early provisional listener active during the native answer save. It can hear a queued Submit but cannot accept or clear it. Independently read the original saved page before confirming delivery, and promote the listener only when the exact saved result matches its boundary. Use the same exact boundary for a Writer draft or a short failure notice. No new wait or provider action is needed.
 
 ## Native question insertion on a reused Local page
 
@@ -206,9 +206,11 @@ For a terminal typed notice, compare the original target's saved content indepen
 
 ## Check that a typed draft fits before accepting Submit
 
-The installed RM2 editor can offer up to 4096 UTF-8 bytes on Return. This transport limit does not guarantee that the stock keyboard can write the question unchanged. Before retaining or clearing the draft or superseding an active reply, check the exact `Q: {draft}\n` text against the stock keyboard character map and its 512-character limit, including the prefix and newline. Apply the same check in Local and Shared, including when a Submit is already queued.
+The matching RM2 editor can offer up to 4,096 UTF-8 bytes on Return. Before retaining or clearing the draft or superseding a reply, check the exact formatted question against the armed heading and history. Use the editor's 16,384-byte edit and 60,000-byte transcript limits. A question such as `24 ÷ 6` need not fit a simulated keyboard. Check the keyboard map and 512-character limit, including the prefix and newline, only for keyboard input. Reject control keys such as Escape and Backspace on both paths. Apply the same rules to Local and Shared, including queued submissions.
 
-If the question would not fit or contains an unsupported character, leave the draft editable in its original position. Keep the listener available for a new explicit Submit after an edit. Do not truncate, reword, substitute characters or send the draft automatically. The earlier reply keeps its existing authority and safeguards.
+If no output method can reproduce the question, leave the draft editable in its original position. Keep the listener available for a new explicit Submit after an edit. Do not truncate, reword, substitute characters or send the draft automatically. The earlier reply keeps its existing authority and safeguards.
+
+Display and generation have separate limits. When memory is enabled, the [memory query limit](../../specs/subject-memory/spec.md) remains 2,048 bytes. Show the existing preparation failure for a longer request. Never shorten the question or silently omit enabled memory.
 
 ## Save continuity before the typed answer request
 
