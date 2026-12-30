@@ -271,6 +271,12 @@ The ordinary Reader follow-up SHALL include a prior complete generated Reader an
 - **AND** Buddy SHALL keep the existing optional provisional listener during the save. It MAY receive a queued Submit but SHALL NOT accept or clear it. Buddy SHALL independently verify the exact save on the original page before confirming delivery, and SHALL promote the listener only after the saved boundary matches.
 - **AND** other editors and over-span replies MAY use the existing keyboard path when representable, chosen before attempting input. A rejected or uncertain native edit SHALL NOT authorize retry or fallback.
 
+#### Scenario: A long Local handwritten question fits the editor
+
+- **WHEN** the recognized question on a first or reused Local page exceeds the keyboard limit after formatting
+- **THEN** Buddy SHALL insert it with the About line if the edit fits 16,384 UTF-8 bytes and the resulting transcript fits 60,000 bytes with 2,048 bytes reserved for a reply. If only the question fits, it SHALL omit the optional About line.
+- **AND** if the heading saves during the request and the provider fails, Buddy SHALL insert the fitting question and failure message together below the verified heading. It SHALL preserve any new draft and never retry a rejected or uncertain edit.
+
 #### Scenario: A first Local question follows the saved heading
 
 - **WHEN** the matching installed RM2 Qt preview finishes interpreting handwriting after the exact first heading and empty input line have saved on the original Local page

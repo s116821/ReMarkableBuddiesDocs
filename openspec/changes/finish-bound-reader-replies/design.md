@@ -2,6 +2,12 @@
 
 Buddy captures a marked source page and opens or reuses an adjacent conversation page before asking the model. Its foreground writer sends input to the page on screen, which can change while the model is answering.
 
+## Local handwritten questions
+
+Use the size of the actual editor insertion, including the About line when it fits. Reserve 2,048 bytes of transcript space for a reply on first use and reuse. Check the complete exchange again when the reply arrives. The 512-character limit applies only to simulated keystrokes. Recognition limits stay unchanged.
+
+If the first heading saves during the answer request and the provider fails, insert the question and notice together at the verified heading. Use the existing claim and save watch. A changed draft, rejected edit or uncertain result must never cause a second write.
+
 ## Typing during an answer
 
 A saved typed or handwritten question already establishes the exact heading, exchange and earlier history. When generation finishes, consume a queued Submit first. If a new edit prevents the answer from being written, reuse that question as the input boundary only for the same conversation and verified page. The binding must match the generated turn, and a saved change must be confined to the input. Keep the model reply as unconfirmed history. Do not claim a successful display, issue another write, or give the draft permission to export anything. An uncertain write stays in reconciliation. Normal reply delivery keeps its existing save confirmation.
