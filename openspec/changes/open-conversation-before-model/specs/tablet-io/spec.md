@@ -11,6 +11,11 @@ At each full session check in the conversation editor, Buddy SHALL read the serv
 
 Within a single live progress check, installed files SHALL share trusted parent directories. Buddy SHALL verify each file by retained descriptor and current name, recheck the directory chain and discard the handles before the next check.
 
+#### Scenario: A live page read checks input during service queries
+- **WHEN** Buddy checks input at a service sampling point or while waiting for the service reply
+- **THEN** it SHALL scan the input devices once at that point under the original deadline, honor cancellation and report an input failure as an integrity error
+- **AND** it SHALL continue checking input before and after actual ownership work
+
 #### Scenario: Files share a directory during a page read
 - **WHEN** the service rechecks installed files with a shared parent while an editor session is active
 - **THEN** Buddy SHALL refuse a mismatch at any file comparison or at the final check of each parent directory's name, identity and permissions, even if an earlier file matched
