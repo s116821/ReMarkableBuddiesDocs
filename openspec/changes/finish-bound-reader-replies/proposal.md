@@ -4,6 +4,8 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 
 ## What Changes
 
+- Restore the input above a full Shared Writer draft after an editor restart. Require a new request to revise the note or an explicit Save to export it.
+
 - Let a user continue a verified Shared Reader conversation or submit the first question on a saved Blank Start page after the tablet editor restarts.
 
 - Recognize the installed editor and reuse an unchanged, empty conversation page when a first attempt fails before writing.

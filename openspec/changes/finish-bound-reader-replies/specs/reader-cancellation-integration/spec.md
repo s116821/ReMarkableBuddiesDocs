@@ -367,6 +367,13 @@ After restart, Buddy SHALL recognize the current unsent top edit on a locally bo
 - **AND** reopening SHALL NOT submit, refine or export anything
 - **AND** a shortened receipt without the full draft SHALL NOT authorize a reviewed Save
 
+#### Scenario: Submit a new action on a full Shared note after an editor restart
+
+- **WHEN** the same tablet verifies the locally saved full note, page placement, profile, draft revision and conversation in the current editor
+- **THEN** Buddy SHALL preserve unsent text and accept a new explicit revision or Save for that note, including after confirmed Save feedback
+- **AND** a Save SHALL require the cleared page to match the submitting session and visit before export. It SHALL use the original Markdown and correlation.
+- **AND** an earlier command, a Reader answer, a changed note or a shortened receipt SHALL NOT authorize export.
+
 #### Scenario: The editor did not confirm clearing
 
 - **WHEN** Buddy restarts after committing a submitted question and the same text remains visible

@@ -37,6 +37,9 @@
 
 ## 2. Continue a bound Reader conversation
 
+- [x] Extend the Shared Writer return scenario across a changed editor session. Check a full note, a separate Save, a later follow-up and refusal of stale or mismatched evidence. [Buddy change](https://github.com/s116821/ReMarkableBuddies/commit/69082ef055bbc8d7ff15369da7b67b76f9b6a515)
+- [ ] Reopen a full Shared note after a physical editor restart. Verify the unsent edit, submit a revision and confirm that export waits for a separate Save.
+
 - [x] Extend the Shared Reader scenarios to cover a new editor after reboot, including a first question, its saved answer, a later draft and a clarification after an error. Check a stale session, a changed transcript and duplicate Submit. [Buddy implementation](https://github.com/s116821/ReMarkableBuddies/commit/0736cffc395b2bc404d8f0578248dcb46899af5d)
 - [ ] On a Shared-enabled tablet, reopen a saved Reader page after an editor restart and submit a new question once. Check that the previous exchange stays below the new one and no old request runs.
 
