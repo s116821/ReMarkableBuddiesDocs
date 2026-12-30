@@ -4,6 +4,8 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 
 ## What Changes
 
+- Let a user continue a verified Shared Reader conversation or submit the first question on a saved Blank Start page after the tablet editor restarts.
+
 - Recognize the installed editor and reuse an unchanged, empty conversation page when a first attempt fails before writing.
 - Show temporary progress while Buddy reads another handwritten question on a local page or a shared page with an existing conversation owned by this device.
 - Show a complete Reader answer with its citations when the native editor can insert the exchange, even beyond the simulated keyboard limit.

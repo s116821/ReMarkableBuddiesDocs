@@ -37,6 +37,9 @@
 
 ## 2. Continue a bound Reader conversation
 
+- [x] Extend the Shared Reader scenarios to cover a new editor after reboot, including a first question, its saved answer, a later draft and a clarification after an error. Check a stale session, a changed transcript and duplicate Submit. [Buddy implementation](https://github.com/s116821/ReMarkableBuddies/commit/0736cffc395b2bc404d8f0578248dcb46899af5d)
+- [ ] On a Shared-enabled tablet, reopen a saved Reader page after an editor restart and submit a new question once. Check that the previous exchange stays below the new one and no old request runs.
+
 - [x] Insert a Shared Writer note or revision as one native edit. Check the full projection beyond the keyboard limit, the saved question, previous history and the draft revision available to the next explicit request. [Shared scenario](https://github.com/s116821/ReMarkableBuddies/pull/813#issuecomment-8203004495)
 - [x] Apply the same editor limits to Local drafts and revisions. Verify that a long Unicode note survives a new typed request with the original Markdown intact and no automatic export. [Local scenario](https://github.com/s116821/ReMarkableBuddies/pull/814#issuecomment-8204958052)
 - [ ] Use the saved heading to insert a complete handwritten Writer exchange. Check Local and Shared notes beyond the keyboard limit, the previous transcript on reuse and the next draft on reopening.
