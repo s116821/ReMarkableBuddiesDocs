@@ -4,7 +4,9 @@ Buddy captures a marked source page and opens or reuses an adjacent conversation
 
 ## Typing during an answer
 
-A saved typed question already establishes the exact heading, exchange and earlier history. When generation finishes, consume a queued Submit first. If a new edit prevents the answer from being written, reuse that question as the input boundary only for the same conversation and verified page. The binding must match the generated turn, and a saved change must be confined to the input. Keep the model reply as unconfirmed history. Do not claim a successful display, issue another write, or give the draft permission to export anything. An uncertain write stays in reconciliation. Normal reply delivery keeps its existing save confirmation.
+A saved typed or handwritten question already establishes the exact heading, exchange and earlier history. When generation finishes, consume a queued Submit first. If a new edit prevents the answer from being written, reuse that question as the input boundary only for the same conversation and verified page. The binding must match the generated turn, and a saved change must be confined to the input. Keep the model reply as unconfirmed history. Do not claim a successful display, issue another write, or give the draft permission to export anything. An uncertain write stays in reconciliation. Normal reply delivery keeps its existing save confirmation.
+
+A handwritten question and new draft may reach storage together. On interruption before writing the answer, read the original visit once and separate the draft in memory. Require the exact saved heading, question, earlier transcript and ink. Only the composer can use this result. It cannot authorize a deferred answer write or erase ink. A later Submit must still verify the current conversation and preserve the original capture.
 
 ## Reading another question
 

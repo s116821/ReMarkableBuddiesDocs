@@ -4,7 +4,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 
 ## What Changes
 
-- Keep the input usable if the reader starts a new draft while Buddy is answering a typed question. Preserve the draft and the generated answer separately.
+- Keep the input usable if the reader starts a new draft while Buddy is answering a typed or handwritten question. Preserve the draft and the generated answer separately.
 
 - Let enabled memory use the entire typed question or note instruction, up to the same byte limit as the reply field.
 
