@@ -339,6 +339,13 @@ After restart, Buddy SHALL recognize the current unsent top edit on a locally bo
 - **THEN** Buddy SHALL recover the revision request separately from the displayed note only if the saved text, binding and Writer result revision still match
 - **AND** returning SHALL leave the original draft unchanged and make no new submission or export
 
+#### Scenario: Show the complete note requested from a handwritten page
+
+- **WHEN** a Local or Shared Writer request has a generated note and the matching RM2 editor has the saved conversation heading with an empty input
+- **THEN** Buddy SHALL insert the request and complete projected note together above any earlier history when the full exchange fits 16,384 UTF-8 bytes and the transcript fits 60,000 bytes, even if the keyboard cannot type the text.
+- **AND** Buddy SHALL preserve the original Markdown, About line and any export result. It SHALL verify the exact saved exchange before using it as evidence for a separate reviewed Save.
+- **AND** other editors and oversized drafts retain their existing output behavior. A refused or uncertain insertion SHALL NOT cause a second write, generation or export.
+
 #### Scenario: Review and refine a Local or Shared Writer note after Return
 
 - **WHEN** a typed request creates or revises a Local or Shared note in the matching RM2 editor and the projected note with its question fits the 16,384-byte exchange and 60,000-byte transcript limits

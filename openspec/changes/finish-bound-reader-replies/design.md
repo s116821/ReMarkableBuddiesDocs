@@ -24,6 +24,12 @@ The typed composer makes one request for an ordinary answer. Previously it expec
 
 If an attempt fails before writing, the next explicit hold can use the same bound conversation. Only an unclaimed first display may resume on a verified empty page. A saved blank revision must still match. A previously absent scene may have materialized empty. Recheck the destination before writing and leave changed ink untouched.
 
+## Writer drafts from a handwritten page
+
+The gesture opens the conversation before recognition. Once the heading is saved, use the existing RM2 editor to insert the complete request and note directly below it. On reuse, match the older transcript after the insertion point. Use the same byte limits as Reader, including any About line and export status. A keyboard character count cannot decide whether the editor can display this text.
+
+Keep the existing Local revision and Shared publication checks. A changed heading, visit or draft stops the write. Verify the saved page independently before using the draft for a reviewed Save. If the editor cannot represent the exchange, decide on the existing keyboard, receipt or notice path before any input. Never retry an uncertain insertion.
+
 ## Local and Shared Writer drafts after Return
 
 Use the same single editor insertion as a Reader answer on the matching RM2. Insert the plain projection of the accepted note below the saved typed question and above older history. Count the complete exchange and transcript against the existing editor limits. Select keyboard output or a short saved-draft notice before dispatch if necessary.

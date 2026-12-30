@@ -38,7 +38,9 @@
 ## 2. Continue a bound Reader conversation
 
 - [x] Insert a Shared Writer note or revision as one native edit. Check the full projection beyond the keyboard limit, the saved question, previous history and the draft revision available to the next explicit request. [Shared scenario](https://github.com/s116821/ReMarkableBuddies/pull/813#issuecomment-8203004495)
-- [ ] Apply the same editor limits to Local drafts and revisions. Verify that a long Unicode note survives a new typed request with the original Markdown intact and no automatic export.
+- [x] Apply the same editor limits to Local drafts and revisions. Verify that a long Unicode note survives a new typed request with the original Markdown intact and no automatic export. [Local scenario](https://github.com/s116821/ReMarkableBuddies/pull/814#issuecomment-8204958052)
+- [ ] Use the saved heading to insert a complete handwritten Writer exchange. Check Local and Shared notes beyond the keyboard limit, the previous transcript on reuse and the next draft on reopening.
+- [ ] On RM2, request a long note from a handwritten page, reopen the result and refine it. Check the first note and any older turns remain below the revision in both storage modes.
 - [ ] On RM2, request a long note in Local and Shared conversations, ask for a shorter version and confirm that both drafts stay visible in order without an export.
 
 - [ ] Verify Local and Shared typed Submit with a split scene replacement after the acknowledged clear and during question input. Check immediate stable readback, the original deadline, exact text and visit refusal, and no repeated clear or keys. [Buddy #777 evidence](https://github.com/s116821/ReMarkableBuddies/pull/777#issuecomment-8140488295) covers split replacement during clear and question display in the editor model. The full Local and Shared refusal matrix remains open.
