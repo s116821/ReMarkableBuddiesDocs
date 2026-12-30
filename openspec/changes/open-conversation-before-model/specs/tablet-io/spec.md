@@ -9,6 +9,12 @@ For the immediate source read of ordinary installed native opening, Buddy SHALL 
 
 At each full session check in the conversation editor, Buddy SHALL read the services as a group before and after checking process group ownership. It SHALL verify that the selected installation remains current, preserve all broker and edit checks and refuse a changed service, policy or owner. It SHALL NOT reuse results across checks.
 
+Within a single live progress check, installed files SHALL share trusted parent directories. Buddy SHALL verify each file by retained descriptor and current name, recheck the directory chain and discard the handles before the next check.
+
+#### Scenario: Files share a directory during a page read
+- **WHEN** the service rechecks installed files with a shared parent while an editor session is active
+- **THEN** Buddy SHALL refuse a mismatch at any file comparison or at the final check of each parent directory's name, identity and permissions, even if an earlier file matched
+
 #### Scenario: The idle Reader waits for input or a notebook visit
 
 - **WHEN** the installed Reader is between requests with no active contact, save or composer work
