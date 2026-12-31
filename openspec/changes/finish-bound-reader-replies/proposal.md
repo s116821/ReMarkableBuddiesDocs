@@ -4,6 +4,8 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 
 ## What Changes
 
+- Keep a canceled turn in Shared history when the Reader session ends during handwriting recognition or a handwritten or typed answer. Leave the notebook as it was when the session ended.
+
 - Keep long handwritten questions and their About lines on Local pages when they fit the tablet editor. Preserve the question with its error message if the heading saves late.
 
 - Insert the first handwritten question below the saved Shared heading with the RM2 editor. Keep math symbols intact and show a complete exchange if recognition finishes before the heading saves.

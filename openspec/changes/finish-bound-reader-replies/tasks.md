@@ -1,5 +1,8 @@
 ## 1. Bind generation and delivery to the original page
 
+- [x] [Buddy #839](https://github.com/s116821/ReMarkableBuddies/pull/839) passed [hosted Reader checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/52895537456/job/163757825941) at `ae3254b6`. Reopening Shared history confirmed that Buddy kept the handwriting and any verified question. A late result caused no edit and stayed out of future model context. The typed check also kept the submitted question and discarded a late answer.
+- [ ] Verify session loss on the tablet during recognition and handwritten and typed answers. Check that simply leaving the page still allows an answer.
+
 - [x] Apply editor limits to Local handwritten questions on first use and reuse. Extend the opening scenario with a long question containing math and a provider refusal after the heading saves late.
 - [ ] On the RM2, verify the complete long question, About line and reply above older messages. Check a late failure leaves the question visible and preserves the next draft.
 

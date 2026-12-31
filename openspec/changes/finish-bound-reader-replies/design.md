@@ -2,6 +2,12 @@
 
 Buddy captures a marked source page and opens or reuses an adjacent conversation page before asking the model. Its foreground writer sends input to the page on screen, which can change while the model is answering.
 
+## Shared session loss
+
+Use the existing request guard to detect loss of the service or session during a provider call. Leaving the page keeps the request alive. An accepted replacement message follows the existing continuation rules.
+
+If the original selection, document and settings still match, retain the captured input, any verified question and a canceled outcome together. A cancellation record belongs to history alone. It cannot authorize a page edit or supply a model answer to the next turn.
+
 ## Local handwritten questions
 
 Use the size of the actual editor insertion, including the About line when it fits. Reserve 2,048 bytes of transcript space for a reply on first use and reuse. Check the complete exchange again when the reply arrives. The 512-character limit applies only to simulated keystrokes. Recognition limits stay unchanged.
