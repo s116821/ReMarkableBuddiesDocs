@@ -8,4 +8,8 @@ Keep the remaining native integration and qualification active. Reuse the delive
 
 ## Scope
 
+Extend the existing four-finger Undo and two-finger Redo to a completed
+Reader answer saved by this tablet in Shared mode. Leave synchronized
+conversations readable without transferring control of another tablet's page.
+
 This follow-on is unfinished. It does not reopen or duplicate the host controller, legacy suffix history or pure layout implementation. Native platform contracts belong to their platform owner; product eligibility and settlement consume those contracts. No native implementation or qualification is claimed by the host delivery.

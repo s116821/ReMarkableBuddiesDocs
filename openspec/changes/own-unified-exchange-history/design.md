@@ -48,6 +48,23 @@ process that could still save it has been replaced. A different file, binding
 or conversation revision leaves the edit unresolved. This check sends no
 editor command and cannot restore permission to Undo or Redo.
 
+## Fresh answers in Shared mode
+
+Use the same native range edit and journal for both storage modes. Only the
+live save of a handwritten or typed answer in the current visit can grant
+history. A Submit boundary, failure notice, draft, imported answer or later
+visit cannot grant it. Preserve the original completion separately from the
+latest visible scene, so the next Submit can still identify the answer.
+
+Check the selected document and the completed turn in addition to the root
+and binding. Completion can change the answer without advancing the root.
+Use the existing Shared publication guards across the native operation.
+If the winner changes first, drop the gesture. If the edit starts first,
+confirm the independent save before releasing it or leave an uncertain
+operation for read-only reconciliation. Keep the action local to the
+display. It never deletes a conversation, edits exported notes or replays
+an earlier tablet's gesture.
+
 ## Remaining verification
 
 On an RM2, verify a first reply and a typed follow-up. Undo twice and confirm
