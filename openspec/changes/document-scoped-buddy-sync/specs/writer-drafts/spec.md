@@ -2,7 +2,7 @@
 
 ### Requirement: Continue a Shared conversation after a failed draft
 
-A saved Writer failure SHALL leave the input line available for an explicit new message on the same Buddy page, including after returning to the notebook.
+In the installed editor with typed Submit enabled, a saved Writer failure SHALL leave the input line available for an explicit new message on the same Buddy page, including after returning to the notebook.
 
 #### Scenario: Continue above a saved error
 
