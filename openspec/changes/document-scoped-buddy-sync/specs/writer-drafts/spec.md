@@ -10,6 +10,12 @@ Shared Writer SHALL let the user refine a saved whole-notebook draft from its bo
 - **THEN** use the original notebook archive and prior draft, preserve the submitted message once and show the new note above the earlier exchange
 - **AND** require a separate Save decision for the revised draft
 
+#### Scenario: Ask again after a notebook revision fails
+
+- **WHEN** the user submits a new refinement above a confirmed revision failure and the draft referenced by that request is still current
+- **THEN** Writer SHALL use that exact draft and notebook archive for the new message
+- **AND** the failure alone SHALL NOT trigger a retry, enable Save or select a draft from a different request
+
 #### Scenario: The saved selection changes
 
 - **WHEN** the submitted revision no longer points to the current selected notebook and draft
