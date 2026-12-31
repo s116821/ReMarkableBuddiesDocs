@@ -6,6 +6,8 @@ Route the submitted request by its retained source. A whole-notebook draft alrea
 
 Use the current editor claim through publication. Check the notebook result against the same document, page binding and exchange before showing it. A changed selection cannot start a new request from the old claim. Only a complete displayed draft permits a subsequent reviewed Save.
 
+If a revision fails, the saved request identifies the draft it tried to change. After checking the failure against its notebook plan and archive, keep that draft available for a new refinement only if it is still the latest matching local draft. A failed first draft has no such reference. Neither failure starts another attempt or permits Save.
+
 ## Continue from a long draft
 
 When the full note will not fit, keep its Markdown and show the existing short history notice. Use the same saved input line as other replies, tied to the exact generated turn, conversation and page text. This works both for a source gesture and for a typed request. An unconfirmed write cannot enable input through this path.
