@@ -105,6 +105,13 @@ The separately packaged RM2 3.29 `--stock-notebook-reader` path SHALL attempt th
 - **THEN** it SHALL resolve each member directly from the committed object index in manifest order without scanning unrelated revisions for each member
 - **AND** reopening the store SHALL preserve exact evidence validation, including refusal of missing or changed members and ambiguous original transactions
 
+#### Scenario: A reopened conversation has several saved requests
+
+- **WHEN** Buddy verifies a Local page association or prepares a follow-up from a captured conversation
+- **THEN** it SHALL look up the saved requests and receipts in the same snapshot index used to check that conversation, without rescanning all records for each lookup
+- **AND** a missing, conflicting or replaced receipt SHALL still prevent reuse of that history
+- **AND** a later page check SHALL use a fresh snapshot
+
 #### Scenario: Saved history contains an older exchange
 
 - **WHEN** Buddy reads back the installed Reader page after a distinct new exchange
