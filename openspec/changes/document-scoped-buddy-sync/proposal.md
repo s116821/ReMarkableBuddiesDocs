@@ -8,7 +8,7 @@ REM-36 provides immutable records, causal branches, recovery bundles and a bound
 
 ## Scope
 
-- Support explicit whole-notebook Writer drafts from a Shared notebook on the tablet, using its existing conversation and verified original pages.
+- Support explicit whole-notebook Writer drafts and requested saves from a Shared notebook on the tablet, using its existing conversation and verified original pages.
 
 - Explicit local-only, isolated device backup and selected shared-group modes, with distinct identities and namespaces. Manager-to-tablet control and restore use hardwired transport; internet access for optional cloud storage remains allowed.
 - A reader who has already used Buddy offline can enable device backup in Manager. The first backup includes that reader's existing notebook history, and subsequent edits use the same local Store. A replacement tablet restores the selected history under its own identity.

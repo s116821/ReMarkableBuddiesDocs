@@ -2,7 +2,9 @@
 
 ## Whole-notebook drafts in a Shared conversation
 
-Open the adjacent conversation before interpretation. Only an explicit whole-notebook draft request admits the original notebook for processing. Use the captured page as the source anchor and the verified order after opening. Identify Buddy pages from the selected document, including the current conversation. Exclude those pages from the ordered saved originals and reuse the installed notebook renderer and recognition batches.
+Open the adjacent conversation before interpretation. Only an explicit whole-notebook draft or save request admits the original notebook for processing. Use the captured page as the source anchor and the verified order after opening. Identify Buddy pages from the selected document, including the current conversation. Exclude those pages from the ordered saved originals and reuse the installed notebook renderer and recognition batches.
+
+An explicit save uses the same fresh draft and existing export journal. Verify the archived source, plan, binding and original files before sending. Use the same whole-notebook correlation as Local unless the user explicitly requested a separate note. Keep the full request deadline while accounting for individual model waits separately from time spent saving the result. Show the actual destination outcome with the draft.
 
 Keep the selected document, preferences and original request budget through the existing notebook writer. Publish one authored request with its complete normalized archive and one resulting draft. The notebook operation owns the user turn so the single-page writer must not publish it first. Display only a fresh result on the verified conversation. A missing original, changed ownership, stale selection or incomplete batch cannot yield a partial note. A draft alone never sends a note.
 
