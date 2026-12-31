@@ -1,5 +1,8 @@
 ## Implementation and acceptance
 
+- [x] Resolve original transaction members directly during Local conversation inspection. Extend existing regression coverage for unrelated history, reopen, changed evidence and ambiguous membership.
+- [ ] Measure the Local page opening on a tablet with saved history. Separate local work from provider time.
+
 - [x] [Buddy #837](https://github.com/s116821/ReMarkableBuddies/pull/837) passed [hosted Reader checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/52876003673/job/163692951022) at `5eecbba4`. The modeled Local body shortcut and heading used a single selection check. A partial heading was never retried.
 - [x] Combine the Shared handwritten shortcut and title after confirming the claimed destination. Model the shortcut for both the first handwritten heading and explicit Blank Start, which keeps separate checks.
 - [ ] On RM2, time the first visible heading and verify the entire title and blank input line before the recognized question. Check a normal hold and an interrupted opening.

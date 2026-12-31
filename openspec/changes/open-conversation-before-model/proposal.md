@@ -4,6 +4,8 @@ A person submitting a handwritten question stays on the source page while Buddy 
 
 ## What Changes
 
+- Resolve each original conversation transaction from its own committed record references. Opening a page should not search all stored revisions once per transaction member.
+
 - Enter the fixed heading on an eligible blank Local or Shared conversation page in one guarded keyboard operation before handwriting recognition.
 - Avoid duplicate page reads while preparing a handwritten question above earlier exchanges on a Local conversation page.
 - Accept handwritten questions on registered portrait notebook paper in the installed native editor. Retain that paper when the editor copies it onto the new conversation page.

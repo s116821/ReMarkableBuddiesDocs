@@ -99,6 +99,12 @@ The separately packaged RM2 3.29 `--stock-notebook-reader` path SHALL attempt th
 - **AND** at the existing pre-swipe binding check, Buddy MAY reuse the fully inspected association for that exact destination only if the entire in-process Store index stayed unchanged since before inspection. Any commit, import, availability loss, index reload or different destination SHALL require the prior full pre-swipe lookup.
 - **AND** Buddy SHALL perform the full selection and binding revision check after the swipe, and retain all operation, live source, order, target and binding checks at their existing effect boundaries. Foreign, non-inserted, missing, deleted, conflicted, unconfirmed or recovery cases gain no shortcut, and other or unresolved journal attempts keep their existing checks.
 
+#### Scenario: A Local conversation shares storage with unrelated notebooks
+
+- **WHEN** Buddy checks original transaction evidence before reusing a conversation
+- **THEN** it SHALL resolve each member directly from the committed object index in manifest order without scanning unrelated revisions for each member
+- **AND** reopening the store SHALL preserve exact evidence validation, including refusal of missing or changed members and ambiguous original transactions
+
 #### Scenario: Saved history contains an older exchange
 
 - **WHEN** Buddy reads back the installed Reader page after a distinct new exchange
