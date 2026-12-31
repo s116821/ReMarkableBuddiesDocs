@@ -1,6 +1,6 @@
 ## Implementation and acceptance
 
-- [ ] Check one guarded operation for the Local opening shortcut and heading, including interrupted input and no replay. Preserve independent checks outside this first heading.
+- [x] [Buddy #837](https://github.com/s116821/ReMarkableBuddies/pull/837) passed [hosted Reader checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/52876003673/job/163692951022) at `5eecbba4`. The modeled body shortcut and heading used a single selection check. A partial heading was never retried. Shared output and Blank Start retain separate checks.
 - [ ] On RM2, time the first visible heading and verify the entire title and blank input line before the recognized question. Check a normal hold and an interrupted opening.
 - [x] [Buddy #836](https://github.com/s116821/ReMarkableBuddies/pull/836) passed [hosted Reader checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/52865032962/job/163656082202) at `92b14619`. A reused question checked selection before a new save watch and at input. A reopened conversation with an existing watch needed only the input check. A changed transcript prevented the write.
 - [ ] On RM2, time reused question setup separately from recognition and confirm the new question and answer above previous exchanges.
