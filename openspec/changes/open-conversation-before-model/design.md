@@ -4,7 +4,9 @@ The current service captures the source, routes the request, verifies the interp
 
 ## Decisions
 
-On a Local handwritten opening, selecting body text and entering the permanent heading form one keyboard operation. Verify the live document, page and order before starting, claim the first write once and check the blank scene. Release the shortcut keys and check for interruption before typing. Keep checking the session, input and installed profile before each character. This avoids a second page read between the shortcut and the title. It does not make the keys atomic or detect an independent page change with no input signal mid-operation. On interruption, stop without replay. Shared output, Blank Start, cursor movement through existing text and subsequent writes keep their separate checks.
+On Local and Shared handwritten openings, selecting body text and entering the permanent heading form one keyboard operation. Verify the live document, page and order before starting, claim the first write once and check the blank scene. In Shared mode keep the selection pinned, recheck the page after claiming the write and hold the pin through the title. The same checks apply to an eligible unstarted blank page reopened in the same service run.
+
+Release the shortcut keys and check for interruption before typing. Keep checking the session, input and installed profile before each character. This avoids a page read between the shortcut and the title. It does not make the keys atomic or detect an independent page change with no input signal mid-operation. On interruption, stop without replay. Blank Start, cursor movement through existing text and subsequent writes keep their separate checks.
 
 When a Local question reuses an existing conversation, verify the selected page before starting a new save watch. A page reopened after an editor upgrade already has that watch. Preparing the renderer only reads the binding and saved scene. Leave the next live selection check to the input step. Both direct insertion and keyboard input check the document, page and full order there. Keep the saved-scene comparison and preserve the captured request if the user leaves.
 

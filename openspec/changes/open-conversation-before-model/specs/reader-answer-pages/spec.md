@@ -12,10 +12,11 @@ On the ordinary installed Local and Shared handwritten paths, Buddy SHALL submit
 
 The separately packaged RM2 3.29 `--stock-notebook-reader` path SHALL attempt the permanent heading once immediately after verifying a fresh blank insertion and its binding, or after reopening a previously bound blank page. For a previously bound page, Buddy SHALL verify the original binding and blank scene revision, confirm the request runs on the original owning tablet, and establish that the conversation has no prior history. Normal live page, write permission and Shared ownership checks SHALL still apply. This SHALL precede source image preparation, context capture and all model submissions, including combined Reader/Writer routing. Dispatch SHALL NOT wait for the heading save. Existing live page, binding, cancellation and selected-effect pin checks SHALL remain in force. A later failure, including source-rendering failure, SHALL reuse the submitted heading for a verified append or leave uncertain input alone. Unverified pages, pages with existing history, and Blank Start SHALL keep their existing behavior.
 
-#### Scenario: A Local handwritten opening enters the permanent heading
+#### Scenario: A handwritten opening enters the permanent heading
 
-- **WHEN** the installed Local service opens a verified blank conversation for its first heading
-- **THEN** it checks the selected page once for the body shortcut and fixed heading together
+- **WHEN** the installed Local or Shared service opens a verified blank conversation for its first handwritten request
+- **THEN** it verifies the selected page and enters the body shortcut and fixed heading in one operation without a page read between them
+- **AND** in Shared mode it keeps the selection pinned and confirms the target after claiming the write and before pressing the shortcut
 - **AND** it releases the shortcut keys and checks for interruption before entering the title
 - **AND** it stops on interrupted input without replaying the heading or continuing onto another page
 
