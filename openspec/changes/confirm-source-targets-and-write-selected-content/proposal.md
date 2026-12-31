@@ -19,6 +19,10 @@ request ownership. No second recognizer, export backend or runtime service.
 
 Connect the native Shared handwritten gesture to a circled draft from one clear target in a target-enabled Store.
 
+Keep a separately located handwritten question out of a newly recognized
+selection when its rectangle crosses the edge of the subject. This lets a
+later Writer request use the subject without treating the question as notes.
+
 ## Impact
 
 Unified Rust application and central storage, Reader, conversation, layout,

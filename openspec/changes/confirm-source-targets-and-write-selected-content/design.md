@@ -75,6 +75,22 @@ incomplete history. Cleanup, backup, restore and context projection follow retai
 references, including superseded targets. No target operation invents the independent
 historical-retrieval IndexKey or reads ordinary heads for selected custody.
 
+## A separate question at the edge of a selection
+
+Reader already has a question rectangle, a selection center and a proposed
+outline from the same page. For a single interpreted outline, use the validated
+768 × 1024 overview to project the rectangle outward into the existing
+millionths coordinate system. Subtract the rectangle only when the selected
+center is inside the outline and outside the question, the question center is
+outside the outline, and the result is one valid outline containing the subject
+center. Keep material to either side of the request. Leave disjoint outlines,
+ambiguous placement and multi-part selections unchanged.
+
+Do this once before the new target is recorded. Preserve the image, About
+text, transcription, question-mark evidence and all earlier targets. No extra
+recognition call or erasure follows from this calculation. Ink outside the
+reported rectangle still depends on recognition accuracy.
+
 ## Exact original-frame region recipe
 
 historical-original-mask-v1 uses decoded original PNG, top-left origin and x right/

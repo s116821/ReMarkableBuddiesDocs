@@ -6,3 +6,9 @@ Reader SHALL obtain bounded region geometry and inferred subject/uncertainty aga
 #### Scenario: Ambiguous or point-only target
 - **WHEN** an analysis provides only a center or ambiguous unrelated selections
 - **THEN** no confident region is invented and regional Writer cannot dispatch.
+
+#### Scenario: A separate handwritten question overlaps the edge of one marked subject
+- **WHEN** a new reading locates the question center outside the selected outline and the subject center inside it but outside the question rectangle
+- **AND** removing the rectangle leaves one valid outline containing the subject center
+- **THEN** Reader records the subject excluding the overlapping question area for later circled-only use
+- **AND** the original capture, earlier saved targets, transcription and permission to erase are unchanged.
