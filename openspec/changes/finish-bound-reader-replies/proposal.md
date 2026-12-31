@@ -5,6 +5,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 ## What Changes
 
 - Keep a canceled turn in Shared history when the Reader session ends during handwriting recognition or a handwritten or typed answer. Leave the notebook as it was when the session ended.
+- Let the user send a new message after reopening a Shared page that still shows the canceled typed question.
 
 - Keep long handwritten questions and their About lines on Local pages when they fit the tablet editor. Preserve the question with its error message if the heading saves late.
 

@@ -220,6 +220,13 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **WHEN** the session ends after sending a typed question to the model and the original request and settings still apply
 - **THEN** Reader SHALL keep that question and its canceled outcome in Shared history without typing a notice or accepting a late answer
 
+#### Scenario: Continue from the saved question after session loss
+
+- **WHEN** a user reopens the same Shared page with the verified typed question still visible after session loss
+- **THEN** Buddy SHALL accept a fresh explicit Submit above that question without replaying the canceled request or including the canceled exchange in model context
+- **AND** a changed transcript, page binding or conversation revision SHALL invalidate the previous input boundary
+- **AND** a conversation started with a typed question alone SHALL retain its original blank chat memory scope
+
 #### Scenario: Unidentified source at submission
 
 - **WHEN** Buddy cannot identify the source notebook and page at the gesture or Submit, or cannot confirm the destination for that question
