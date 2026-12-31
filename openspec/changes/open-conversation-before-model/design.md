@@ -4,6 +4,8 @@ The current service captures the source, routes the request, verifies the interp
 
 ## Decisions
 
+When a Local question reuses an existing conversation, verify the selected page before starting a new save watch. A page reopened after an editor upgrade already has that watch. Preparing the renderer only reads the binding and saved scene. Leave the next live selection check to the input step. Both direct insertion and keyboard input check the document, page and full order there. Keep the saved-scene comparison and preserve the captured request if the user leaves.
+
 The native editor captures the visible notebook with its paper and creates a page using the source template. On supported patterned paper, use the captured pixels for the question and the saved scene for evidence of handwriting. Comparing lines on the paper to a rendering of ink on white would reject a real question. For a new patterned target, require matching paper on the immediate source and an unwritten or verified empty scene. Paper alone never establishes a page binding or permits a write. Keep the existing Blank checks for swipe-only append and visual recovery.
 
 On submission, retain the source page identity and the capture from which the request will be read. Start opening the conversation as soon as those are available. Reuse the normal placement logic for new and existing pages. Carry the selected destination forward with the same request. The source stays the input to the model after the screen changes, including when Reader and Writer share the gesture and routing requires a model call.

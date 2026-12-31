@@ -4,6 +4,7 @@ A person submitting a handwritten question stays on the source page while Buddy 
 
 ## What Changes
 
+- Avoid duplicate page reads while preparing a handwritten question above earlier exchanges on a Local conversation page.
 - Accept handwritten questions on registered portrait notebook paper in the installed native editor. Retain that paper when the editor copies it onto the new conversation page.
 - Read the source identity and capture its pixels as one closed pair on the retained installed native connection.
 - Use the final check of a successful native insertion to start the immediate selection read on that same connection. Still verify the selected page before writing.

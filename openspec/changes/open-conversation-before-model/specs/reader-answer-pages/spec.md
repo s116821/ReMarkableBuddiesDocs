@@ -77,6 +77,13 @@ The separately packaged RM2 3.29 `--stock-notebook-reader` path SHALL attempt th
 - **THEN** the existing conversation opens before the first provider request, preserves its previous turns, and the notebook page count stays the same.
 - **AND** Buddy preserves its existing heading or user edits without inserting a duplicate heading.
 
+#### Scenario: A handwritten question goes above earlier Local exchanges
+
+- **WHEN** Buddy prepares a recognized question on an existing Local conversation page
+- **THEN** it checks selection before starting a new save watch or reuses the watch established when reopening the page after an editor upgrade
+- **AND** it checks the live document, page and order immediately before input without an extra selection read during renderer setup
+- **AND** a different selection or changed transcript prevents the write without losing earlier exchanges
+
 #### Scenario: An exact confirmed insertion already explains the Local adjacent binding
 
 - **WHEN** an immediate Local handwritten reopen already has an inspected insertion binding for the captured source and the confirmed journal entry matches the conversation, document, source, target and original before and after order

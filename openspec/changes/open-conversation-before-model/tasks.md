@@ -1,5 +1,7 @@
 ## Implementation and acceptance
 
+- [x] [Buddy #836](https://github.com/s116821/ReMarkableBuddies/pull/836) passed [hosted Reader checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/52865032962/job/163656082202) at `92b14619`. A reused question checked selection before a new save watch and at input. A reopened conversation with an existing watch needed only the input check. A changed transcript prevented the write.
+- [ ] On RM2, time reused question setup separately from recognition and confirm the new question and answer above previous exchanges.
 - [x] Pair installed native insertion with its immediate selection read. [Buddy #835](https://github.com/s116821/ReMarkableBuddies/pull/835) keeps the separate journaled effect and checks the live page before any write.
 - [x] Verify the immediate read in [hosted runtime checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/52854337754/job/163619737548) at `b422b40f`. The simulated editor used five full checks for insertion and selection. Refusal skipped the read. Interruption before the read and a policy change after it preserved the single successful insertion receipt and withheld selection.
 - [ ] On RM2, measure insertion and selection separately from one physical hold. Verify the heading and answer on the inserted page and unchanged neighboring ink.
