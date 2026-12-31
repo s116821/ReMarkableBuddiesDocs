@@ -1,5 +1,8 @@
 # Acceptance and delivery checklist
 
+- [x] Connect explicit whole-notebook drafts to installed Shared Writer. Cover ordered original pages, excluded Buddy pages, one authored turn, retained source and complete draft after reopen. Refuse incomplete input and show a notice on a writable page.
+- [ ] Verify mixed paper and previously bound pages on a Shared tablet. Keep external export qualification separate.
+
 Historical increment checkboxes are reconciled against their existing exact public
 receipts and paired API delivery in [implementation status](implementation-status.md).
 They are not new current-head test, provider, native or full-feature acceptance.
