@@ -1,5 +1,6 @@
 ## Implementation and acceptance
 
+- [x] Reuse the captured record index across Local page and evidence checks. Extend the reopen scenario to verify an earlier request after a later receipt is saved.
 - [x] Resolve original transaction members directly during Local conversation inspection. Extend existing regression coverage for unrelated history, reopen, changed evidence and ambiguous membership.
 - [ ] Measure the Local page opening on a tablet with saved history. Separate local work from provider time.
 

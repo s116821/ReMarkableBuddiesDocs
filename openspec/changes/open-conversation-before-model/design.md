@@ -4,6 +4,8 @@ The current service captures the source, routes the request, verifies the interp
 
 ## Decisions
 
+For each Local page association or follow-up capture, index the borrowed records once by namespace and record ID. A missing key, a conflicting key and a single deleted record have distinct meanings. Include conflicting versions even when their payload no longer names the conversation. Use the same view for chronology and for each saved request and receipt. Discard the index after that inspection. A subsequent page check takes a fresh snapshot.
+
 Local conversation checks used to locate each original transaction member by scanning every stored revision for its object hash. Keep the revision and transaction memberships with each committed object descriptor in one in-memory index. Rebuild it from the same accepted manifests and records on reopen. Resolve members in manifest order and verify the exact descriptor, revision, bytes and original transaction as before. A missing member or ambiguous transaction still stops the read. This changes neither persistent data nor when the page and evidence are checked.
 
 On Local and Shared handwritten openings, selecting body text and entering the permanent heading form one keyboard operation. Verify the live document, page and order before starting, claim the first write once and check the blank scene. In Shared mode keep the selection pinned, recheck the page after claiming the write and hold the pin through the title. The same checks apply to an eligible unstarted blank page reopened in the same service run.
