@@ -1,5 +1,8 @@
 # Acceptance and delivery checklist
 
+- [x] Show a bound failure reply when handwritten Writer cannot produce a draft. Cover Shared page and notebook failures, including an explicit save request.
+- [ ] On hardware, confirm the failure reply appears below the heading on new and reused pages without obscuring input or earlier turns.
+
 - [x] Connect explicit whole-notebook drafts to installed Shared Writer. Cover ordered original pages, excluded Buddy pages, one authored turn, retained source and complete draft after reopen. Refuse incomplete input and show a notice on a writable page.
 - [x] Route explicit whole-notebook Save through the verified draft and existing destination journal. Cover an unavailable destination without losing the draft or sending a partial note.
 - [ ] Verify mixed paper and previously bound pages on a Shared tablet. Keep external export qualification separate.
