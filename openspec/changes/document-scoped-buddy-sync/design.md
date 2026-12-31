@@ -1,5 +1,11 @@
 # Proposed mechanism and integration boundaries
 
+## Continue after a saved Writer error
+
+For a page or circled request, resolve the capture belonging to that request even if an earlier exchange had another target. A whole-notebook draft has normalized text and may have no matching page capture. In that case the next message can continue the chat without attaching a document or rereading the notebook.
+
+Reuse the saved notice boundary. A failed page or circled draft identifies the failed assistant turn. A whole-notebook failure identifies the failed stage belonging to the latest handwritten request. Keep that revision with the conversation root and verified page text. The editor can recover the draft line while the binding, selected result and earlier text still match. Only a new Submit may start work. A notice cannot authorize saving a previous draft.
+
 ## Writer failure replies
 
 Use the same page binding and input boundary as a normal reply. Local Writer uses the recorded failure root. Shared Writer takes the selection from the acknowledged failure itself, including the last notebook stage. A reopened or competing selection cannot authorize a fresh write. Recheck the current page and selection before submitting the notice. The notice contains the request and a standard explanation, never raw model diagnostics. It has no draft actions and does not start a retry or export.
