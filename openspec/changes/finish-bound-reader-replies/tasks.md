@@ -1,5 +1,9 @@
 ## 1. Bind generation and delivery to the original page
 
+- [ ] Retain canceled Shared handwritten turns on session loss during recognition and generation. Check reopened history, later context and absence of further writes in the existing hosted Reader scenario.
+- [ ] Retain the original typed question as canceled if the Shared session ends during generation. Exercise the first typed answer with a late result.
+- [ ] Verify session loss on the tablet during recognition and handwritten and typed answers. Check that simply leaving the page still allows an answer.
+
 - [x] Apply editor limits to Local handwritten questions on first use and reuse. Extend the opening scenario with a long question containing math and a provider refusal after the heading saves late.
 - [ ] On the RM2, verify the complete long question, About line and reply above older messages. Check a late failure leaves the question visible and preserves the next draft.
 

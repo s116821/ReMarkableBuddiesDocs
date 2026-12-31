@@ -208,6 +208,18 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **WHEN** the request guard detects loss of the owning service or session while the provider is withholding its recognition or answer response
 - **THEN** Reader cancels and joins the provider worker and returns while the response is still withheld. It records the cancellation, preserves the source and any verified interpretation, and publishes neither a preliminary nor a late answer.
 
+#### Scenario: A Shared Reader loses its session during a handwritten request
+
+- **WHEN** the owning session ends during recognition or answer generation and the original document, selection and settings still match
+- **THEN** Shared history SHALL retain the captured input, any verified question and a canceled outcome without another page write
+- **AND** a late result SHALL NOT become an answer in history or in subsequent model context
+- **AND** leaving the page or accepting a replacement message SHALL NOT be treated as session loss
+
+#### Scenario: A Shared Reader loses its session after typed Submit
+
+- **WHEN** the session ends after sending a typed question to the model and the original request and settings still apply
+- **THEN** Reader SHALL keep that question and its canceled outcome in Shared history without typing a notice or accepting a late answer
+
 #### Scenario: Unidentified source at submission
 
 - **WHEN** Buddy cannot identify the source notebook and page at the gesture or Submit, or cannot confirm the destination for that question
