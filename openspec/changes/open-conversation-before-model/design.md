@@ -4,6 +4,8 @@ The current service captures the source, routes the request, verifies the interp
 
 ## Decisions
 
+Local conversation checks used to locate each original transaction member by scanning every stored revision for its object hash. Keep the revision and transaction memberships with each committed object descriptor in one in-memory index. Rebuild it from the same accepted manifests and records on reopen. Resolve members in manifest order and verify the exact descriptor, revision, bytes and original transaction as before. A missing member or ambiguous transaction still stops the read. This changes neither persistent data nor when the page and evidence are checked.
+
 On Local and Shared handwritten openings, selecting body text and entering the permanent heading form one keyboard operation. Verify the live document, page and order before starting, claim the first write once and check the blank scene. In Shared mode keep the selection pinned, recheck the page after claiming the write and hold the pin through the title. The same checks apply to an eligible unstarted blank page reopened in the same service run.
 
 Release the shortcut keys and check for interruption before typing. Keep checking the session, input and installed profile before each character. This avoids a page read between the shortcut and the title. It does not make the keys atomic or detect an independent page change with no input signal mid-operation. On interruption, stop without replay. Blank Start, cursor movement through existing text and subsequent writes keep their separate checks.
