@@ -8,6 +8,8 @@ REM-36 provides immutable records, causal branches, recovery bundles and a bound
 
 ## Scope
 
+Keep the Shared reply field usable when a generated note exceeds the editor limit. A user can ask for a shorter draft from the saved conversation without approving an unseen note for export.
+
 Keep the Shared reply field usable after Writer shows a failed draft. The user can type a new message immediately or return later with an unsent edit.
 
 Show a short reply when Writer cannot generate a requested draft on an open conversation page. Keep the request and earlier exchanges visible, including when reusing an existing page.

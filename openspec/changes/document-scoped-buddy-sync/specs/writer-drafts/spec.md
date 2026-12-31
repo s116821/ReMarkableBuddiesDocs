@@ -1,5 +1,21 @@
 ## ADDED Requirements
 
+### Requirement: Continue from a saved draft that exceeds the display limit
+
+With typed Submit enabled in the installed Shared editor, Buddy SHALL let the user continue a conversation after the editor confirms the short saved-history notice in place of a full Writer draft.
+
+#### Scenario: Ask for a shorter note
+
+- **WHEN** a handwritten or typed request produces a draft too large to display
+- **THEN** keep the full Markdown and allow a new message on the same page, including after reopening with an unsent edit
+- **AND** use the exact retained draft for a supported refinement, counting only the surrounding messages against the Writer history allowance while preserving the overall request limits
+
+#### Scenario: Save after seeing only a notice
+
+- **WHEN** the latest Writer result on the page is a saved-history notice
+- **THEN** a later Save command SHALL NOT export the undisplayed draft or an older visible draft
+- **AND** a changed result, page binding or earlier transcript SHALL invalidate the saved input line
+
 ### Requirement: Continue a Shared conversation after a failed draft
 
 In the installed editor with typed Submit enabled, a saved Writer failure SHALL leave the input line available for an explicit new message on the same Buddy page, including after returning to the notebook.
