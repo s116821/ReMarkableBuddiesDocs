@@ -4,6 +4,8 @@
 - [ ] Implement closed domain4/family6/contract-v5 with exhaustive ordinary/selected admission including selected receive/restore.
 - [ ] Implement one-lease preparation-aware product startup, original interrupted recovery, legacy-sync exclusion and carried first-absence witness/allowance.
 - [ ] Implement bounded target geometry, deterministic original-frame masking and exact retained-source resolver.
+- [ ] Prepare each row of a circled note once. Compare the selected pixels against the original point test, including horizontal edges, concave outlines and overlapping regions. Preserve the exact masked PNG, coverage and cancellation behavior.
+- [ ] On a tablet, use a circle with an arrow pointing from a separate handwritten question. Compare the saved outline with the ink, then check that a circled-only draft uses the subject without copying the request. Measure preparation separately from handwriting recognition.
 - [ ] Connect real Reader analysis/verification to atomic target/user/root/receipt persistence with About in actual serialization/history.
 - [ ] Connect typed target inheritance, explicit subject correction/retarget, retained revision/media closure and cleanup/archive/restore.
 - [ ] Connect actual stored-target Writer command to existing handwriting normalization, regional Generated draft and target-specific provenance.
