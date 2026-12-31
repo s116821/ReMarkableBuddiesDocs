@@ -1,5 +1,13 @@
 # Proposed mechanism and integration boundaries
 
+## Continue from a long draft
+
+When the full note will not fit, keep its Markdown and show the existing short history notice. Use the same saved input line as other replies, tied to the exact generated turn, conversation and page text. This works both for a source gesture and for a typed request. An unconfirmed write cannot enable input through this path.
+
+Resolve the latest local Writer result again on Submit and reopen. Keep its existing refinement scope and source rules. A history notice grants no reviewed Save, even if an older note is still visible below it. Existing explicit direct export requests keep their own outcome.
+
+The selected draft can be larger than the 16 KiB allowance for earlier messages. For a typed refinement, charge the exact selected draft against the existing draft limit and count the remaining messages against the history limit. Preserve the full transcript within the existing 24 KiB conversation window and 96 KiB encoded request limit.
+
 ## Continue after a saved Writer error
 
 For a page or circled request, resolve the capture belonging to that request even if an earlier exchange had another target. A whole-notebook draft has normalized text and may have no matching page capture. In that case the next message can continue the chat without attaching a document or rereading the notebook.

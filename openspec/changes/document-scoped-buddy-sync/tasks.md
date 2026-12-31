@@ -1,5 +1,8 @@
 # Acceptance and delivery checklist
 
+- [x] Keep the input line after confirmed long-draft notices for handwritten and typed requests. Include regression cases for an unsent edit, the draft used for refinement, changed history and Save without a displayed draft.
+- [ ] On a Shared tablet, ask for a shorter version after the history notice, then verify Return displays the new exchange above the notice without exporting anything.
+
 - [x] Keep Shared input available after a saved failure for page, circled and whole-notebook drafts. Include coverage for a new Submit, preservation of an unsent edit on return, and rejection of stale results and Save against the notice.
 - [ ] On a Shared tablet, return to the saved failure, finish the unsent message and press Return. Check that one new turn appears above the failure and earlier turns.
 
