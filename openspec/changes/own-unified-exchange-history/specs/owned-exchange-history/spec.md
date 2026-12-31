@@ -28,3 +28,9 @@ Native exchange Undo/Redo SHALL consume an actual current platform-owned present
 #### Scenario: Restart or restored replacement history
 - **WHEN** a process restarts or a newer/restored aggregate replaces the prior history
 - **THEN** old native grants cannot be recreated from stored bindings or modeled receipts, and interrupted effects cannot resurrect stale content or duplicate an external side effect.
+
+#### Scenario: Undo a Shared answer just saved on this tablet
+- **WHEN** the current editor confirms a new handwritten or typed Reader exchange in a Shared document on this tablet and the same visit, selected answer and visible page still match
+- **THEN** the usual Undo and Redo gestures SHALL remove and restore only that exchange, preserving the draft, earlier conversation and next Submit without changing synchronized history.
+- **AND** installing a competing version before dispatch SHALL invalidate the grant even if the conversation root is unchanged.
+- **AND** imported records, reopening the page, failure notices and independent draft saves SHALL NOT arm a history action.
