@@ -2,6 +2,7 @@
 
 - [x] [Buddy #839](https://github.com/s116821/ReMarkableBuddies/pull/839) passed [hosted Reader checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/52895537456/job/163757825941) at `ae3254b6`. Reopening Shared history confirmed that Buddy kept the handwriting and any verified question. A late result caused no edit and stayed out of future model context. The typed check also kept the submitted question and discarded a late answer.
 - [ ] Verify session loss on the tablet during recognition and handwritten and typed answers. Check that simply leaving the page still allows an answer.
+- [x] [Hosted checks at `37982c85`](https://github.com/s116821/ReMarkableBuddies/actions/runs/52908538775/job/163800319533) verified [Shared recovery](https://github.com/s116821/ReMarkableBuddies/pull/841) using a modeled editor and provider. With the saved question available, reopening rejected changed history, accepted one new Submit, excluded the canceled exchange from the request and kept the old question below the new answer.
 
 - [x] Apply editor limits to Local handwritten questions on first use and reuse. Extend the opening scenario with a long question containing math and a provider refusal after the heading saves late.
 - [ ] On the RM2, verify the complete long question, About line and reply above older messages. Check a late failure leaves the question visible and preserves the next draft.

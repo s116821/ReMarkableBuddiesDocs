@@ -8,6 +8,8 @@ Use the existing request guard to detect loss of the service or session during a
 
 If the original selection, document and settings still match, retain the captured input, any verified question and a canceled outcome together. A cancellation record belongs to history alone. It cannot authorize a page edit or supply a model answer to the next turn.
 
+When a typed question was already saved, reuse the editor's verified input boundary with the new canceled reply revision. Reopening must match the local binding, latest conversation revision, page placement and saved transcript. The cache carries no message text. A new draft still requires explicit Submit. A canceled first typed question leaves a blank chat without a document source.
+
 ## Local handwritten questions
 
 Use the size of the actual editor insertion, including the About line when it fits. Reserve 2,048 bytes of transcript space for a reply on first use and reuse. Check the complete exchange again when the reply arrives. The 512-character limit applies only to simulated keystrokes. Recognition limits stay unchanged.
