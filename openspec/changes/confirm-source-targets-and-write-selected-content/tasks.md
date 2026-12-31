@@ -18,6 +18,8 @@
 - [ ] Verify the selected stock current-page draft through the shared hold, exact retained source and adjacent conversation. Keep physical readback and the remaining selected Writer scopes open until exercised.
 - [x] Verify the native Shared gesture with a scripted model on the [hosted preview](https://github.com/s116821/ReMarkableBuddies/actions/runs/52540577580/job/162557287671). On first use and return, check the original capture, one interpretation, masked normalization and draft, one About label, and both exchanges after reopening the Store. A missing or ambiguous circle produces no whole-page draft or export. Handwritten reuse works with the typing shortcut off.
 - [ ] Verify the native Shared circled draft on supported hardware, including visible scope and unchanged earlier history.
+- [x] Route explicit native Shared page and circled Save requests through the existing selected note export and display the outcome. Add hosted coverage for draft-only behavior and an unavailable destination.
+- [ ] Verify a handwritten Save on a supported tablet with a configured test destination. Check the note contents, association and visible result on a new and a reused conversation page.
 - [ ] Finish remaining native and selected Writer routes without narrowing pre-1.0 obligations.
 - [ ] Sync actually completed canonical specs and archive only after all corresponding acceptance in the same paired delivery.
 - [ ] Implement selected format6 ordinary target archives and generation-local plan-bound restore provenance while preserving format4 encoding/admission and exact global-receipt compatibility.

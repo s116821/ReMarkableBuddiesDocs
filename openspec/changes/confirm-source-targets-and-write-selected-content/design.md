@@ -243,3 +243,9 @@ one-user/About history and immutable released-at budgets for the next review.
 ## Native Shared circled draft
 
 On an ordinary installed Shared gesture in a target-enabled Store, resolve `writer-circled` and one clear target in the same handwriting interpretation. Use the existing verified source capture and binding. Mask the captured pixels to the target before Writer normalization and drafting. Keep the draft and one About label on the same conversation whether it is newly opened or reopened. A missing or ambiguous target leaves the page-wide draft and export paths unused. The installed Writer queue and separate stock notebook route keep their existing admission.
+
+## Explicit handwritten Save in a Shared notebook
+
+Use the same interpretation to distinguish an explicit Save from a draft. For a circled Save, derive the export footprint from the original native capture's document, page, pixels and single confirmed outline. Use the page identity for a whole-page note. Preserve the user's choice to update the associated note or save a separate one.
+
+Only a fresh draft for the opened conversation can start the existing Shared export operation. Check the bound page again before dispatch. Reuse the destination settings, selected document and preference checks, and recovery journal. Show the result alongside the draft or its short history notice. Keep the draft if the destination is unavailable. Reopening or replaying an exchange cannot send it again.
