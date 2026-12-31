@@ -1,5 +1,22 @@
 ## ADDED Requirements
 
+### Requirement: Continue a Shared conversation after a failed draft
+
+In the installed editor with typed Submit enabled, a saved Writer failure SHALL leave the input line available for an explicit new message on the same Buddy page, including after returning to the notebook.
+
+#### Scenario: Continue above a saved error
+
+- **WHEN** Writer shows a page, circled or whole-notebook generation failure and the editor confirms the saved text
+- **THEN** preserve any unsent text above the failure and earlier exchanges
+- **AND** allow a fresh Submit from the matching conversation without automatically retrying the failed request
+- **AND** use the failed request's own page capture for a page or circled request, allowing conversation alone after a notebook failure when no matching capture exists
+
+#### Scenario: A notice is the most recent reply
+
+- **WHEN** the saved page shows a Writer failure above an older draft
+- **THEN** the failure SHALL NOT authorize saving the older draft
+- **AND** a changed history, binding or failed result SHALL invalidate that saved input boundary
+
 ### Requirement: Explain a failed handwritten draft on its conversation page
 
 Writer SHALL use the bound conversation page for a short failure reply when generation fails for a page, circled selection or whole notebook.

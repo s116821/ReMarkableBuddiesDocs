@@ -1,5 +1,8 @@
 # Acceptance and delivery checklist
 
+- [x] Keep Shared input available after a saved failure for page, circled and whole-notebook drafts. Include coverage for a new Submit, preservation of an unsent edit on return, and rejection of stale results and Save against the notice.
+- [ ] On a Shared tablet, return to the saved failure, finish the unsent message and press Return. Check that one new turn appears above the failure and earlier turns.
+
 - [x] Show a bound failure reply when handwritten Writer cannot produce a draft. Cover Shared page and notebook failures, including an explicit save request.
 - [ ] On hardware, confirm the failure reply appears below the heading on new and reused pages without obscuring input or earlier turns.
 
