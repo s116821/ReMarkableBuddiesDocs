@@ -8,6 +8,8 @@ REM-36 provides immutable records, causal branches, recovery bundles and a bound
 
 ## Scope
 
+Show a short reply when Writer cannot generate a requested draft on an open conversation page. Keep the request and earlier exchanges visible, including when reusing an existing page.
+
 - Support explicit whole-notebook Writer drafts and requested saves from a Shared notebook on the tablet, using its existing conversation and verified original pages.
 
 - Explicit local-only, isolated device backup and selected shared-group modes, with distinct identities and namespaces. Manager-to-tablet control and restore use hardwired transport; internet access for optional cloud storage remains allowed.

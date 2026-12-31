@@ -1,5 +1,9 @@
 # Proposed mechanism and integration boundaries
 
+## Writer failure replies
+
+Use the same page binding and input boundary as a normal reply. Local Writer uses the recorded failure root. Shared Writer takes the selection from the acknowledged failure itself, including the last notebook stage. A reopened or competing selection cannot authorize a fresh write. Recheck the current page and selection before submitting the notice. The notice contains the request and a standard explanation, never raw model diagnostics. It has no draft actions and does not start a retry or export.
+
 ## Whole-notebook drafts in a Shared conversation
 
 Open the adjacent conversation before interpretation. Only an explicit whole-notebook draft or save request admits the original notebook for processing. Use the captured page as the source anchor and the verified order after opening. Identify Buddy pages from the selected document, including the current conversation. Exclude those pages from the ordered saved originals and reuse the installed notebook renderer and recognition batches.

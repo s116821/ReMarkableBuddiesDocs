@@ -1,5 +1,21 @@
 ## ADDED Requirements
 
+### Requirement: Explain a failed handwritten draft on its conversation page
+
+Writer SHALL use the bound conversation page for a short failure reply when generation fails for a page, circled selection or whole notebook.
+
+#### Scenario: The provider fails or returns an unusable draft
+
+- **WHEN** the failure is newly recorded for the current request and the conversation page is still writable
+- **THEN** show the request and a concise explanation under the heading, above older exchanges
+- **AND** if the request cannot be displayed, show just the explanation when it fits
+- **AND** omit provider details and draft actions, even when the user asked to save the result
+
+#### Scenario: Ownership changes before delivery
+
+- **WHEN** the request is canceled, publication is uncertain, or the page or selection no longer matches
+- **THEN** do not write a failure reply to a different turn or page
+
 ### Requirement: Generate a draft from a complete Shared notebook
 
 An explicit handwritten whole-notebook draft request SHALL use the existing bound conversation and all verified original pages in order. Ordinary questions SHALL keep their existing source scope.
