@@ -8,6 +8,8 @@ REM-36 provides immutable records, causal branches, recovery bundles and a bound
 
 ## Scope
 
+Let users revise a whole-notebook draft from the same Shared conversation. Use the saved notebook and the exact prior draft, including after the short history notice. Keep export separate.
+
 Keep the Shared reply field usable when a generated note exceeds the editor limit. A user can ask for a shorter draft from the saved conversation without approving an unseen note for export.
 
 Keep the Shared reply field usable after Writer shows a failed draft. The user can type a new message immediately or return later with an unsent edit.

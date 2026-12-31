@@ -1,5 +1,11 @@
 # Proposed mechanism and integration boundaries
 
+## Revise a whole-notebook note from the reply field
+
+Route the submitted request by its retained source. A whole-notebook draft already has an ordered archive and a notebook generation plan. Reuse the notebook refinement path with the selected archive, original guidance and prior Markdown. Supply the surrounding conversation once. Do not read the open notebook again or start a second user turn.
+
+Use the current editor claim through publication. Check the notebook result against the same document, page binding and exchange before showing it. A changed selection cannot start a new request from the old claim. Only a complete displayed draft permits a subsequent reviewed Save.
+
 ## Continue from a long draft
 
 When the full note will not fit, keep its Markdown and show the existing short history notice. Use the same saved input line as other replies, tied to the exact generated turn, conversation and page text. This works both for a source gesture and for a typed request. An unconfirmed write cannot enable input through this path.

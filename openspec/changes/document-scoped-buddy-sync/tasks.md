@@ -1,5 +1,8 @@
 # Acceptance and delivery checklist
 
+- [x] Route a typed revision of a Shared notebook draft through the saved archive. Cover the original input, a single exchange, a fresh result, a stale selection and separate Save.
+- [ ] On a Shared tablet, reopen the conversation and ask for a shorter version with Return. Confirm the revised note appears above the earlier draft and nothing is exported.
+
 - [x] Keep the input line after confirmed long-draft notices for handwritten and typed requests. Include regression cases for an unsent edit, the draft used for refinement, changed history and Save without a displayed draft.
 - [ ] On a Shared tablet, ask for a shorter version after the history notice, then verify Return displays the new exchange above the notice without exporting anything.
 

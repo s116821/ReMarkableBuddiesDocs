@@ -1,5 +1,20 @@
 ## ADDED Requirements
 
+### Requirement: Revise a Shared whole-notebook draft on its conversation page
+
+Shared Writer SHALL let the user refine a saved whole-notebook draft from its bound reply field without repeating capture or requesting export.
+
+#### Scenario: Revise the most recent notebook draft
+
+- **WHEN** the user submits a refinement after a displayed whole-notebook draft or its saved-history notice
+- **THEN** use the original notebook archive and prior draft, preserve the submitted message once and show the new note above the earlier exchange
+- **AND** require a separate Save decision for the revised draft
+
+#### Scenario: The saved selection changes
+
+- **WHEN** the submitted revision no longer points to the current selected notebook and draft
+- **THEN** do not use the stale request to publish a revision or update the page
+
 ### Requirement: Continue from a saved draft that exceeds the display limit
 
 With typed Submit enabled in the installed Shared editor, Buddy SHALL let the user continue a conversation after the editor confirms the short saved-history notice in place of a full Writer draft.
