@@ -1,7 +1,6 @@
 ## 1. Bind generation and delivery to the original page
 
-- [ ] Retain canceled Shared handwritten turns on session loss during recognition and generation. Check reopened history, later context and absence of further writes in the existing hosted Reader scenario.
-- [ ] Retain the original typed question as canceled if the Shared session ends during generation. Exercise the first typed answer with a late result.
+- [x] [Buddy #839](https://github.com/s116821/ReMarkableBuddies/pull/839) passed [hosted Reader checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/52895537456/job/163757825941) at `ae3254b6`. Reopening Shared history confirmed that Buddy kept the handwriting and any verified question. A late result caused no edit and stayed out of future model context. The typed check also kept the submitted question and discarded a late answer.
 - [ ] Verify session loss on the tablet during recognition and handwritten and typed answers. Check that simply leaving the page still allows an answer.
 
 - [x] Apply editor limits to Local handwritten questions on first use and reuse. Extend the opening scenario with a long question containing math and a provider refusal after the heading saves late.
