@@ -78,7 +78,7 @@ The ordinary source, its neighbor and a newly inserted page can each have no sav
 
 ### Display format for an already-open Local page
 
-On the already-open Local answer path, select the display format from the binding verified at entry. Renderer setup can use that format without another full history inspection. Revalidate the binding after receipt and prefix handling as before. Preserve the live target and identity checks and keep the original binding creation path for other routes.
+For a Local heading, a handwritten question or an append below either, read the page binding and conversation root together. Verify the exact opening receipt and binding revision, the root's link back to the page and any required result revision. These two records suffice to select the display format. After renderer setup and prefix readback, inspect the full current association and its stored evidence before input. An unchanged in-memory index alone cannot establish that the referenced files are intact. Preserve the live page, order, session and first-write checks. Other routes keep their existing placement and binding checks.
 
 ### Reopening an adjacent conversation
 
