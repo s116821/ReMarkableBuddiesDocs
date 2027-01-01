@@ -1,5 +1,8 @@
 ## 1. Bind generation and delivery to the original page
 
+- [x] Preserve the saved Local question across a committed cancellation. Extend the existing first-Submit scenario with a changed transcript and a fresh draft on the unchanged conversation.
+- [ ] On the tablet, interrupt a Local answer after the typed question saves, reopen the conversation and submit a different question. Check that only the new request runs.
+
 - [x] [Keep Return available](https://github.com/s116821/ReMarkableBuddies/pull/860) after a typed provider failure in Local and Shared. Extend the existing cases with an unsent draft and a fresh Submit.
 - [x] Restore input after a Shared clarification. Extend the disabled Reader scenario to reject changed history, a stale notice and a Save against an earlier note.
 - [ ] On the tablet, type the next message during a failed answer and submit it once. Reopen a Shared page after Buddy asks which draft to save. Verify the next reply and confirm that no export occurred.
