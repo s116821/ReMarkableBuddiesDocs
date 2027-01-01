@@ -1,5 +1,11 @@
 ## Context
 
+### Local questions about the displayed note
+
+The editor can display a Writer draft while its saved turn remains Generated. Use the already inspected conversation and the submitted page to match the latest draft by its revision and displayed text, or by the full request and projected note on a stock page. Use the saved turn in chronological position for the Reader request. Transcription of the screen would lose formatting and could introduce unrelated annotations.
+
+The draft is a separate, bounded Writer input alongside the existing history allowance. Keep the encoded request limit. The Writer refinement path already supplies the draft separately. Do not duplicate it, change the ordinary source association, or give a question permission to export.
+
 [Composed memory admission](../archive/2026-11-05-compose-selected-reader-memory/composed-memory-admission.md) binds selected Reader and memory pins before draft publication. The delivered host startup and history and selected publication contracts retain separate ownership.
 
 REM-37 supplies durable conversation context on accepted REM-36 storage. Current Reader orchestration captures an overview and derives detail images for proposal and independent verification; native undo ownership is process-local. REM-9 already guards capture, provider waits, navigation and keyboard output. REM-25 owns native page acquisition and its device-local recovery journal. Its static firmware inspection identifies a possible explicit page UUID argument but proves no runtime insertion or persistence semantics.

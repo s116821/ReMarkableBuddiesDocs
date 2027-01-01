@@ -4,6 +4,8 @@ Reader currently retains only process-local undo ownership, so a restart cannot 
 
 ## What Changes
 
+- Let a typed Reader question refer to the latest Writer draft shown in the same Local conversation, including after a refinement and reopen.
+
 - Compose selected subject memory with Reader draft publication through [one ordered admission set](../archive/2026-11-05-compose-selected-reader-memory/composed-memory-admission.md). Keep installed acquisition, native effects and the REM-24 live semantic gate separate.
 
 - Propose the REM-52-coordinated existing Receipt/OutcomeFact schema-2 migration,
