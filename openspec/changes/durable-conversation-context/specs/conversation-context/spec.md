@@ -8,6 +8,7 @@ When a typed request creates a new note from the Local conversation, Writer SHAL
 
 - **WHEN** the conversation contains the handwritten question “What is this?” about `24 / 6` and the answer “Four”, and the user types “Make a note about that”
 - **THEN** the Writer request includes the recognized expression linked to the overview and its turn, with no image sent again to Writer
+- **AND** the original interpreted mark on that same capture keeps its subject when inherited by the typed request
 
 #### Scenario: No eligible subject
 
