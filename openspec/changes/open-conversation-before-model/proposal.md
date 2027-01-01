@@ -4,6 +4,7 @@ A person submitting a handwritten question stays on the source page while Buddy 
 
 ## What Changes
 
+- Avoid reading the whole Local conversation twice to show the heading, a handwritten question or an answer below it. Check the two ownership records during setup and verify the complete history before input.
 - Resolve each original conversation transaction from its own committed record references. Opening a page should not search all stored revisions once per transaction member.
 - Reuse the current conversation's record index to check the page binding and saved exchanges. Avoid copying the captured history again when preparing a reply.
 - Enter the fixed heading on an eligible blank Local or Shared conversation page in one guarded keyboard operation before handwriting recognition.
