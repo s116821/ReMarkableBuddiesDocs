@@ -4,6 +4,8 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 
 ## What Changes
 
+- Let a Local handwritten question finish saving after the answer arrives while the user is away. Deliver the retained answer on return to the unchanged conversation.
+
 - Keep a canceled turn in Shared history when the Reader session ends during handwriting recognition or a handwritten or typed answer. Leave the notebook as it was when the session ended.
 - Let the user send a new message after reopening a Local or Shared page that still shows the canceled typed question.
 

@@ -105,6 +105,13 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **WHEN** the user returns to A after Reader saved its reply while B was open, and the adapter verifies the current visit and unchanged destination
 - **THEN** Reader delivers the saved reply once to the original exchange using the current visit, without another model call or user action. A duplicate notification has no effect. An unverified destination, incompatible edit or uncertain prior write leaves the reply pending or in reconciliation.
 
+#### Scenario: The Local question saves after the answer arrives while away
+
+- **WHEN** the installed Local Reader has submitted the handwritten question, lost the foreground and retained the answer before any answer edit or confirmation of the question save
+- **THEN** the original save watch MAY attach proof of the exact question save to that same answer while the original binding, conversation, question and answer revisions remain current
+- **AND** only a verified visit to the matching unchanged page SHALL allow the usual one-time delivery. The save alone SHALL NOT send input, call the model or mark delivery complete.
+- **AND** a changed scene, uncertain prior edit or superseded turn SHALL NOT gain permission to write from a late save
+
 #### Scenario: The editor replaces the saved scene after a reply is written on return
 
 - **WHEN** the installed Local or Shared editor has received a stored reply or failure notice on its original conversation page on return and moves aside the old scene before writing the replacement

@@ -1,5 +1,8 @@
 ## 1. Bind generation and delivery to the original page
 
+- [x] Keep the original Local question watch after leaving during answer generation. Cover late save, changed history, stale question revisions and refusal to replay an uncertain edit.
+- [ ] On the RM2, leave after a handwritten question appears. Confirm that the answer appears once on return after a late save and the other notebook stays unchanged.
+
 - [x] Preserve the saved Local question across a committed cancellation. Extend the existing first-Submit scenario with a changed transcript and a fresh draft on the unchanged conversation.
 - [ ] On the tablet, interrupt a Local answer after the typed question saves, reopen the conversation and submit a different question. Check that only the new request runs.
 

@@ -146,6 +146,10 @@ A later accepted Submit may arrive while the earlier question is still generatin
 
 ### Delivery after the user returns
 
+Leaving a Local conversation can cause the editor to save the question after Buddy has already received the answer. Keep the answer in history immediately. If the question was submitted and no answer edit began, keep its original save watch in the running service. Use the existing save event to check the exact staged question, heading and earlier conversation on the original page. Attach the saved revision only while the original binding, question, retained answer and conversation revision are current. A late save supplies evidence for the usual return check. It cannot write to a page or mark the answer delivered.
+
+Keep at most one such watch. A mismatched save, lost watch, superseding request or restart must leave the answer in history without inferring a save. No timer, extra model call or repeated edit is needed.
+
 The installed Reader listens for a change of selected page and checks the current visit once at startup. The optional Submit shortcut controls sending new drafts only. A visit can finish a saved reply without sending a new question or calling the model.
 
 If the user leaves during recognition, the new page may have saved only its permanent heading. Keep the digest from the exact heading save with the original question and binding revisions only when question input has not started. On return to that same unchanged heading, insert the missing exchange in one edit, including the original source description when available. Use the existing reply claim, live text check and save confirmation. A blank page, a heading guessed from appearance or a missing save supplies no evidence.
