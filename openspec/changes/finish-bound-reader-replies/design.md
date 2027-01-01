@@ -2,13 +2,15 @@
 
 Buddy captures a marked source page and opens or reuses an adjacent conversation page before asking the model. Its foreground writer sends input to the page on screen, which can change while the model is answering.
 
-## Shared session loss
+## Session loss
 
 Use the existing request guard to detect loss of the service or session during a provider call. Leaving the page keeps the request alive. An accepted replacement message follows the existing continuation rules.
 
 If the original selection, document and settings still match, retain the captured input, any verified question and a canceled outcome together. A cancellation record belongs to history alone. It cannot authorize a page edit or supply a model answer to the next turn.
 
 When a typed question was already saved, reuse the editor's verified input boundary with the new canceled reply revision. Reopening must match the local binding, latest conversation revision, page placement and saved transcript. The cache carries no message text. A new draft still requires explicit Submit. A canceled first typed question leaves a blank chat without a document source.
+
+In Local mode, a confirmed cancellation advances the conversation revision even though the tablet still shows the same question. Save the input boundary against that exact revision using the question the editor already verified. Keep the canceled request out of the next answer. The cache grants no page edit, retry or Undo. A newer submission owns its own input.
 
 ## Local handwritten questions
 

@@ -232,6 +232,12 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **WHEN** the session ends after sending a typed question to the model and the original request and settings still apply
 - **THEN** Reader SHALL keep that question and its canceled outcome in Shared history without typing a notice or accepting a late answer
 
+#### Scenario: Reopen a Local conversation after a canceled typed answer
+
+- **WHEN** Buddy verifies a typed question on the original page, records the cancellation during generation and later reopens the same page
+- **THEN** Buddy SHALL accept a new explicit Submit above that question without retrying the canceled turn, using it as answer context or writing a notice
+- **AND** a changed transcript, page binding or conversation revision SHALL invalidate the saved input boundary
+
 #### Scenario: Continue from the saved question after session loss
 
 - **WHEN** a user reopens the same Shared page with the verified typed question still visible after session loss
