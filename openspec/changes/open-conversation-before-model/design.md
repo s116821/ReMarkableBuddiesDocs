@@ -78,7 +78,9 @@ The ordinary source, its neighbor and a newly inserted page can each have no sav
 
 ### Display format for an already-open Local page
 
-For a Local heading, a handwritten question or an append below either, read the page binding and conversation root together. Verify the exact opening receipt and binding revision, the root's link back to the page and any required result revision. These two records suffice to select the display format. After renderer setup and prefix readback, inspect the full current association and its stored evidence before input. An unchanged in-memory index alone cannot establish that the referenced files are intact. Preserve the live page, order, session and first-write checks. Other routes keep their existing placement and binding checks.
+For a Local heading, a handwritten question or an append below either, read the page binding and conversation root together. Verify the exact opening receipt and binding revision, the root's link back to the page and any required result revision. These two records suffice to select the display format. After renderer setup and prefix readback, verify that the full association is current and recheck any stored evidence before input. An unchanged in-memory index alone cannot establish that the referenced files are intact. Preserve the live page, order, session and first-write checks. Other routes keep their existing placement and binding checks.
+
+The first heading on a newly created Local page can use the full inspection already made after binding. Start watching the store index before that inspection. Only an empty conversation containing its root, binding and plain receipts has no external request evidence to reread. After setup, confirm that the index has stayed unchanged. Any publication, even for a different conversation, requires a fresh inspection. The watch ends with this heading. Recovered and reopened pages, questions and answers still use the full check.
 
 ### Reopening an adjacent conversation
 

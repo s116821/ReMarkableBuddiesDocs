@@ -65,6 +65,7 @@
 - [x] Verify the immediate Local pre-swipe reuse with Store snapshot contention and installed reopening controls. The [Buddy #792 hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/52423831203/job/162166359332) passed the coupled snapshot and modeled blank reopen, interrupted binding recovery, bound navigation and adapter-update cases. [Source review](https://github.com/s116821/ReMarkableBuddies/pull/792) covered exact destination identity and the full lookup when reuse proof is unavailable. Hardware and timing were not measured.
 - [ ] Verify the full set of binding revision and live page refusal cases, other and unresolved insertion attempts, and direct rendering controls.
 - [x] Check the two ownership records when preparing the Local heading, question and append. Verify full history after setup and cover stale replies and deleted page bindings.
+- [x] Reuse the full inspection for the first heading on a newly created Local page with only opening records. Cover an intervening publication and the separate checks on later writes.
 - [ ] On RM2, time the heading, question and answer separately and check the saved page after a new opening and reuse.
 - [ ] On RM2, measure a repeated Local hold reopening the original adjacent conversation and confirm the saved reply stays on that page.
 - [ ] Sync the verified requirements into the canonical specs and archive this change with its implementation delivery.

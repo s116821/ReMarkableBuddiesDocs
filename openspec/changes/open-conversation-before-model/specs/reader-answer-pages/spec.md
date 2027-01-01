@@ -106,6 +106,12 @@ The separately packaged RM2 3.29 `--stock-notebook-reader` path SHALL attempt th
 - **AND** before input Buddy SHALL verify the current full association and its stored evidence after setup and any prefix readback. A changed binding, stale result, mismatched prefix or invalid evidence prevents input.
 - **AND** these records alone SHALL NOT authorize input or replace the live page and order checks
 
+#### Scenario: First heading immediately after creating a Local page
+- **WHEN** Buddy has fully inspected a newly bound page with no turns and only the root, binding and receipts without marked questions or admitted requests
+- **THEN** Buddy MAY reuse that inspection for the heading only if the store index is unchanged from before inspection through renderer setup
+- **AND** any intervening publication SHALL require another full inspection before input
+- **AND** the live destination, order and first-write checks SHALL still apply
+
 #### Scenario: A Local conversation shares storage with unrelated notebooks
 
 - **WHEN** Buddy checks original transaction evidence before reusing a conversation
