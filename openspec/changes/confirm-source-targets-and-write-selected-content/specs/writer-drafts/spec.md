@@ -1,5 +1,19 @@
 ## ADDED Requirements
 
+### Requirement: One highlighted passage can identify a note source
+
+For a handwritten note request in Local or Shared, Writer SHALL accept one
+clearly indicated highlighted passage without requiring a surrounding circle.
+Writer SHALL use the existing regional mask and show the selected subject in About.
+
+#### Scenario: Draft from a highlight
+- **WHEN** the user asks for a note on one clearly highlighted passage
+- **THEN** Writer SHALL draft only from that passage, exclude the request ink and leave the draft in Buddy
+
+#### Scenario: The named mark is absent or ambiguous
+- **WHEN** only printed shading is visible, the named kind of mark is missing or the request does not identify one clear region
+- **THEN** Buddy SHALL report the missing selection on an admitted conversation page without drafting from the page, reusing a prior mark or exporting
+
 ### Requirement: Circled-only retained-source generation
 The existing stored-target Writer command SHALL resolve exact ready target/frame/media, derive the deterministic original-frame region mask, normalize it through the existing complete-image handwriting path with one frozen context, and retain RegionSource proof. Only regional source units SHALL constitute requested coverage. Refine SHALL retain the draft original target/version after later retarget.
 

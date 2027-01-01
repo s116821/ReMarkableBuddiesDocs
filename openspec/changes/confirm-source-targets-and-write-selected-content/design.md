@@ -1,3 +1,16 @@
+## Highlighted passages in handwritten requests
+
+Reader and Writer share a page interpretation. Ask for the boundary of the
+passage the user marked, including a single highlight without a circle.
+Use the existing regional intents and mask in both Local and Shared notebooks.
+The internal name `writer-circled` describes the scope, regardless of the pen used.
+
+Honor the mark the user names. If the request names a circle and only a
+highlight exists, ask for a clearer selection. Treat printed shading, an
+uncertain association and several disconnected regions the same way. Keep
+the original request separate from the selected pixels. A mark alone grants
+no permission to export.
+
 ## Closed data and preparation
 
 Allocate domain schema4 for SourceTarget/RegionSource values in Source and

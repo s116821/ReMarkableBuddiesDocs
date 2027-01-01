@@ -1,5 +1,15 @@
 ## ADDED Requirements
 
+### Requirement: Explicit Save from a highlighted passage
+
+Writer SHALL preserve the selected source scope for an explicit handwritten
+Save of one deliberate highlight in Local and Shared.
+
+#### Scenario: Save one highlighted passage without a circle
+- **WHEN** the user explicitly requests Save of one clear highlighted passage to the configured destination
+- **THEN** the regional Save path SHALL use the exact highlighted footprint and existing destination checks
+- **AND** a request for review first SHALL produce only a draft
+
 ### Requirement: Target-specific note scope and About
 Writer SHALL retain a logical document-plus-stable-target scope distinct from page/notebook, exact regional source revision and escaped About in its prepared/exported body. Later Refine/Export SHALL reuse existing deliberate identities/recovery and backend correlation; retarget SHALL not update an unrelated target note.
 
@@ -9,7 +19,7 @@ Writer SHALL retain a logical document-plus-stable-target scope distinct from pa
 
 ### Requirement: Explicit handwritten Save in a Shared notebook
 
-Buddy SHALL use the configured note destination only for an explicit Save of the current page or one clearly identified circled selection. It SHALL retain the draft and report the save outcome on the bound conversation page, including when only a short notice fits.
+Buddy SHALL use the configured note destination only for an explicit Save of the current page or one clearly identified circled or highlighted selection. It SHALL retain the draft and report the save outcome on the bound conversation page, including when only a short notice fits.
 
 #### Scenario: Save to the associated note or a separate note
 
