@@ -246,6 +246,8 @@ The matching RM2 editor can offer up to 4,096 UTF-8 bytes on Return. Before reta
 
 If no output method can reproduce the question, leave the draft editable in its original position. Keep the listener available for a new explicit Submit after an edit. Do not truncate, reword, substitute characters or send the draft automatically. The earlier reply keeps its existing authority and safeguards.
 
+The Shared editor can offer a correction before its previous draft disappears from the saved page. Compare the saved page with the original heading, transcript and ink. If only the draft differs from the offer, discard that offer and keep the original input boundary for a fresh Return. Do not infer which draft is newer. A save alone cannot send either version. An answer that finished during the check still belongs to the original question. Never start a new wait just to look for a queued Return after generation, or reopen a submission already committed to the store.
+
 For a typed conversation, pass the entire accepted request to memory, including a Writer request routed from the same field. Use the 4,096-byte composer limit in both storage modes. A term near the end can decide which fact is relevant. Keep the 2,048-byte limit on separate inspection queries and other inputs. Preserve the document scope, match count, context bytes, source retrieval and model budgets. Never shorten a question or silently omit enabled memory.
 
 ## Save continuity before the typed answer request

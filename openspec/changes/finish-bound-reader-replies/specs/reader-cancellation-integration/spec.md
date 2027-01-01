@@ -62,6 +62,13 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **AND** Buddy SHALL keep the draft editable on the original page and the existing listener available for a fresh explicit Submit after an edit
 - **AND** Buddy SHALL NOT automatically truncate, rewrite, substitute characters or resubmit the draft.
 
+#### Scenario: Return arrives while the saved Shared draft differs
+
+- **WHEN** a fresh Return offers different text from the saved draft on the same verified Shared page and only the input area has changed
+- **THEN** Buddy SHALL leave the draft editable, reject the offer without clearing or retaining it and keep the original question available for the next explicit Return
+- **AND** a pending answer SHALL continue. If generation has finished, Buddy SHALL preserve that answer without replacing the draft or starting another wait to check for queued input.
+- **AND** changed history, ink, page ownership or visit SHALL NOT qualify. Buddy SHALL NOT replay an offer or submit a turn a second time after retention.
+
 #### Scenario: Retry after a failed first display
 
 - **WHEN** a new hold reaches the same bound page after an earlier failure before the first write
