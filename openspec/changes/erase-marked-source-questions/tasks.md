@@ -74,6 +74,12 @@ while removing the assertion's unsupported Debug requirement. That compiler
 failure remains separate from the successful successor run.
 [Hosted run 43631372352](https://github.com/s116821/ReMarkableBuddies/actions/runs/43631372352)
 
+## Installed inspection during the answer
+
+- [x] Move the Local and Shared read to the first answer dispatch. Remove the saved-answer query and preserve early Return handling.
+- [ ] Exercise the existing notebook scenarios with a marked question, an unmarked follow-up and a fast save with Return enabled. Check the original page, exact rectangle and ordering.
+- [ ] On a disposable marked notebook, compare the line counts with visible question and adjacent ink. Verify Return and the original page after the answer.
+
 ## Shared marked question and clarification acceptance
 
 - [x] Verify that a marked answer saved before the first Submit listener leaves the composer ready without an ink query. Check the same question with the shortcut off. [Buddy #690](https://github.com/s116821/ReMarkableBuddies/pull/690) · [Hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50871418062/job/157019160672). The modeled shared editor saved the marked answer before listening. The shortcut case kept a verified composer without a query. With the shortcut off the editor received one query. Physical Submit timing remains open.

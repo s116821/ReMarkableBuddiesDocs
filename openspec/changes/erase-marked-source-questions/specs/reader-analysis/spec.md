@@ -24,16 +24,17 @@ The ordinary source Reader SHALL use its existing capture and analysis to observ
 
 Reader SHALL use one checked question-only region in the exact acknowledged full-page overview. It SHALL reject missing, duplicate, malformed, overflowed or out-of-frame erase geometry. Before an erase effect it SHALL freshly acknowledge the exact interpreted question, observed original document/page, retained capture and region together through the same ordinary interpretation operation. The region SHALL describe the question separately from the selected topic and answer. Historical readback SHALL remain inspectable without effect authority. Source: `Attempt::prepare`, ordinary interpretation and receipt publication, and the checked Reader geometry in `conversation/reader_plan.rs`.
 
-#### Scenario: Inspect source ink after saving a shared answer
+#### Scenario: Inspect a marked question while the answer is in flight
 
-- **WHEN** the editor verifies a shared answer in the same visit and the original interpretation includes a bounded handwritten question mark and its associated words
-- **THEN** a supported editor with an available connection and time remaining MAY inspect the preceding source page once using that question rectangle
-- **AND** Reader SHALL skip this read for an unmarked question or a live Submit listener, preserve the original ink and keep the saved answer independent of the inspection result
+- **WHEN** a Local or Shared preview has retained a marked question, shown it on the conversation page and started the answer request
+- **THEN** Reader MAY inspect its rectangle once on the preceding source page using the open editor connection within the existing progress deadline
+- **AND** Reader SHALL skip inspection for unmarked questions, interrupted input or an occupied composer, without reconnecting or retrying for inspection
+- **AND** the read SHALL leave source ink unchanged and SHALL NOT determine whether an answer was saved or grant edit authority
 
 #### Scenario: The marked answer saves before the first Submit listener starts
 
 - **WHEN** a local or shared answer saves on the current page and the enabled shortcut has a verified composer
-- **THEN** Reader SHALL leave that composer available for the next message without first querying the previous page for ink
+- **THEN** Reader SHALL leave that composer ready for the next message without querying the previous page during or after save verification
 - **AND** a correction SHALL be a new submission that keeps the original interpretation and its source capture
 
 #### Scenario: Capture and interpretation precede effect

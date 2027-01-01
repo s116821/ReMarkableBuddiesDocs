@@ -6,7 +6,7 @@ Allow the existing analysis response to carry the marked fragment and region eve
 
 Reuse the complete region check behind `conversation/reader_plan.rs::checked_region`. Require one rectangle with positive width and height, nonnegative origin and overflow-checked right and bottom inside the original overview. Never substitute the selected content center, a topic mask, another capture or the current Buddy response page.
 
-On a shared notebook, take the question rectangle from the committed interpretation. Use the captured source and the answer page from this same delivery. After the editor verifies the answer, the existing portrait transform and previous-page query can report how many lines intersect or cross the rectangle. Local and shared answers use the same editor connection for inspection and Submit. When the save arrives, keep a matching early listener and retire a mismatched one. If the shortcut is enabled and the saved composer is ready, skip the optional query even if the first listener has yet to start. Otherwise keep the original deadline and skip the query on departure or when the editor lacks the capability. This read neither erases ink nor confirms a handwriting example.
+For Shared notebooks, use the question rectangle from the committed interpretation and the source and answer pages from this delivery. When the answer saves, keep a matching early listener and retire a mismatched one. No ink read belongs in this step.
 
 ## Fresh association
 
@@ -55,6 +55,14 @@ Capture path, size and SHA-256 inventories after each phase. After the Prepared 
 The ordinary modeled Reader uses the same `PageBackend` to present the original user-only exchange in an acknowledged owned-region write. Its edit preserves the composer, status and previous content. The installed page owner still needs an exact-range adapter for this effect. `Orchestrator::publish_answer` and its resident and legacy output paths use their existing answer blocks. The user-only write keeps the original conversation, binding, turn revision, text and source reference.
 
 When answering abstains, persist the interpreted user turn and its source association before erasure, then carry that same turn through the normal Buddy presentation continuation. Erase while the original source visit is current; navigate and present afterward. Do not require a write on an inactive Buddy page or navigate away and back to acquire erasure permission. A route known to lack question-only presentation must leave the source ink intact and report that limitation. If presentation fails after an admitted erase, retain the saved question and report the actual presentation outcome; neither that failure nor later presentation authorizes another erase. The composition fixture must exercise the saved user-only exchange through the existing presentation projection, supported continuation, and known-unavailable presentation refusal. Installed page writing belongs to the existing unified-page owner. This change includes connecting and verifying question-only presentation without claiming the rest of the page-layout or correction UI work.
+
+## Inspect the previous page in the installed preview
+
+The conversation opens before recognition. The editor accepts a single connection, and sending another command while it listens for Return can disconnect that listener. Waiting for the answer to save therefore skips inspection whenever the composer is ready.
+
+Use the first accepted answer-stage handoff, after the question has been retained and displayed. Local and Shared may query the original page once on the connected editor before offering progress. Scale the acknowledged question rectangle to portrait bounds. Share the existing progress deadline with the label and skip the read when the connection, user input or composer is busy. Do not connect or retry for inspection. A lost connection follows normal recovery. Keep integrity failures fatal.
+
+The line counts describe the region at that moment. They cannot establish a saved answer or authorize a later edit. Physical comparison with neighboring ink and an SDK operation that checks the live target at edit time are still needed for removal.
 
 ## Erase while the source owns the operation
 
