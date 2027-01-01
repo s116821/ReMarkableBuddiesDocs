@@ -1,5 +1,9 @@
 ## Context
 
+### Local notes about a handwritten exchange
+
+“What is this?” and “Four” can lose the expression that Reader showed in About. Reuse the current bound overview that the router already verified. If its handwritten turn is in the supplied history, pass the recognized subject with its source and turn as inferred context. Keep the original words intact and give later user corrections priority. Do not read another image, attach one to the drafting call or turn a general note into a request for only a marked region.
+
 ### Local questions about the displayed note
 
 The editor can display a Writer draft while its saved turn remains Generated. Use the already inspected conversation and the submitted page to match the latest draft by its revision and displayed text, or by the full request and projected note on a stock page. Use the saved turn in chronological position for the Reader request. Transcription of the screen would lose formatting and could introduce unrelated annotations.

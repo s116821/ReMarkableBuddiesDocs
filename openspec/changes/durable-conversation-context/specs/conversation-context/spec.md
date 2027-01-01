@@ -1,5 +1,19 @@
 ## ADDED Requirements
 
+### Requirement: Preserve the Reader subject in a new Local conversation note
+
+When a typed request creates a new note from the Local conversation, Writer SHALL receive the recognized subject of the bound Reader overview as inferred context for its original handwritten turn. It SHALL keep the transcript unchanged and prefer explicit user corrections. The subject alone SHALL NOT authorize a regional note, a new capture or export.
+
+#### Scenario: The question refers to the circled expression
+
+- **WHEN** the conversation contains the handwritten question “What is this?” about `24 / 6` and the answer “Four”, and the user types “Make a note about that”
+- **THEN** the Writer request includes the recognized expression linked to the overview and its turn, with no image sent again to Writer
+
+#### Scenario: No eligible subject
+
+- **WHEN** the subject is absent, its turn is outside the history, or a separate target supersedes the reading
+- **THEN** Writer SHALL omit that inferred subject without blocking the conversation note
+
 ### Requirement: Return to Reader after reviewing a Local Writer draft
 
 For a typed question on a bound Local conversation page, Buddy SHALL include the current displayed Writer draft once in the prior conversation at its original position. The verified draft SHALL retain its own size limit alongside the existing history and encoded request limits.
