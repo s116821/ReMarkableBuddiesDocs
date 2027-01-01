@@ -57,6 +57,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 - Keep that distinction when a conversation moves between Reader and Writer, including when the user revises a note by typing.
 - Save an explicitly confirmed example in the open shared notebook store. A retry of the same confirmation must return the original revision.
 - Retain the same distinction when a new handwritten question continues the conversation after a correction.
+- Carry corrections into later Writer requests from the source page. Keep canceled attempts and internal page-save evidence out of the note prompt.
 - Let a shared notebook user open an empty conversation in the installed editor and explicitly submit its first typed question.
 
 - Keep an eligible queued Shared typed Submit when its handwritten answer is stored but page output has not begun.

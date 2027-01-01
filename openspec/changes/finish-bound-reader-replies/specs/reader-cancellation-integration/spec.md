@@ -574,6 +574,13 @@ Reader SHALL accept a correction through ordinary Submit as a new user turn, pre
 - **AND** a typed revision, an assistant reply or a turn that merely reuses an image SHALL remain unmarked
 - **AND** the correction SHALL take precedence without changing earlier turns or authorizing learning
 
+#### Scenario: Ask for a note after correcting a transcription
+
+- **WHEN** a handwritten request asks Writer for a note and its Local or Shared history contains an earlier transcription and a later user correction
+- **THEN** Writer SHALL identify the original handwritten input and give the correction priority, including in the history supplied for whole-notebook drafts
+- **AND** the model history SHALL preserve eligible messages in chronological order without preparation records, failed or canceled turns, page-save receipts or a second copy of the current request
+- **AND** these labels SHALL NOT expand the note's source, change stored messages or authorize learning
+
 #### Scenario: Return to the handwritten source after a clarification
 
 - **WHEN** the user asks another handwritten question and the bounded history includes an earlier transcription linked to its original capture and a later explicit correction

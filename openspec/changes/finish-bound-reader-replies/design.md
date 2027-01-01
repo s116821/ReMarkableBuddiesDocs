@@ -270,6 +270,10 @@ For another question from the source page, use the existing bounded history. Lab
 
 Build the handwriting labels for follow-ups from the same conversation snapshot as the text. For Writer, match the original page capture to its owner. When an ordinary note uses a separate preparation turn, require the request’s own normalized source and the matching capture from that exchange and document. Carry only turn identifiers through text-only history. Reuse the existing model input label without changing stored turns, fetching an image or enrolling an example.
 
+Use the same model history format for new notes as for typed revisions. Pass the input labels from the existing context read and mark only turns in the supplied history. Give a later explicit correction priority over the earlier reading, including when the latest message just asks for a note. Omit preparation, failure and cancellation records from the Shared page request. Keep the verbatim messages in order and leave delivery receipts in storage.
+
+For whole notebooks, keep the stored history digest and admission rules independent of the model input labels. Freeze the projected history before calculating the map and final prompt digests. A handwriting label alone cannot admit a pending answer or authorize any change to a prior plan.
+
 Use ordinary Submit for a message such as “Actually, I meant blue, not glue.” Keep the submitted words in their own turn, answer them in context and show the exchange at the top. Leave the earlier interpretation and reply intact. Never subscribe to edits of displayed history to collect corrections.
 
 Use the capture's original user turn, source record and conversation to identify handwriting. A typed message can inherit an image for context without becoming handwritten. Keep learning separate from answering. Pass only an explicit, unambiguous correction and the matching original to the [handwriting receiver](../transcribe-with-confirmed-handwriting-context/runtime-integration-contract.md#correcting-a-saved-reader-question-on-its-conversation-page). An unresolved reference or a disabled profile must leave the reply path available.
