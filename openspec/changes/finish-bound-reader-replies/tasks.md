@@ -81,6 +81,8 @@
 
 - [x] Check typed math, curly punctuation, keyboard limits and the 4,096-byte boundary in Local and Shared. [Buddy #817](https://github.com/s116821/ReMarkableBuddies/pull/817#issuecomment-8209166251) rejected invalid text and accepted a corrected draft against the unchanged saved transcript. [Buddy #818](https://github.com/s116821/ReMarkableBuddies/pull/818#issuecomment-8209165151) corrected a test that still expected the editor to reject multiplication signs.
 - [ ] During a pending reply, verify in both modes that the listener leaves an undisplayable draft editable and the reply running, then accepts the corrected draft on a fresh Submit.
+- [ ] Check [Shared draft disagreement](https://github.com/s116821/ReMarkableBuddies/commit/666c4a4b226b5db2ca7b400898ab96f13c06a841) against a saved question. Distinguish edits in the input field from changed history and keep the original question across a refused Return.
+- [ ] On a Shared tablet, correct a saved draft and press Return before it saves. Verify that another Return after the save sends the corrected text once, the older draft stays unsent and the previous reply remains available.
 - [ ] On RM2, submit `24 ÷ 6` with Return. Check the exact question, answer and unchanged older history. Confirm a new follow-up still works.
 - [ ] On the installed RM2, try an unsupported or overlong typed draft, edit it in place, and confirm that only the new explicit Submit sends a question.
 
