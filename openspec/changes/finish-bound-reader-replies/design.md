@@ -18,6 +18,10 @@ If the first heading saves during the answer request and the provider fails, ins
 
 ## Typing during an answer
 
+If a typed request fails while the user is composing another message, protect the draft before attempting to insert an error. Reuse the saved question and the recorded failure on the same page. Keep the normal error reply when the input is clear. A new message still requires Return. Never retry the failed request or treat it as an answer.
+
+In Shared mode a clarification can leave the submitted request as the latest turn. Remember the verified text boundary with that exact local turn revision. On reopening, check the binding, page placement, transcript and current conversation again. Restore only the ability to type. A clarification cannot authorize an export, even if the conversation includes an older note.
+
 A saved typed or handwritten question already establishes the exact heading, exchange and earlier history. When generation finishes, consume a queued Submit first. If a new edit prevents the answer from being written, reuse that question as the input boundary only for the same conversation and verified page. The binding must match the generated turn, and a saved change must be confined to the input. Keep the model reply as unconfirmed history. Do not claim a successful display, issue another write, or give the draft permission to export anything. An uncertain write stays in reconciliation. Normal reply delivery keeps its existing save confirmation.
 
 A handwritten question and new draft may reach storage together. On interruption before writing the answer, read the original visit once and separate the draft in memory. Require the exact saved heading, question, earlier transcript and ink. Only the composer can use this result. It cannot authorize a deferred answer write or erase ink. A later Submit must still verify the current conversation and preserve the original capture.

@@ -1,5 +1,9 @@
 ## 1. Bind generation and delivery to the original page
 
+- [x] [Keep Return available](https://github.com/s116821/ReMarkableBuddies/pull/860) after a typed provider failure in Local and Shared. Extend the existing cases with an unsent draft and a fresh Submit.
+- [x] Restore input after a Shared clarification. Extend the disabled Reader scenario to reject changed history, a stale notice and a Save against an earlier note.
+- [ ] On the tablet, type the next message during a failed answer and submit it once. Reopen a Shared page after Buddy asks which draft to save. Verify the next reply and confirm that no export occurred.
+
 - [x] [Buddy #839](https://github.com/s116821/ReMarkableBuddies/pull/839) passed [hosted Reader checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/52895537456/job/163757825941) at `ae3254b6`. Reopening Shared history confirmed that Buddy kept the handwriting and any verified question. A late result caused no edit and stayed out of future model context. The typed check also kept the submitted question and discarded a late answer.
 - [ ] Verify session loss on the tablet during recognition and handwritten and typed answers. Check that simply leaving the page still allows an answer.
 - [x] [Hosted checks at `37982c85`](https://github.com/s116821/ReMarkableBuddies/actions/runs/52908538775/job/163800319533) verified [Shared recovery](https://github.com/s116821/ReMarkableBuddies/pull/841) using a modeled editor and provider. With the saved question available, reopening rejected changed history, accepted one new Submit, excluded the canceled exchange from the request and kept the old question below the new answer.

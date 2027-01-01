@@ -9,6 +9,18 @@
 
 Reader SHALL keep an accepted question bound to its captured source, original notebook, conversation page and exchange. Changing the foreground notebook or returning to My files SHALL allow the bound model request to finish. The answer SHALL be delivered only to that destination. A foreground-only backend SHALL keep the exact answer available for delivery when it cannot address the original page, without reopening the notebook, typing into another page, or claiming a successful page write. An explicitly canceled request or invalidated source capture SHALL use the existing cooperative cancellation path.
 
+#### Scenario: A typed question fails while the user writes the next message
+
+- **WHEN** a Local or Shared typed question is saved and the provider fails while a new draft occupies the input
+- **THEN** Buddy SHALL keep the draft editable and accept an explicit Submit against the same verified question, page and history without writing over the draft
+- **AND** Buddy SHALL NOT retry the failed request, record a successful display or reuse the input boundary after unrelated edits.
+
+#### Scenario: Reopen a Shared clarification
+
+- **WHEN** Buddy has saved a clarification such as asking which draft to export and the same Shared page is reopened
+- **THEN** Buddy SHALL accept a new message above the verified transcript only while the same local request and binding remain current
+- **AND** the saved clarification SHALL NOT authorize a Save or export.
+
 #### Scenario: The installed editor saves the routed Reader response
 
 - **WHEN** the routed recognition result supplies the handwritten question and selection as structured data

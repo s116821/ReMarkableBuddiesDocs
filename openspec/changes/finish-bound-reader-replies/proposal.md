@@ -12,6 +12,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 - Insert the first handwritten question below the saved Shared heading with the RM2 editor. Keep math symbols intact and show a complete exchange if recognition finishes before the heading saves.
 
 - Keep the input usable if the reader starts a new draft while Buddy is answering a typed or handwritten question. Preserve the draft and the generated answer separately.
+- Keep Return usable when the previous typed request fails while the user is composing the next message. Restore the input on reopening a Shared clarification, including a request to choose a draft.
 
 - Let enabled memory use the entire typed question or note instruction, up to the same byte limit as the reply field.
 
