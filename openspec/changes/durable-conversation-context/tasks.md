@@ -1,3 +1,9 @@
+## Typed questions about a Local note
+
+- [x] Match the latest displayed draft against the submitted conversation without another conversation scan. Include the canonical revision exactly once in the Reader request.
+- [x] Extend the existing refinement scenario through a Reader answer after reopening. Check the displayed revision, unchanged prior exchanges and absence of export.
+- [ ] On the tablet, draft a note from a handwritten exchange, refine it, reopen it and ask about a detail unique to the revision. Verify the reply above the note on the same page.
+
 ## 1. Contract acceptance
 
 - [ ] 1.1 Reconcile this full plan against accepted REM-36 APIs, limits and exact merged revision; record independent review before production code.
