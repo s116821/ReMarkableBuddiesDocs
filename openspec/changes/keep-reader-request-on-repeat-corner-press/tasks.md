@@ -8,5 +8,5 @@
 
 - [x] 2.1 Verify in Buddy CI that successive short and held repeats leave one request in flight, a repeat held across completion does not replay, and a later fresh hold works. Exercise corner departure, extra contact, external pen and key input, incomplete or unknown frames, and observer loss.
 - [ ] 2.2 On the authorized installed RM2, repeat the active Reader corner press before the conversation opens. Verify the original request reaches its result once, a hold across completion does not replay, and a separate later two-second hold and release starts the next request.
-- [ ] 2.3 Confirm on the RM2 that a natural two-second hold in the wider target opens the conversation on release.
+- [x] 2.3 Confirm that the widened two-second trigger opens the conversation on release. On RM2 firmware 3.29.2.1, two physical holds with [Buddy pre40](https://github.com/s116821/ReMarkableBuddies/commit/bf75909a70d09ac092de120d4e4c79a9561d3b9c) opened an existing conversation and a newly inserted page. [Opening times and delivery limits](../open-conversation-before-model/tasks.md#rm2-opening-times). The holds were separate requests. The repeat check in 2.2 remains open.
 - [ ] 2.4 Pair the exact Buddy and Docs revisions, reconcile the evidence, and sync and archive the completed OpenSpec change in the linked delivery.
