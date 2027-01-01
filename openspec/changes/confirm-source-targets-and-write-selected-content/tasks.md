@@ -1,5 +1,8 @@
 ## Implementation and acceptance
 
+- [x] Route one clearly highlighted passage through the existing regional draft and explicit Save paths in Local and Shared. Include a narrow selection and an unclear mark in the existing scripted workflows.
+- [ ] On a tablet, compare a deliberate highlight without a circle against printed shading. Check About, the draft, and an explicit Save with a configured destination.
+
 - [x] Create/strictly validate central proposal/design/deltas before source and integrate exact Reader, handwriting and resident-history bases by normal merges.
 - [ ] Implement closed domain4/family6/contract-v5 with exhaustive ordinary/selected admission including selected receive/restore.
 - [ ] Implement one-lease preparation-aware product startup, original interrupted recovery, legacy-sync exclusion and carried first-absence witness/allowance.

@@ -19,6 +19,9 @@ request ownership. No second recognizer, export backend or runtime service.
 
 Connect the native Shared handwritten gesture to a circled draft from one clear target in a target-enabled Store.
 
+Let a handwritten request name a single deliberate highlight for a draft
+or an explicit Save. A highlighter mark can identify the passage on its own.
+
 Honor an explicit handwritten request to save a Shared page or circled note to the configured destination. Leave a request to draft in Buddy.
 
 Keep a separately located handwritten question out of a newly recognized
