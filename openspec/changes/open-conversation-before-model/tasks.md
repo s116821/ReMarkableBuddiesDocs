@@ -33,7 +33,7 @@
 - [x] Extend the [editor session regression](https://github.com/s116821/ReMarkableBuddies/pull/832) to cover a refused reconnect followed by checks before, during and after an edit on the original connection. Refusal must never replay the edit.
 - [ ] On the RM2, measure the first answer and typed follow-up with grouped editor checks. Verify the correct text on the original conversation page and a single submission.
 
-- [x] Verify ordinary page reads use one fresh service check on each side of the SDK call and reject changed policy at either point. Keep checks on mutations and delivery unchanged. [Buddy #692](https://github.com/s116821/ReMarkableBuddies/pull/692) · [Hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50900144237/job/157118432354). The peer tests verified the checks and refusal behavior. Physical page-opening time remains unmeasured for this change.
+- [x] Verify ordinary page reads use one fresh service check on each side of the SDK call and reject changed policy at either point. Keep checks on mutations and delivery unchanged. [Buddy #692](https://github.com/s116821/ReMarkableBuddies/pull/692) · [Hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/50900144237/job/157118432354). [Later physical timings](#rm2-opening-times) include other changes and cannot isolate this one.
 - [x] Verify the ordinary installed opening sends `Observe` and `CaptureSource` on one connection under three fresh boundaries. Hosted checks covered normal opening, refusal, the page limit, policy changes at entry, between requests and after capture, and the independent request boundaries. [Buddy #769](https://github.com/s116821/ReMarkableBuddies/pull/769) · [Hosted checks](https://github.com/s116821/ReMarkableBuddies/actions/runs/52169187210/job/161320115356).
 - [x] Check each named installation file and its open descriptor with shared parent directories only within one live pulse. Reject changed names and untrusted parents. [Buddy implementation and regression](https://github.com/s116821/ReMarkableBuddies/commit/979e7a0723268605c9fb51d0c6b046a98f6f14da).
 - [x] Check input once at each service sampling point during live page reads. Preserve cancellation, input failure and deadline handling, and keep checks on both sides of ownership work. [Buddy implementation and regression coverage](https://github.com/s116821/ReMarkableBuddies/commit/c09a1c4c36d1b4fecf0a6b33d9dee96dfb7e84a9).
@@ -69,3 +69,14 @@
 - [ ] On RM2, time the heading, question and answer separately and check the saved page after a new opening and reuse.
 - [ ] On RM2, measure a repeated Local hold reopening the original adjacent conversation and confirm the saved reply stays on that page.
 - [ ] Sync the verified requirements into the canonical specs and archive this change with its implementation delivery.
+
+## RM2 opening times
+
+On December 29, 2026, two physical lower-right holds on firmware 3.29.2.1 ran [Buddy pre40](https://github.com/s116821/ReMarkableBuddies/commit/bf75909a70d09ac092de120d4e4c79a9561d3b9c). The service observed the destination before recognition started in both cases. Times are from the service journal. Selection measures when Buddy confirmed the page, which can differ from when the screen refreshed.
+
+| One trial per path | Release to confirmed selection | Handwriting recognition | Delivery |
+| --- | ---: | ---: | --- |
+| Reuse | 5.19 s | 12.42 s | Buddy retained an answer. Only the question was visible. |
+| Insert after deletion | 6.03 s, including 4.30 s from release to insertion | 16.20 s | The new page showed the question and a failure notice. No answer request was recorded. |
+
+These measurements predate the grouped directory and input checks. Repeat both paths on the updated build and time the heading separately. Neither run demonstrated a visible answer.
