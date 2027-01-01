@@ -4,6 +4,8 @@ Reader currently retains only process-local undo ownership, so a restart cannot 
 
 ## What Changes
 
+- Keep the recognized subject of a handwritten exchange available when a typed request turns that Local conversation into a new note.
+
 - Let a typed Reader question refer to the latest Writer draft shown in the same Local conversation, including after a refinement and reopen.
 
 - Compose selected subject memory with Reader draft publication through [one ordered admission set](../archive/2026-11-05-compose-selected-reader-memory/composed-memory-admission.md). Keep installed acquisition, native effects and the REM-24 live semantic gate separate.

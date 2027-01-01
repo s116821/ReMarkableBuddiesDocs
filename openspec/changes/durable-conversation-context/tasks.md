@@ -1,3 +1,9 @@
+## Local notes from a handwritten exchange
+
+- [x] Carry the bound overview subject into a new conversation note without a second image upload. Preserve the transcript, correction priority and other note scopes.
+- [x] Extend the existing conversation scenarios to check a known subject, the inherited original mark, a superseded mark, an uncertain reading and an excluded original turn.
+- [ ] On RM2, request a note about a handwritten exchange with a short answer. Confirm that the note names the marked expression and remains a draft.
+
 ## Typed questions about a Local note
 
 - [x] Match the latest displayed draft against the submitted conversation without another conversation scan. Include the canonical revision exactly once in the Reader request.
