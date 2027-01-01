@@ -1,5 +1,6 @@
 ## Implementation and verification
 
+- [ ] Verify that a progress update followed by an answer yields only the final reply and its citations. Keep direct replies without a phase working. Reject progress alone and conflicting answers.
 - [x] Implement Automatic for omitted/null without changing explicit Required, Disabled, declaration serialization or NoInternet priority. Buddy covers the schema, portable declaration and saved-policy producer. Manager accepts the new effective value and Clear removes the saved override. [Buddy #798 evidence](https://github.com/s116821/ReMarkableBuddies/pull/798#issuecomment-8180188637) · [Manager #135](https://github.com/s116821/ReMarkableBuddiesManager/pull/135).
 - [x] Verify the Manager cleared-default fixture and Ubuntu packaged integration at `fb9cf1f5`. [Manager checks](https://github.com/s116821/ReMarkableBuddiesManager/actions/runs/52476006115/job/162338901700) · [Ubuntu integration](https://github.com/s116821/ReMarkableBuddiesManager/actions/runs/52476006115/job/162354181323).
 - [x] Verify [Manager Windows packaged integration](https://github.com/s116821/ReMarkableBuddiesManager/actions/runs/52476006115/job/162354181119) at the same preview merge. [Reviewed Manager evidence](https://github.com/s116821/ReMarkableBuddiesManager/pull/135#issuecomment-8180592573).

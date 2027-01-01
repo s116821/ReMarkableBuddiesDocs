@@ -9,6 +9,12 @@ Installed ordinary Local and Shared Reader SHALL preserve the admitted source, c
 - **WHEN** an admitted ordinary handwritten or typed question takes a Reader-only answer path with Automatic policy, no restriction on search and verified OpenAI tool support
 - **THEN** the final answer request offers web search and lets the model decide whether to use it, preserving the original model, guarded request and delivery checks.
 
+#### Scenario: A progress update precedes the answer
+
+- **WHEN** the answer request returns assistant commentary followed by a completed answer
+- **THEN** Reader SHALL deliver only the answer and its own source links, whether or not the model searched.
+- **AND** a progress update alone SHALL NOT count as an answer.
+
 #### Scenario: The handwritten question is clear but permission to search is uncertain
 
 - **WHEN** ordinary installed notebook recognition produces a complete, valid Reader question and selection with `request_web.intent` set to `unclear`
