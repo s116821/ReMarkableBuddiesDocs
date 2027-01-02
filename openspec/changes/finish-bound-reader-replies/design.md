@@ -2,6 +2,12 @@
 
 Buddy captures a marked source page and opens or reuses an adjacent conversation page before asking the model. Its foreground writer sends input to the page on screen, which can change while the model is answering.
 
+## A touch leaves the question unchanged
+
+The saved question can match the input check even when the draft is empty. Read the draft first, then check any unconfirmed question against the exact saved text once, even if the save notification was already consumed. On a matching revision, ask the existing visit handler to check the page before starting the next Return listener. It must still verify the binding, saved text and live editor. A different saved draft keeps its normal input path.
+
+The live editor can see typing that has not reached disk yet. If it refuses the edit before changing text, use the conversation revision returned by releasing the write claim to listen for Return. An unknown outcome keeps the claim. No timer, new model call or simulated input is needed.
+
 ## Session loss
 
 Use the existing request guard to detect loss of the service or session during a provider call. Leaving the page keeps the request alive. An accepted replacement message follows the existing continuation rules.

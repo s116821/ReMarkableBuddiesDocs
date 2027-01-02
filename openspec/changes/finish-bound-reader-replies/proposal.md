@@ -4,6 +4,8 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 
 ## What Changes
 
+- Show the retained Local answer when a touch interrupts delivery but leaves the saved handwritten question unchanged. Keep Return available for an unsent follow-up.
+
 - Keep Return available in a Shared conversation when the saved page still contains a different version of the draft. Only a fresh submission can send the correction.
 
 - Let a Local handwritten question finish saving after the answer arrives while the user is away. Deliver the retained answer on return to the unchanged conversation.
