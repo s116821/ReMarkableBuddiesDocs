@@ -193,7 +193,7 @@ The separately owned finite [export-portable-configuration](../archive/2026-11-0
 - [x] Validate supported memory, conversation, notebook and portable-preference winners and apply one atomic winner-plus-local-unresolved closure. Recover activation-before-withdraw from the original receipt.
 - [x] Implement and verify the bounded receiving-local memory genesis/catalog bridge in reviewed source `24c1bb6`, including original activation-before-checkpoint recovery and exact fact bytes; [the existing receipt](implementation-status.md#connected-core-source-increment) retains its attribution. Optional-domain and full parent coverage remain separate.
 - [x] Implement the reviewed selected notebook generation stage, exact Source3/NotebookPlan/NotebookStage validation and actual selected notebook producer within this same feature; preserve ordinary format4 routes and old-reader refusal.
-- [ ] Define and implement required handwriting/portable-preference selected adapters with their domain owners; do not silently claim absent coverage or misuse another namespace.
+- [x] Implement the [handwriting and portable preference adapters](#accepted-portable-preference-and-confirmed-handwriting-integration) with distinct namespaces and typed owners.
 - [x] Publish bounded truthful mode/committed/applied/pending/media status from actual original receipts and explicit failure states.
 - [ ] Exercise the REAL producer/Worker/adopter with two Stores and actual HTTP adapter fixtures: same-base winner, independent scopes, catalog races, lost ack/restart/stale mode, active operation/settlement, notebook stages/media and abrupt activation recovery.
 - [ ] Extend relevant maintained simulator scenarios; keep local protocol, actual-provider and native evidence distinct.
@@ -247,13 +247,16 @@ The final two offline recovery groups pass at reviewed Buddy [`520d89e`](https:/
 - [x] Connect the typed selected Writer image receiver to the existing guarded normalizer and selected Writer preparation. Preserve exact source/turn/media custody, separate single-use model stages, one deadline and read allowance, and original-only recovery.
 - [x] Exercise the actual selected Writer image receiver with a real Store and scripted owned engine. Prove exact examples and target exclusion, complete-empty and partial-empty behavior, stale source/preference/correction refusal at submission and publication, and no duplicate normalization after historical or unacknowledged preparation.
 - [x] Exercise exact examples, target exclusion, metadata-first capped ranking, stale handoff/result fencing and incomplete versus complete-empty behavior through the actual selected Reader and Writer image receivers. Buddy `520d89e` hosted Checks pass the existing real-Store/scripted-engine cases, including promoted Reader target publication and Writer original-only preparation recovery. Live model fidelity, circled-target ingress and tablet qualification remain open.
-- [ ] Keep shared Manager effective-preference view/edit, ordinary promotion policy, broader schemas, isolated backup, live provider, model fidelity/native/device and full-parent qualification open unless independently delivered.
+- [ ] Connect explicit confirmation of a correction in the installed conversation to the existing handwriting command. Verify that an ordinary follow-up alone creates no learning record.
+- [ ] Verify the confirmed example on a second tablet through Shared sync. An isolated backup restore exercises a different path.
+
+Track [Manager integration](#shared-preference-manager-and-backend-command-integration), promotion of ordinary records, broader schemas, isolated backup, model accuracy and live provider and device checks separately. Completing the adapters does not close those tasks.
 
 ## Shared-preference Manager and backend command integration
 
 - [ ] Integrate the Manager-owned [accepted detailed contract](shared-preferences-manager.md), guarded panel/controller and common browser/Electron host paths in the same coordinated Buddy/Docs/Manager delivery; preserve existing saved-file import/export.
-- [ ] Implement the real versioned one-shot shared-preference Inspect/Edit/Status command with strict bounded duplicate-free input/output, explicit private text disclosure, effective field origins and exact local configuration identity in its original guard.
-- [ ] Prove original-only Status correspondence from operation/guard/patch digest and exact existing transaction/result custody; retain unknown possible-dispatch outcomes without private patch retention, Edit replay, rebase or a second operation index.
+- [x] Implement the [versioned Inspect, Edit and Status command](#shared-preference-one-shot-command-increment) with bounded, duplicate-free input and output, explicit private text disclosure, effective field origins and a guard tied to the original local configuration.
+- [x] Resolve Status against the original operation, guard, patch digest and stored receipt. Keep uncertain outcomes unresolved without retaining the private patch, replaying Edit, rebasing or creating another operation index.
 - [ ] Exercise identical real guarded browser/Electron paths against the actual Buddy command for unsupported older Buddy, local/shared routing, established absence, selected readiness, sparse/null edits, no-change, stale pins, busy resident Store, post-dispatch unknown and original Status.
 - [ ] Verify opaque-reference expiry/replacement/navigation/mode/connection/boot/deadline/cancellation behavior and bounded private frames, preserving unresolved originals and requiring fresh inspection plus deliberate confirmation after conflict; no automatic service Stop, saved-file fallback or provider access.
 - [ ] Keep Edit unavailable until successful authoritative selected Inspect and exact backend correspondence; distinguish local pending/upstream applied/replaced state, effective inspection snapshot and unverified running activation.
@@ -281,14 +284,14 @@ The backend's actual busy-Store refusal case is accepted in Buddy [`fa5a3e1`](ht
 - [x] Preserve actual document-only ownership, losing explicit fact custody through reopen and original staging/outbox recovery; reproduce the preparation-write window and persist conservative intent before that write, with actual durable-write fault/reopen controls for present versus missing journals.
 - [x] Verify all 8 catalog HTTP cases within 191 storage tests / 2 existing ignored gates, plus 74 conversation tests, strict Clippy, formatting and unchanged committed input hashes; keep the earlier pre-intent correction run and initial failures separate.
 - [x] Reconcile thirteen obsolete historical increment tasks and three already reviewed connected-core implementation tasks against existing exact-source public receipts and paired delivery, without reopening qualification or closing broad parent work.
-- [ ] Establish fresh provider-qualified first-scope product admission, preference/handwriting registrations and actual commands/consumers; complete selected notebook, uncertainty and final provider/native/delivery gates in this same active parent.
+- [ ] Verify first use of a new scope with a live provider, including notebook selection and recovery after an uncertain result. Keep device and release checks open.
 
 ## Portable record verified increment
 
 - [x] Add format5-only portable namespace/contract and legacy-family publication refusal, exact raw V1 record/chain projection, group-stable key/UUID and original-condition-bound pure preparation; source `8a50104`, accepted with the independently reviewed `76095e7` correction and published in the existing implementation draft.
 - [x] Verify declaration-based no-op versus null/empty/omitted fallback, duplicate raw JSON, foreign/conflicted history, real selected Store reopen and all four legacy-family refusal controls; pass 25 portable configuration and 195 storage cases with their stated non-additive attribution.
 - [x] Execute the unmodified older format5 reader's old-contract positive control / new-contract nonmutating refusal; retain its exact source/binary/schema provenance and three default-ignored gate attribution. Pass strict Clippy, formatting and unchanged final input hashes after the test-only borrow cleanup.
-- [ ] Complete fresh first-scope/current-selected admission, portable Worker registration/publication/adoption, original Status and effective product/Manager command integration; pure record helpers grant no live permit.
+- [x] Connect portable preference records to the [Worker](#portable-worker-integration) and [Buddy command](#shared-preference-one-shot-command-increment). Follow [Manager integration](#shared-preference-manager-and-backend-command-integration) separately.
 
 ## Portable raw-parent correction
 
@@ -302,7 +305,6 @@ The backend's actual busy-Store refusal case is accepted in Buddy [`fa5a3e1`](ht
 - [x] Exercise explicit local edits and passive second-Store receiving, competing first declarations with losing-history retention, original activation-before-checkpoint recovery, and foreign-custody refusal at a known empty mapping through the actual Worker/local HTTP fixture.
 - [x] Verify source `993236a` with 195 default-feature storage cases / 3 existing ignored gates, including all four Worker cases; pass strict all-target/all-feature Clippy, formatting and unchanged seven-file input hashes.
 - [x] Obtain independent source review and coordinated publication of Worker `993236a` / Docs `01add2e`; hosted successor CI stays with the coordinator and is not implied by publication.
-- [ ] Implement fresh qualified absence/current-selected Inspect/Edit admission, original-only Status and effective product/Manager consumers; the pure helper, local fixture producer and Worker registration do not supply these permits.
 
 ## Shared preference one-shot command increment
 
