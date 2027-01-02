@@ -8,6 +8,10 @@ The saved question can match the input check even when the draft is empty. Read 
 
 The live editor can see typing that has not reached disk yet. If it refuses the edit before changing text, use the conversation revision returned by releasing the write claim to listen for Return. An unknown outcome keeps the claim. No timer, new model call or simulated input is needed.
 
+In Shared mode, only the running service's saved handwritten question can qualify for delivery on the same visit. Compare the current page revision with the exact question save. Keep the existing selection, session, page, text and edit checks. Typed replies and failure notices still need a fresh visit for deferred delivery.
+
+If the editor explicitly rejects the handwritten edit before mutation, settle that exact pending operation as having had no effect. Restore the generated answer without a completion record and use its new revision for Return. An absent reply, an uncertain result or a different selection cannot establish refusal.
+
 ## Session loss
 
 Use the existing request guard to detect loss of the service or session during a provider call. Leaving the page keeps the request alive. An accepted replacement message follows the existing continuation rules.
