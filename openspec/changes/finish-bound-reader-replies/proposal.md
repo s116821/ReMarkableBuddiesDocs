@@ -4,7 +4,7 @@ A Reader question belongs to the notebook where it was asked. Today, leaving the
 
 ## What Changes
 
-- Show the retained Local answer when a touch interrupts delivery but leaves the saved handwritten question unchanged. Keep Return available for an unsent follow-up.
+- Show the retained Local or Shared answer when a touch interrupts delivery but leaves the saved handwritten question unchanged. Keep Return available for an unsent follow-up.
 
 - Keep Return available in a Shared conversation when the saved page still contains a different version of the draft. Only a fresh submission can send the correction.
 

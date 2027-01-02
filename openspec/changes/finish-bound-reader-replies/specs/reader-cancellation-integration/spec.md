@@ -107,12 +107,24 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **AND** verification sends no further keys, changes no focus, and starts no model request
 - **AND** an incomplete, conflicting, or unverifiable save leaves delivery unconfirmed.
 
-#### Scenario: A touch leaves the Local handwritten question unchanged
+#### Scenario: A touch leaves the Local or Shared handwritten question unchanged
 
 - **WHEN** input interrupts delivery before the first answer edit and the same saved handwritten question is still open
 - **THEN** Buddy SHALL check the retained answer once against that page before listening for the next Submit, without waiting for a page turn or repeating the model request
 - **AND** an unsent draft SHALL survive. A confirmed refusal before editing SHALL allow Return on the verified question against the current conversation revision.
 - **AND** an uncertain write SHALL stay in reconciliation.
+
+#### Scenario: The Shared question first saves during a page change
+
+- **WHEN** the editor saves the original handwritten question as focus changes and the answer is ready without an attempted edit
+- **THEN** Shared Reader SHALL check the original page once at handoff for the exact saved question even if the save event has already been consumed
+- **AND** it SHALL NOT type on the newly opened page, wait for another save or issue another model request.
+
+#### Scenario: Shared editor refuses the answer before editing
+
+- **WHEN** the same Shared generation and saved question are current and the editor explicitly rejects the answer before changing text
+- **THEN** Buddy SHALL record no effect for that operation, retain the generated answer as unshown context and allow Return on the original question with the user's draft intact
+- **AND** it SHALL NOT infer a refusal from an interrupted connection or retry the answer from history.
 
 #### Scenario: Return after the reply has finished
 
