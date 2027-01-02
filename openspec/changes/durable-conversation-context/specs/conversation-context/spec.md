@@ -1,5 +1,36 @@
 ## ADDED Requirements
 
+### Requirement: Preserve the Reader subject in a new Local conversation note
+
+When a typed request creates a new note from the Local conversation, Writer SHALL receive the recognized subject of the bound Reader overview as inferred context for its original handwritten turn. It SHALL keep the transcript unchanged and prefer explicit user corrections. The subject alone SHALL NOT authorize a regional note, a new capture or export.
+
+#### Scenario: The question refers to the circled expression
+
+- **WHEN** the conversation contains the handwritten question “What is this?” about `24 / 6` and the answer “Four”, and the user types “Make a note about that”
+- **THEN** the Writer request includes the recognized expression linked to the overview and its turn, with no image sent again to Writer
+- **AND** the original interpreted mark on that same capture keeps its subject when inherited by the typed request
+
+#### Scenario: No eligible subject
+
+- **WHEN** the subject is absent, its turn is outside the history, or a separate target supersedes the reading
+- **THEN** Writer SHALL omit that inferred subject without blocking the conversation note
+
+### Requirement: Return to Reader after reviewing a Local Writer draft
+
+For a typed question on a bound Local conversation page, Buddy SHALL include the current displayed Writer draft once in the prior conversation at its original position. The verified draft SHALL retain its own size limit alongside the existing history and encoded request limits.
+
+#### Scenario: Ask about the revised note
+
+- **WHEN** a user revises a note, reopens the same conversation and asks about the visible revision
+- **THEN** Reader SHALL receive the saved revision with the original conversation context, without substituting an older draft, changing source scope or exporting anything
+- **AND** a subsequent Writer refinement SHALL receive its selected draft only once
+
+#### Scenario: No matching note on the submitted page
+
+- **WHEN** the latest draft is missing, differs from the displayed revision or is represented only by a status notice
+- **THEN** Reader SHALL NOT treat it or an older draft as the displayed note
+- **AND** existing explicit refinement and Save rules SHALL remain unchanged
+
 ### Requirement: Versioned selected intent and retained settlement
 The domain SHALL extend existing Receipt and OutcomeFact records under explicit Conversation schema 2, validate original immutable selection/request/revision/evidence pins, and preserve schema-1 history without granting it selected-effect admission. Current projection SHALL use only the pinned selected membership. Historical settlement and uncertainty-latch changes SHALL commit atomically against the original retained intent; they SHALL NOT advance replacement heads or replay effects. All actual backend handoffs SHALL share admission with activation and revalidate current qualified ownership.
 

@@ -3,9 +3,7 @@
 ## Purpose
 
 Describe the implemented platform runtime contracts, initially baselined from v0.1.4. Known gaps are explicit and require a later change delta to alter.
-
 ## Requirements
-
 ### Requirement: Runtime startup and configuration
 The executable SHALL parse arguments before normal .env/configuration resolution. Fixed one-shot prepared export and personalization maintenance SHALL dispatch before dotenv, normal credential/model/device or sync startup; personalization SHALL require explicit existing REMARKABLE_BUDDIES_CONFIG and follow its bounded maintenance contract. Normal and simulator paths SHALL load optional .env after one-shot dispatch. Normal configuration SHALL default to model gpt-5.6-terra and corner LR (lower-right), and support --api-key with OPENAI_API_KEY fallback and --base-url with OPENAI_BASE_URL fallback. Explicit CLI values SHALL take precedence, followed by existing relevant environment overrides, validated nonsecret versioned file configuration, then existing defaults. Model/corner parser defaults SHALL NOT mask an intended file setting when no explicit CLI value was supplied. Selected secrets SHALL remain separate from ordinary configuration. Normal configuration, owned storage and credential validation SHALL complete before device initialization; absent/blank selected credentials or invalid configuration SHALL fail without printing values. Inspection-only startup SHALL return before .env loading, credentials, Store/runtime/provider/sync/device initialization; its configured nonsecret path SHALL use the existing REMARKABLE_BUDDIES_CONFIG environment selection. Scripted simulation SHALL retain its isolated path before normal storage/credential/sync initialization. Personalization disk readback SHALL NOT claim running-runtime reload or Reader/Writer application. Source: REM6/REM28/REM34/REM36/REM42/REM53; src/main.rs, src/config.rs, shared-storage and personalization-config-contract.
 
@@ -77,6 +75,7 @@ The application SHALL process independent Reader Buddy iterations on real device
 #### Scenario: Generic persistence is not a domain feature
 - **WHEN** a synthetic memory or handwriting envelope passes storage/sync tests
 - **THEN** evidence describes the infrastructure only and does not claim REM-24 or REM-26 behavior is implemented
+
 ### Requirement: Git-derived application version
 The CLI version SHALL derive from Git history through maintained semantic tooling
 and vergen-gitcl, never an independently maintained Cargo package version.
@@ -152,3 +151,114 @@ The executable SHALL support --conversation-operation inspect|context|recover-pe
 #### Scenario: Context without a tokenizer
 - **WHEN** the history context command has no qualified provider tokenizer
 - **THEN** it SHALL report choice-needed without inventing token counts or emitting model-ready context.
+
+### Requirement: Isolated first-generation portrait observation
+Buddy SHALL recognize reMarkable 1 separately from other models. It SHALL limit first-generation screen and touch observation to the matching ARM Linux board and firmware 3.29.1.0 and validate each interface before use. Observation SHALL grant no native write, service activation, current-page or display-completion authority.
+
+#### Scenario: Read a portrait frame
+- **WHEN** the verified first-generation framebuffer reports the supported 1404 by 1872 RGB565 mode with a 2816-byte row stride
+- **THEN** capture SHALL return the visible pixels in portrait order without the eight padding bytes per row or a second-generation rotation
+- **AND** it SHALL reject a different device, incompatible or changing mode and short frame.
+
+#### Scenario: Detect a lower-right hold
+- **WHEN** the verified 32-slot first-generation touch controller reports a single contact on inverted axes 0 through 767 and 0 through 1023
+- **THEN** the observer SHALL map seeded and streamed coordinates consistently into the visible portrait area and use the shared two-second hold and release rules
+- **AND** it SHALL reject malformed coordinates, lost frames and competing contacts without emitting input.
+
+#### Scenario: Unsupported hardware and output
+- **WHEN** an unsupported profile attempts observation or a first-generation device requests generic touch, pen or modifier output
+- **THEN** Buddy SHALL refuse the unsupported operation without falling through to another model's device nodes
+- **AND** existing supported second-generation and Paper Pro mappings SHALL remain independent.
+
+### Requirement: Bounded first-generation saved source preflight
+An explicitly enabled development build SHALL offer an exclusive `--rm1-preflight SECONDS` command before normal Buddy runtime initialization. The command SHALL emit only fixed, content-free results. It SHALL start no service, sync, provider, document mutation or input emission. It SHALL keep the existing installed Reader admission separate.
+
+#### Scenario: Quiet saved snapshot
+- **WHEN** the operator requests zero seconds with a verified idle RM1 and a selected portrait best-fit Blank notebook page
+- **THEN** Buddy SHALL check the input guard and stock session, render the bounded saved scene in memory, and verify the same saved selection, page order, visit, layout and scene around the render.
+- **AND** success SHALL identify a snapshot without claiming a gesture, current view or edit authority.
+
+#### Scenario: Physical Reader release
+- **WHEN** the operator requests a wait of one through sixty seconds
+- **THEN** Buddy SHALL require the shared lower-right Reader hold, release and quiet input handoff before consuming the saved scene.
+- **AND** an expired wait, invalid input, changed selection, unqualified profile or failed render SHALL return no successful observation and SHALL never fall back to a snapshot.
+
+#### Scenario: Imported ink without an explicit scene size
+- **WHEN** the RM1 preflight has pinned format 2 portrait content with page size 1404 by 1872, center (0, 936) and scale 1
+- **THEN** it MAY use that geometry for an ink-only scene with at least one surviving stroke when the unique version 1 SceneInfo ends immediately after the selection and both visible flags.
+- **AND** it SHALL reject missing or conflicting metadata, hidden content, a missing or duplicate SceneInfo, partial size fields and contradictory geometry. Text and mixed scenes SHALL still require their own explicit scene size.
+
+### Requirement: Passive first-generation service inspection
+The Linux RM1 development observation build SHALL offer an exclusive `--rm1-inspect-services` command before ordinary startup. It SHALL only inspect the already loaded stock editor and sync companion, without starting, stopping or loading a service, changing a file, reading any notebook, activating a provider or granting launch authority.
+
+#### Scenario: Stable original pair
+- **WHEN** both units are active on the verified RM1 firmware and kernel, the pinned files and running images match, and the broker identifies the same live companion
+- **THEN** the command SHALL report a fixed, content-free success only after rechecking both process groups, identities, policy, files and owner within a bounded observation interval.
+
+#### Scenario: Uncertain observation
+- **WHEN** any required unit is unloaded, missing or changed, or the platform, running process, artifact, broker ownership or deadline check fails
+- **THEN** the command SHALL return only a fixed refusal without loading the missing unit or falling back to the RM2 profile.
+- **AND** ordinary installed service and recovery admission SHALL remain unchanged.
+
+### Requirement: Isolated first-generation resident rehearsal
+Buddy SHALL permit a development-only RM1 example to own the reviewed synthetic offscreen Qt application for one bounded observation through the resident SDK. Its admission SHALL be inaccessible through installed and ordinary launch selection.
+
+#### Scenario: Authenticated synthetic observation
+- **WHEN** all three reviewed artifacts match, the dedicated temporary store and session are private, and both the authenticated connection and the owned page view are ready
+- **THEN** Buddy SHALL issue exactly one Observe, verify the complete synthetic selection and order, and require a normal verified child exit before fixed success.
+- **AND** the rehearsal SHALL never start a companion, use the stock application, consume tablet documents, access provider credentials, send device input or request any SDK effect.
+
+#### Scenario: Refuse uncertainty
+- **WHEN** the profile, files, process, endpoint, focus acknowledgement, reply, deadline or shutdown evidence is wrong or incomplete
+- **THEN** the example SHALL fail without retry or fallback and retain bounded cleanup for its owned child.
+- **AND** no session, page identity, source data or mutable connection SHALL escape the example.
+
+### Requirement: First-generation original service handoff
+A development-only rehearsal SHALL allow a separate process to verify the identity of both original RM1 services against a durable private record. The rehearsal SHALL only observe already-loaded units and SHALL confer no control or restoration authority.
+
+#### Scenario: A second process recognizes the original pair
+- **WHEN** the first invocation publishes its complete bounded record in a fresh protected stage and the supervisor retains the digest
+- **THEN** a separate invocation SHALL verify the exact bytes, stage, boot, age, original process groups, service policy, pinned files and broker owner before reporting an unchanged pair.
+- **AND** only the digest and fixed outcomes SHALL leave the private stage.
+
+#### Scenario: Refuse incomplete or changed evidence
+- **WHEN** publication would overwrite a file, or the record is missing, malformed, partial, stale, replaced, or mismatched with the supervisor, device or fresh observations
+- **THEN** the operation SHALL refuse without modifying prior evidence, starting a unit, sending input or accessing a document.
+
+### Requirement: First-generation local recognition preparation
+The RM1 development preflight SHALL prepare the initial Reader and default shared Reader/Writer recognition inputs locally before reporting a successful saved snapshot or physical release. It SHALL retain all preflight source and input checks around the preparation and SHALL neither construct a provider nor submit a request, read credentials, persist page data or perform an export.
+
+#### Scenario: Both initial routes accept the saved portrait page
+- **WHEN** a guarded RM1 portrait Blank scene is successfully rendered
+- **THEN** the preflight SHALL use the ordinary Blank image preparation to derive one 768 by 1024 overview followed by three overlapping 1404 by 748 detail strips in top-to-bottom order.
+- **AND** each local receiver SHALL require exactly one reset, its matching prompt and those same four encoded images in order, without history or additional content.
+- **AND** the fixed result SHALL identify both prepared routes and the view count without returning content, selection identifiers or a recognition result.
+
+#### Scenario: Reject incomplete preparation
+- **WHEN** any view is absent or malformed, request content is missing, reordered or unexpected, execution is requested, or an existing source or input guard fails
+- **THEN** no successful observation SHALL be returned and no external request SHALL be made.
+
+### Requirement: First-generation restart risk and recovery planning
+The development inspection and cross-process verification SHALL distinguish the health of both original RM1 services from authority to restart them. Neither interface SHALL issue service jobs, follow a failure dependency, change recovery policy or authorize an experiment.
+
+#### Scenario: A healthy editor has a vendor failure handler
+- **WHEN** a fresh observation on the measured first-generation profile confirms both original services and the loaded editor failure dependency
+- **THEN** the fixed result SHALL include an explicit restart block while preserving the original-pair identity result.
+- **AND** an unknown, missing or inconsistent completion policy on either unit SHALL prevent a successful observation, even if direct failure actions appear inactive.
+
+#### Scenario: Isolated recovery after controller loss
+- **WHEN** the development fixture exercises an interrupted handoff
+- **THEN** it SHALL reject unsafe or expired admission, keep independent recovery available after admission expires, and model at most one editor start after independent controller termination and complete original group drain.
+- **AND** a prior or uncertain start SHALL never be retried, sync SHALL never be started separately, and an incomplete pair or missing broker SHALL not be reported as restored.
+
+### Requirement: First-generation Reader service continuity
+The development RM1 Reader observation, service inspection and original-pair verification SHALL reject inconsistent service history even at the first sample. These checks SHALL only observe the loaded services and SHALL confer no restart authority.
+
+#### Scenario: A restarted editor and surviving sync both appear healthy
+- **WHEN** either unit reports an automatic restart, a restart count is unavailable or invalid, the two invocations are indistinguishable, or the editor did not demonstrably start before sync
+- **THEN** the development observation SHALL refuse the pair even if both units are running and sync still owns the broker name.
+
+#### Scenario: Reader prepares local requests from saved ink
+- **WHEN** the developer requests a snapshot or a bounded wait for a Reader release
+- **THEN** Reader SHALL capture a qualifying pair before input and require the same loaded services, process groups, policy and sync broker owner across the saved-source and rendering checks.
+- **AND** failed continuity, input activity during preparation or an expired wait SHALL prevent success without retry, snapshot fallback, service control or disclosure of source or process details.

@@ -525,6 +525,38 @@ hold and existing two- and four-contact gesture meanings SHALL be preserved.
 - **THEN** the existing page and conversation are selected without another
   insertion, write or model request
 
+### Requirement: Blank conversations in shared stock notebooks
+
+The shared stock Reader SHALL accept the existing released three-contact hold
+on the admitted notebook without creating a user turn, invoking a model or
+exporting a note. The corner hold SHALL continue to submit handwriting.
+
+#### Scenario: Reopen a shared conversation
+
+- **WHEN** the selected page is already a compatible Buddy page or its immediate successor is the conversation bound to this source
+- **THEN** Buddy leaves the current conversation open or selects that successor
+- **AND** it preserves existing text, ink, drafts, history and the page binding without typing or inserting anything
+
+#### Scenario: Start at the end of a shared notebook
+
+- **WHEN** the source is the last page of the admitted notebook and has no current conversation
+- **THEN** Buddy prepares output before requesting one append, even if the source has no saved ink file
+- **AND** it verifies the new adjacent selection and blank destination, publishes one shared binding and writes only the conversation heading and empty input area
+- **AND** the service verifies the saved heading on that page without inventing an exchange
+
+#### Scenario: The shared target cannot be established
+
+- **WHEN** the selection is stale, the next page belongs to another source, an ordinary page occupies the next position without native insertion support, or a prior opening remains unresolved
+- **THEN** Buddy neither repurposes an existing page nor dispatches the request as a handwritten question
+
+#### Scenario: A new question after interrupted title output
+
+- **WHEN** a blank start bound the page but its heading never appeared
+- **AND** a later handwritten question opens that same conversation with no previous turns and the original empty scene unchanged
+- **AND** if the scene file was absent and remains absent, the original session and complete page order still match
+- **THEN** the new question may supply its own heading using the current page and revision checks
+- **AND** a repeated blank gesture alone never replays the earlier write
+
 ### Requirement: Writer refinement uses the shared placement path
 
 The resident route SHALL use the current Writer draft and its recorded
@@ -590,3 +622,57 @@ unqualified. Passive SDK display reads SHALL NOT enable this backend.
 
 - **WHEN** an existing offline maintenance or handwriting command is requested on an RM1
 - **THEN** that command keeps its existing entry point and does not construct the real Reader backend.
+
+### Requirement: RM2 Qt development preview
+
+The installed Reader SHALL use the Qt editor plugin only for an explicitly
+selected development package whose firmware, kernel, editor, companion,
+plugin and native profile match the approved set. Only the supervised
+editor SHALL receive these Qt startup options. Stock recovery SHALL start
+without them.
+
+#### Scenario: A question precedes another ordinary page
+
+- **WHEN** no current or adjacent conversation resolves and Reader confirms an ordinary page immediately to the right of the original source
+- **THEN** recheck the source, session and page order, insert one conversation page between the originals and verify it is selected before calling the model
+- **AND** keep the original page identities, order and content intact
+
+#### Scenario: A component belongs to another build
+
+- **WHEN** any required component or the platform differs from the selected profile
+- **THEN** refuse the session without replacing the stock editor or trying a different adapter
+
+#### Scenario: The preview ends
+
+- **WHEN** the installed supervisor exits after session handoff
+- **THEN** use the independent recovery path to restore the stock editor and its matching companion
+
+### Requirement: Reader questions in longer notebooks
+
+The installed RM2 Qt preview SHALL support up to 256 original notebook pages plus one new conversation page. It SHALL preserve the complete ordered history at capture and after reopening. Increasing the page count SHALL NOT expand the content supplied to the model.
+
+#### Scenario: A question in the middle
+
+- **WHEN** a supported longer notebook has an ordinary page to the right of the question
+- **THEN** insert the conversation between them under the same identity and order checks as a shorter notebook and retain all existing pages
+
+#### Scenario: Reopen at the supported limit
+
+- **WHEN** a 257-page notebook already contains a verified adjacent conversation
+- **THEN** Reader can use that binding without a second insertion and the stored capture remains readable
+
+#### Scenario: A fresh insertion would exceed capacity
+
+- **WHEN** the notebook has 257 pages and no usable adjacent conversation
+- **THEN** refuse before insertion without writing to an ordinary page or sending a substitute request
+
+### Requirement: Installed Reader retains request-scoped refusal at the legacy page limit
+
+The legacy installed resident profile SHALL admit at most 17 pages for capture and at most 16 existing pages for a fresh insertion. An oversized order or a definite source observation refusal SHALL end that request before capture, provider dispatch or native effects. On a healthy runtime Buddy SHALL release the input guard and allow the next distinct request. The installed Qt editor profile SHALL use its own page-order limits.
+
+#### Scenario: An oversized legacy notebook is followed by a supported notebook
+
+- **WHEN** a legacy request encounters an oversized complete order or its adapter's definite observation refusal
+- **THEN** the original request ends without modifying the source, and a distinct later release can reconnect under a fresh guard on a supported notebook.
+
+Source: [profile-specific insertion and capture limits](https://github.com/s116821/ReMarkableBuddies/blob/b400233ea49d465e9668fdb3746ba3b1579c2c04/src/workflow/resident_source.rs#L48-L59) and [ordinary capture admission](https://github.com/s116821/ReMarkableBuddies/blob/b400233ea49d465e9668fdb3746ba3b1579c2c04/src/workflow/resident_source.rs#L1535-L1567).

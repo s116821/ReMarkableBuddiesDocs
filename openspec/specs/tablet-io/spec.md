@@ -5,15 +5,20 @@
 Describe the implemented tablet io contracts, initially baselined from v0.1.4. Known gaps are explicit and require a later change delta to alter.
 ## Requirements
 ### Requirement: Device selection
-The system SHALL detect RM2 from reMarkable2 1.0 and Paper Pro from ferrari 1.0 in /etc/hwrevision; other values SHALL select Unknown with legacy RM2 defaults in device implementations. Source: src/device/mod.rs; src/device/{screenshot,touch,pen}.rs.
+Buddy SHALL recognize the exact hardware revision lines `reMarkable1 1.0`, `reMarkable2 1.0` and `ferrari 1.0` as RM1, RM2 and Paper Pro respectively. Unrecognized revisions and conflicting evidence of an RM1 board on a different model SHALL refuse generic device output and screenshot capture. Unqualified RM1 firmware SHALL retain RM1 identity without observation access.
 
 #### Scenario: Linux input selection
 - **WHEN** RM2 is detected
 - **THEN** pen input uses /dev/input/event1 and touch uses /dev/input/event2.
 - **AND** Paper Pro instead selects event2 for pen and event3 for touch.
 
+#### Scenario: Unknown or first-generation output
+- **WHEN** a device has an unknown revision or identifies as RM1
+- **THEN** generic touch, pen and keyboard writers SHALL be unavailable and no RM2 device path SHALL be selected by default.
+- **AND** an offline declaration of RM2 swipe geometry SHALL use its explicit model independently of the host without opening a device.
+
 ### Requirement: Screenshot layout and ambiguity handling
-RM2 SHALL select four-byte BGRA for IMG_VERSION major/minor at least 3.24 and the legacy two-byte layout otherwise. Missing or malformed RM2 version fields SHALL error. Capture SHALL read xochitl process memory and reject missing or ambiguous modern RM2 allocations. Source: src/device/screenshot.rs rm2_uses_bgra/find_rm2_bgra_allocation/take_screenshot.
+RM2 SHALL select four-byte BGRA for IMG_VERSION major/minor at least 3.24 and the legacy two-byte layout otherwise. Missing or malformed RM2 version fields SHALL error. RM2 and Paper Pro capture SHALL read xochitl process memory and reject missing or ambiguous modern RM2 allocations. The verified RM1 observer SHALL read only the visible portrait area from the framebuffer device and refuse a process-bound capture request. Source: src/device/screenshot.rs rm2_uses_bgra/find_rm2_bgra_allocation/take_screenshot.
 
 #### Scenario: Modern RM2 allocation
 - **WHEN** modern RM2 capture searches anonymous writable mappings
@@ -38,8 +43,13 @@ RM2 SHALL select four-byte BGRA for IMG_VERSION major/minor at least 3.24 and th
 - **WHEN** modern RM2 native pixels contain a yellow highlight over printed text
 - **THEN** grayscale conversion uses (77R+150G+29B+128)>>8, preserving neutral values exactly and keeping yellow background lighter than black text.
 
+#### Scenario: First-generation screenshot
+- **WHEN** the supported RM1 observer captures a frame
+- **THEN** the native PNG SHALL contain the visible 1404 by 1872 pixels in display order and the overview SHALL contain 768 by 1024 pixels.
+- **AND** the capture SHALL reject an explicit RM2 process binding.
+
 ### Requirement: Corner hold trigger
-The shared history-capable input path SHALL recognize one stationary contact in the configured 68-pixel corner region of the virtual 768 by 1024 screen after a continuous two-second hold and full release. The legacy fallback SHALL retain its slot-zero two-second trigger. Both paths SHALL evaluate complete input frames and support stationary holds without new position events. Reader admission SHALL use guarded conditional overlay dismissal instead of an unconditional tap. Source: src/device/interaction.rs; src/device/native_history.rs; src/device/touch.rs; src/device/trigger_dismiss.rs.
+The shared history-capable input path SHALL recognize one stationary contact in the configured corner of the virtual 768 by 1024 screen using the existing 88-unit threshold and strict comparisons after a continuous two-second hold and full release. Supported legacy writers SHALL retain their slot-zero two-second trigger. The RM1 observer SHALL never select a fallback writer or perform overlay dismissal. Both paths SHALL evaluate complete input frames and support stationary holds without new position events. Reader admission SHALL use guarded conditional overlay dismissal instead of an unconditional tap. Source: src/device/interaction.rs; src/device/native_history.rs; src/device/touch.rs; src/device/trigger_dismiss.rs.
 
 #### Scenario: Stationary hold
 - **WHEN** a valid single contact stays in the selected corner for two seconds and releases
@@ -53,8 +63,12 @@ The shared history-capable input path SHALL recognize one stationary contact in 
 - **WHEN** the shared native history observer is unavailable
 - **THEN** the existing slot-zero polling trigger remains available at its two-second threshold, without native history ownership; this does not bypass conditional dismissal checks.
 
+#### Scenario: RM1 corner boundaries
+- **WHEN** a single contact reaches the lower-right corner on RM1
+- **THEN** the virtual coordinates SHALL satisfy x greater than 680 and y greater than 936, corresponding to raw coordinates 0 through 86 on each inverted axis.
+
 ### Requirement: Coordinate and output assumptions
-Input and workflow operations SHALL use virtual portrait coordinates 768 by 1024 with device-specific transformations; RM2 touch Y is inverted and Paper Pro touch is directly scaled. Pen and keyboard output SHALL use Linux input injection, not direct native document edits. Source: src/device/touch.rs virtual_to_input; src/device/pen.rs; src/device/keyboard.rs.
+Input and workflow operations SHALL use virtual portrait coordinates 768 by 1024 with device-specific transformations; RM1 maps raw touch coordinates to (767 − x, 1023 − y), RM2 touch Y is inverted and Paper Pro touch is directly scaled. On supported output profiles, pen and keyboard output SHALL use Linux input injection, not direct native document edits. Source: src/device/touch.rs virtual_to_input; src/device/pen.rs; src/device/keyboard.rs.
 
 #### Scenario: Body text output
 - **WHEN** a Q&A is written
@@ -243,3 +257,46 @@ Buddy SHALL disregard Linux LED updates, sound output, key-repeat settings and `
 
 - **WHEN** a keyboard reports a genuine keypress or an input queue reports lost events during that hold
 - **THEN** Buddy does not start the request from the affected release.
+
+### Requirement: Resident request interruption reports one fixed category
+
+The active resident input guard SHALL record only the first interruption category as observed action, nonquiet contact or input loss. The diagnostic SHALL omit raw events and user content. A later observer failure SHALL still take the existing integrity-loss path.
+
+#### Scenario: Active input changes after observed insertion
+
+- **WHEN** the original insertion receipt is retained and only passive device packets arrive
+- **THEN** ordinary guarded observation continues. Real input, incomplete contact or observer loss stops it and retains the original receipt without another insertion or a claim of visible output.
+
+Source: [resident request diagnostics](https://github.com/s116821/ReMarkableBuddies/blob/b400233ea49d465e9668fdb3746ba3b1579c2c04/src/device/request_input.rs#L234-L294) and [post-insertion observation](https://github.com/s116821/ReMarkableBuddies/blob/b400233ea49d465e9668fdb3746ba3b1579c2c04/src/workflow/resident_source.rs#L2448-L2483).
+
+### Requirement: An interrupted release leaves Buddy available
+
+Before starting a resident Reader or Blank Start request, Buddy SHALL discard a release accompanied by unrelated input or an unfinished contact frame. If input observation remains healthy, Buddy SHALL listen for a fresh gesture without replaying the first release or restarting the service.
+
+#### Scenario: Another action overlaps the release
+
+- **WHEN** a keypress accompanies the release or either observer sees conflicting input during handoff
+- **THEN** the interrupted gesture starts no conversation or provider call
+- **AND** a later, independently completed gesture can start one request in the same service.
+
+#### Scenario: A device stops reporting reliably
+
+- **WHEN** an established observer reports lost input or a read fails
+- **THEN** Buddy reports the failure instead of treating it as a routine interruption.
+
+### Requirement: Read-only first-generation page button inspection
+The Linux RM1 observation build SHALL provide an exclusive `--rm1-inspect-buttons` command to check the retained input device and both explicit SDK portrait plans without opening a writer, emitting input, reading a document or starting services.
+
+#### Scenario: Confirm both plans against the idle controller
+- **WHEN** the verified RM1 observer retains the unique read-only event1 GPIO descriptor with the measured identity, complete key capabilities and idle state throughout the samples
+- **THEN** the command SHALL succeed only if the portrait SDK plans select right key 106 for Next and left key 105 for Previous.
+- **AND** the fixed report SHALL grant no permission to navigate and SHALL make no claim about the live view, orientation or completed page turns.
+
+#### Scenario: Preserve a rapid press and release
+- **WHEN** the kernel samples key state during observer initialization or either plan check
+- **THEN** an independent read-only client for the same button device SHALL already be open for polling alone, retaining its queue until the final check.
+- **AND** any activity reported by that client SHALL prevent success even if the sampled key state is idle.
+
+#### Scenario: Refuse incomplete evidence
+- **WHEN** a profile, descriptor, inventory, plan, complete key map, idle state or activity check is missing, changes or fails
+- **THEN** the command SHALL refuse with a fixed error, without consuming queued input, selecting a swipe or falling back to another model.

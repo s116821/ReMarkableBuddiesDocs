@@ -125,3 +125,91 @@ existing model/export bounds and sanitized failures SHALL remain intact.
 #### Scenario: Failed or late generation
 - **WHEN** model output fails, is oversized, canceled or stale
 - **THEN** no export starts, retained history remains truthful and releasing ownership cannot revive a late result.
+
+### Requirement: Shared stock note saves use the winning document revision
+
+A deliberate stock current-page save in shared mode SHALL retain the exact bound draft, source, destination, correlation and original operation in the selected document. The existing shared Worker SHALL acknowledge the exact admitted save revision before that live request may send to the configured destination. The exporter SHALL recheck the selection at handoff and retain its verified or uncertain outcome through existing conditional publication and recovery.
+
+#### Scenario: A deliberate current-page save wins
+
+- **WHEN** a selected stock request explicitly asks to save and the Worker confirms its exact admitted revision
+- **THEN** Buddy may write once using the configured destination and original correlation
+- **AND** it reports a save only after verification. A draft-only request makes no destination call.
+
+#### Scenario: A competing revision interrupts a save
+
+- **WHEN** a competing selection supersedes the admitted save before dispatch, or the original request lacks an exact Worker acknowledgment
+- **THEN** Buddy sends nothing for that stale request and preserves the selected winner.
+- **AND** once Buddy records that the original attempt was unsent, a fresh explicit save can proceed under a new winning admission.
+
+#### Scenario: A write is uncertain or the conversation reopens
+
+- **WHEN** destination acknowledgement is uncertain after dispatch or the conversation reopens
+- **THEN** Buddy retains the original attempt and its honest status, with no replay or new authority from stored history.
+
+### Requirement: Shared stock circled saves retain the exact region
+
+An explicit save of a circled part in a shared stock notebook SHALL use the already generated regional draft and its original page, selection geometry, and exact masked source. It SHALL use the selected note export path with the configured destination. Its normal destination association SHALL be separate from whole-page and whole-notebook associations. A draft-only request SHALL make no destination call.
+
+#### Scenario: A deliberate circled save wins
+
+- **WHEN** a circled save has a valid regional draft and the shared Worker acknowledges the exact admitted revision
+- **THEN** the existing exporter may send the bound draft once and reports its verified or uncertain outcome.
+
+#### Scenario: The same footprint is saved again
+
+- **WHEN** the same original page and raster footprint match one prior normal regional association in the bound conversation
+- **THEN** an update uses that association and retains the newly captured ink and draft. A deliberate separate save has its own correlation.
+
+#### Scenario: The association or write cannot be established
+
+- **WHEN** the regional association is ambiguous, the admitted selection loses, or the previous write remains unresolved
+- **THEN** Buddy preserves the draft and follows the existing refusal or reconciliation behavior without sending another write.
+
+### Requirement: Save a displayed shared Writer draft from the installed editor
+
+After presenting a full current-page Writer draft in a shared conversation, Buddy SHALL accept a deliberate reviewed Save through the enabled editor on that page. It SHALL retain the exact command before clearing the input and require the same verified draft after clearing. Only the existing shared export owner may send the selected draft to the configured destination.
+
+#### Scenario: Save the draft and continue
+
+- **WHEN** the user submits “save that note” above the verified draft and the shared Worker acknowledges the admitted revision
+- **THEN** Buddy SHALL offer the existing note and correlation to the destination once, without asking the model to regenerate it
+- **AND** Buddy SHALL report the actual outcome on the unchanged page and allow a further Reader question in that conversation
+
+#### Scenario: Leave after submitting
+
+- **WHEN** the editor has verified the cleared page and the user navigates elsewhere while the export is in flight
+- **THEN** Buddy SHALL keep the original note and destination and SHALL NOT type feedback on the newly opened page
+
+#### Scenario: No authority to send
+
+- **WHEN** the draft is only a notice, the visit changes before the editor verifies the cleared page, the selected draft changes before export, the editor cannot confirm clearing, or the command was already consumed
+- **THEN** Buddy SHALL NOT send that command to the destination
+- **AND** ordinary typing, page saves and reopening a conversation SHALL NOT repeat an export
+
+### Requirement: Local handwritten Writer saves retain the draft and exact scope
+
+The installed local source submission SHALL distinguish an explicit save of a current page, circled region or complete notebook from a request to review a draft. An admitted save SHALL use the fresh guarded draft, current source and configured destination through the existing export journal. Default associations SHALL use the original page, exact admitted regional footprint, or original notebook respectively. A deliberate separate save SHALL have a distinct correlation. Stale source or destination admission SHALL prevent a write, and an uncertain earlier attempt SHALL remain available for reconciliation without automatic replay.
+
+#### Scenario: Save the same current page again after placement was refused
+
+- **WHEN** a later explicit local save uses the same original document and page, even if its Buddy page was unbound or the earlier placement was refused
+- **THEN** Writer resolves the original applicable note association, retains the new draft and uses the guarded destination path once.
+
+#### Scenario: Save a circled region or complete notebook
+
+- **WHEN** an explicit save has verified masked content and one exact regional association, or complete ordered notebook acquisition
+- **THEN** Writer retains the draft and regional proof or notebook source and uses the corresponding association. A change to ink within the same proven footprint does not create a separate regional association.
+- **AND** unverifiable regional matches, unavailable acquisition or unresolved destination state authorize no additional write.
+
+#### Scenario: The user requests review or leaves the save ambiguous
+
+- **WHEN** the user requests review or the recognized save leaves its supported source or intended effect ambiguous
+- **THEN** Buddy makes no destination call. An ambiguous recognized save retains the literal request and clarification in the conversation.
+
+#### Scenario: A save result exceeds the presentation bound
+
+- **WHEN** the bound page cannot display the full draft and actual save outcome together
+- **THEN** Buddy may display a compact truthful result under the same guarded placement, while retaining the full draft and save association without a second destination write.
+
+Source: [local save and refused-placement controls](https://github.com/s116821/ReMarkableBuddies/blob/b400233ea49d465e9668fdb3746ba3b1579c2c04/src/workflow/resident_source/tests/shared_source_submission.rs#L1544) and [scope, ambiguity and size controls](https://github.com/s116821/ReMarkableBuddies/blob/b400233ea49d465e9668fdb3746ba3b1579c2c04/src/workflow/resident_source/tests/shared_source_submission.rs#L1709-L1743).
