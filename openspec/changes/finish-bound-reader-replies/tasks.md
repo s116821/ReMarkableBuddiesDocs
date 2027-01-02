@@ -1,6 +1,7 @@
 ## 1. Bind generation and delivery to the original page
 
-- [x] Allow one same-visit Shared delivery on the unchanged handwritten question. Cover draft protection and one follow-up submission after a refused edit. [Buddy #887](https://github.com/s116821/ReMarkableBuddies/pull/887)
+- [x] Allow one same-visit Shared delivery on the unchanged handwritten question. Cover draft protection and one follow-up submission after a refused edit. [Buddy #887](https://github.com/s116821/ReMarkableBuddies/pull/887) and [build fix #888](https://github.com/s116821/ReMarkableBuddies/pull/888).
+- [x] Check a Shared question whose first save becomes visible on departure. Preserve the generated answer for the original page alone. [Buddy #889](https://github.com/s116821/ReMarkableBuddies/pull/889)
 - [ ] On a connected Shared tablet, check an unrelated tap, unsent typing and Return during a handwritten request. Verify the original answer remains in context and the draft sends once.
 
 - [x] Check the unchanged Local handwritten question for its retained answer before listening for Return. Cover a saved draft, an unsaved draft refused by the editor and an uncertain write. [Buddy #886](https://github.com/s116821/ReMarkableBuddies/pull/886)

@@ -114,6 +114,12 @@ Reader SHALL keep an accepted question bound to its captured source, original no
 - **AND** an unsent draft SHALL survive. A confirmed refusal before editing SHALL allow Return on the verified question against the current conversation revision.
 - **AND** an uncertain write SHALL stay in reconciliation.
 
+#### Scenario: The Shared question first saves during a page change
+
+- **WHEN** the editor saves the original handwritten question as focus changes and the answer is ready without an attempted edit
+- **THEN** Shared Reader SHALL check the original page once at handoff for the exact saved question even if the save event has already been consumed
+- **AND** it SHALL NOT type on the newly opened page, wait for another save or issue another model request.
+
 #### Scenario: Shared editor refuses the answer before editing
 
 - **WHEN** the same Shared generation and saved question are current and the editor explicitly rejects the answer before changing text
